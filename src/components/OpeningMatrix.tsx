@@ -1,27 +1,29 @@
-import { useState } from 'react'
-import {
-  DAYS,
-  STATUS_META,
-  type DateKey,
-  type Venue,
-  type VenueCategory,
-} from '../data/fukuokaData'
+import { useEffect, useState } from 'react'
+import { STATUS_META } from '../data/sharedDays'
+import type { CityConfig, DateKey, DayMeta, Venue, VenueCategory } from '../types/almanac'
 
 interface OpeningMatrixProps {
-  venues: Venue[]
+  city: CityConfig
+  days: DayMeta[]
   selectedDate: DateKey
   onSelectDate: (date: DateKey) => void
   onSelectVenue: (venue: Venue) => void
 }
 
 export function OpeningMatrix({
-  venues,
+  city,
+  days,
   selectedDate,
   onSelectDate,
   onSelectVenue,
 }: OpeningMatrixProps) {
   const [catFilter, setCatFilter] = useState<'全部' | VenueCategory>('全部')
 
+  useEffect(() => {
+    setCatFilter('全部')
+  }, [city.id])
+
+  const venues = city.venues
   const rows = venues.filter((v) => catFilter === '全部' || v.category === catFilter)
 
   return (
@@ -33,13 +35,14 @@ export function OpeningMatrix({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[var(--vermilion)]">
-              02 / 8-DAY MASTER TIMETABLE
+              02 / {city.enName} 8-DAY MASTER TIMETABLE
             </div>
             <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-[var(--ink)] sm:text-[36px]">
-              跨年 8 日營業狀態總矩陣
+              {city.name} 跨年 8 日營業狀態總矩陣
             </h2>
             <p className="mt-1.5 text-sm text-[var(--ink-soft)]">
-              橫向對照 12/29 至 01/05 全市 {venues.length} 處商場與景點。點擊日期欄切換上方雷達，點擊任一地點檢視樓層與攻略細節。
+              橫向對照 12/29 至 01/05 {city.name} {venues.length}{' '}
+              處核心商場與景點。點擊日期欄切換上方雷達，點擊任一地點檢視樓層與攻略細節。
             </p>
           </div>
 
@@ -79,24 +82,24 @@ export function OpeningMatrix({
 
         {/* Timetable Matrix */}
         <div className="editorial-scroll mt-4 overflow-x-auto rounded-sm border border-[var(--ink)] bg-[var(--paper-card)] shadow-[6px_6px_0px_0px_rgba(23,21,19,0.08)]">
-          <table className="w-full min-w-[980px] border-collapse text-left">
+          <table className="w-full min-w-[1060px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--ink)] bg-[var(--ink)] text-[var(--paper-card)]">
                 <th className="sticky left-0 z-20 w-[235px] bg-[var(--ink)] px-4 py-3.5 text-xs font-semibold tracking-[0.08em]">
                   地點名稱／商圈
                 </th>
-                {DAYS.map((day) => {
+                {days.map((day) => {
                   const isActive = day.key === selectedDate
                   return (
                     <th
                       key={day.key}
                       onClick={() => onSelectDate(day.key)}
-                      className={`cursor-pointer border-l border-[rgba(252,251,248,0.14)] px-2.5 py-3 text-center transition-colors ${
+                      className={`cursor-pointer whitespace-nowrap border-l border-[rgba(252,251,248,0.14)] px-3 py-3 text-center transition-colors ${
                         isActive ? 'bg-[var(--vermilion)] text-white' : 'hover:bg-[#2a2723]'
                       }`}
                     >
                       <div className="font-mono-tabular text-[13px] font-bold">{day.shortDate}</div>
-                      <div className="mt-0.5 text-[11px] opacity-85">
+                      <div className="mt-0.5 whitespace-nowrap text-[11px] opacity-85">
                         週{day.weekday}・{day.jpLabel}
                       </div>
                     </th>
@@ -124,7 +127,7 @@ export function OpeningMatrix({
                     </div>
                   </td>
 
-                  {DAYS.map((day) => {
+                  {days.map((day) => {
                     const entry = venue.schedule[day.key]
                     const meta = STATUS_META[entry.status]
                     const isActive = day.key === selectedDate

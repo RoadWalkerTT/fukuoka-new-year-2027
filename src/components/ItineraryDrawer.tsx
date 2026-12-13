@@ -8,43 +8,42 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import {
-  DAYS,
-  PRESET_ROUTES,
-  STATUS_META,
-  type DateKey,
-  type Venue,
-} from '../data/fukuokaData'
+import { BASE_DAYS, STATUS_META } from '../data/sharedDays'
+import type { CityConfig, CityId, DateKey, Venue } from '../types/almanac'
 
 interface ItineraryDrawerProps {
   isOpen: boolean
+  city: CityConfig
+  allCities: CityConfig[]
   initialDate: DateKey
-  itinerary: Record<DateKey, string[]>
-  venues: Venue[]
+  allItineraries: Record<CityId, Record<DateKey, string[]>>
   onClose: () => void
-  onRemoveItem: (date: DateKey, venueId: string) => void
-  onReplaceItem: (date: DateKey, oldVenueId: string, newVenueId: string) => void
+  onSelectCity: (cityId: CityId) => void
+  onRemoveItem: (cityId: CityId, date: DateKey, venueId: string) => void
+  onReplaceItem: (cityId: CityId, date: DateKey, oldVenueId: string, newVenueId: string) => void
   onLoadPreset: (presetId: string) => void
-  onClearAll: () => void
+  onClearCity: (cityId: CityId) => void
 }
 
 export function ItineraryDrawer({
   isOpen,
+  city,
+  allCities,
   initialDate,
-  itinerary,
-  venues,
+  allItineraries,
   onClose,
+  onSelectCity,
   onRemoveItem,
   onReplaceItem,
   onLoadPreset,
-  onClearAll,
+  onClearCity,
 }: ItineraryDrawerProps) {
   const [activeDay, setActiveDay] = useState<DateKey>(initialDate)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     setActiveDay(initialDate)
-  }, [initialDate, isOpen])
+  }, [initialDate, isOpen, city.id])
 
   useEffect(() => {
     if (!isOpen) return
@@ -57,25 +56,41 @@ export function ItineraryDrawer({
 
   if (!isOpen) return null
 
+  const itinerary = allItineraries[city.id]
+  const venues = city.venues
   const venueMap = new Map(venues.map((v) => [v.id, v]))
   const currentIds = itinerary[activeDay] || []
   const currentVenues = currentIds
     .map((id) => venueMap.get(id))
     .filter((v): v is Venue => Boolean(v))
 
+  const citiesWithPins = allCities.filter((c) => {
+    const cityPlan = allItineraries[c.id]
+    return BASE_DAYS.some((d) => (cityPlan[d.key] || []).length > 0)
+  })
+
   const handleCopyItinerary = async () => {
-    const lines: string[] = ['【福岡年末年始 2026–2027 個人行程表】', '']
-    for (const day of DAYS) {
-      const ids = itinerary[day.key]
-      if (!ids || ids.length === 0) continue
-      lines.push(`■ ${day.shortDate}（週${day.weekday}・${day.jpLabel}）`)
-      for (const id of ids) {
-        const v = venueMap.get(id)
-        if (!v) continue
-        const s = v.schedule[day.key]
-        const label = STATUS_META[s.status].label
-        const warn = s.status === 'closed' ? ' [注意：當日休館]' : ''
-        lines.push(`  - ${v.name}｜${label} ${s.hours}${warn}`)
+    const lines: string[] = ['【日本年末年始 2026–2027 跨城市個人行程表】', '']
+
+    for (const c of allCities) {
+      const plan = allItineraries[c.id]
+      const cMap = new Map(c.venues.map((v) => [v.id, v]))
+      const hasAny = BASE_DAYS.some((d) => (plan[d.key] || []).length > 0)
+      if (!hasAny) continue
+
+      lines.push(`=== ${c.name}（${c.airportCodes}）===`)
+      for (const day of BASE_DAYS) {
+        const ids = plan[day.key] || []
+        if (ids.length === 0) continue
+        lines.push(`■ ${day.shortDate}（週${day.weekday}・${day.jpLabel}）`)
+        for (const id of ids) {
+          const v = cMap.get(id)
+          if (!v) continue
+          const s = v.schedule[day.key]
+          const label = STATUS_META[s.status].label
+          const warn = s.status === 'closed' ? ' [注意：當日休館]' : ''
+          lines.push(`  - ${v.name}｜${label} ${s.hours}${warn}`)
+        }
       }
       lines.push('')
     }
@@ -100,7 +115,7 @@ export function ItineraryDrawer({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="我的福岡元旦行程袋"
+      aria-label="我的日本元旦行程袋"
     >
       <div
         className="flex h-full w-full max-w-xl flex-col border-l border-[var(--ink)] bg-[var(--paper)] shadow-2xl"
@@ -112,13 +127,13 @@ export function ItineraryDrawer({
         <div className="flex items-start justify-between gap-3 border-b border-[var(--rule-strong)] bg-[var(--paper-card)] p-5">
           <div>
             <div className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[var(--vermilion)]">
-              SMART CONFLICT CHECKER
+              SMART CONFLICT CHECKER · {city.airportCodes}
             </div>
             <h2 className="font-editorial mt-1 text-[22px] font-extrabold text-[var(--ink)]">
-              我的福岡元旦行程袋
+              {city.name}元旦行程袋
             </h2>
             <p className="mt-0.5 text-xs text-[var(--ink-soft)]">
-              自動儲存於瀏覽器，並即時偵測「當日休館地雷」與提供同區開放備案。
+              支援跨 13 城獨立記憶，自動偵測「當日休館地雷」並推薦同城開放備案。
             </p>
           </div>
 
@@ -132,9 +147,30 @@ export function ItineraryDrawer({
           </button>
         </div>
 
+        {/* Multi-City Quick Switch Pills (when user has planned > 1 city) */}
+        {citiesWithPins.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--rule)] bg-[var(--paper-card)] px-4 py-2.5 text-[11px]">
+            <span className="font-semibold text-[var(--ink-faint)]">已排行程城市：</span>
+            {citiesWithPins.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => onSelectCity(c.id)}
+                className={`cursor-pointer rounded-[2px] border px-2 py-0.5 font-semibold ${
+                  c.id === city.id
+                    ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-white'
+                    : 'border-[var(--rule-strong)] bg-[var(--paper)] text-[var(--ink)]'
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Day Selector Strip */}
         <div className="editorial-scroll flex gap-1.5 overflow-x-auto border-b border-[var(--rule)] bg-[var(--paper-muted)] px-4 py-3">
-          {DAYS.map((day) => {
+          {BASE_DAYS.map((day) => {
             const ids = itinerary[day.key] || []
             const hasConflict = ids.some((id) => {
               const v = venueMap.get(id)
@@ -178,14 +214,13 @@ export function ItineraryDrawer({
 
         {/* Drawer Content */}
         <div className="editorial-scroll flex-1 space-y-5 overflow-y-auto p-5">
-          {/* Active Day Items */}
           {currentVenues.length === 0 ? (
             <div className="rounded-sm border border-dashed border-[var(--rule-strong)] bg-[var(--paper-card)] px-5 py-8 text-center">
               <div className="font-editorial text-base font-bold text-[var(--ink)]">
-                {DAYS.find((d) => d.key === activeDay)?.shortDate} 尚未排入地點
+                {city.name} {BASE_DAYS.find((d) => d.key === activeDay)?.shortDate} 尚未排入地點
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-soft)]">
-                可在主頁點選「排入行程」，或直接套用下方專家實戰路線。
+                可在主頁點選「排入行程」，或直接套用下方{city.name}專家實戰路線。
               </p>
             </div>
           ) : (
@@ -201,8 +236,7 @@ export function ItineraryDrawer({
                         (cand) =>
                           cand.id !== venue.id &&
                           cand.schedule[activeDay].status !== 'closed' &&
-                          !currentIds.includes(cand.id) &&
-                          (cand.area === venue.area || cand.category === venue.category),
+                          !currentIds.includes(cand.id),
                       )
                       .slice(0, 2)
                   : []
@@ -240,7 +274,7 @@ export function ItineraryDrawer({
 
                       <button
                         type="button"
-                        onClick={() => onRemoveItem(activeDay, venue.id)}
+                        onClick={() => onRemoveItem(city.id, activeDay, venue.id)}
                         aria-label={`移除 ${venue.name}`}
                         className="cursor-pointer rounded-[2px] p-1.5 text-[var(--ink-faint)] hover:bg-[rgba(23,21,19,0.08)] hover:text-[var(--vermilion)]"
                       >
@@ -257,14 +291,16 @@ export function ItineraryDrawer({
                         {alternatives.length > 0 && (
                           <div className="mt-2">
                             <div className="text-[11px] text-[var(--vermilion-deep)]">
-                              一鍵替換為當日有營業的替代據點：
+                              一鍵替換為當日有營業的同城替代據點：
                             </div>
                             <div className="mt-1.5 flex flex-wrap gap-1.5">
                               {alternatives.map((alt) => (
                                 <button
                                   key={alt.id}
                                   type="button"
-                                  onClick={() => onReplaceItem(activeDay, venue.id, alt.id)}
+                                  onClick={() =>
+                                    onReplaceItem(city.id, activeDay, venue.id, alt.id)
+                                  }
                                   className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[var(--vermilion)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--vermilion-deep)] hover:bg-[var(--vermilion)] hover:text-white"
                                 >
                                   <ArrowRightLeft className="h-3 w-3" />
@@ -282,14 +318,14 @@ export function ItineraryDrawer({
             </div>
           )}
 
-          {/* One-Click Preset Routes */}
+          {/* One-Click Preset Routes for Active City */}
           <div className="border-t border-[var(--rule-strong)] pt-5">
             <div className="flex items-center gap-1.5 text-xs font-bold tracking-[0.06em] text-[var(--ink)]">
               <Sparkles className="h-3.5 w-3.5 text-[var(--vermilion)]" />
-              一鍵套用跨年實戰推薦動線
+              一鍵套用{city.name}跨年推薦動線
             </div>
             <div className="mt-3 space-y-2.5">
-              {PRESET_ROUTES.map((preset) => (
+              {city.presetRoutes.map((preset) => (
                 <div
                   key={preset.id}
                   className="flex items-center justify-between gap-3 rounded-sm border border-[var(--rule)] bg-[var(--paper-card)] p-3.5"
@@ -320,10 +356,10 @@ export function ItineraryDrawer({
         <div className="flex items-center justify-between gap-3 border-t border-[var(--rule-strong)] bg-[var(--paper-card)] p-4">
           <button
             type="button"
-            onClick={onClearAll}
+            onClick={() => onClearCity(city.id)}
             className="cursor-pointer text-xs font-semibold text-[var(--ink-faint)] hover:text-[var(--vermilion)]"
           >
-            清空全部行程
+            清空{city.name}行程
           </button>
 
           <button
@@ -334,7 +370,7 @@ export function ItineraryDrawer({
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5" />
-                已複製文字行程表
+                已複製全行程文字
               </>
             ) : (
               <>

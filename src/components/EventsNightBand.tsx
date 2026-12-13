@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   AlertTriangle,
   CalendarDays,
@@ -9,47 +9,39 @@ import {
   Sparkles,
   TrainFront,
 } from 'lucide-react'
-import {
-  NEW_YEAR_EVENTS,
-  TRANSIT_ADVISORIES,
-  type DateKey,
-  type DayMeta,
-  type NewYearEvent,
-} from '../data/fukuokaData'
+import type { CityConfig, DateKey, DayMeta, NewYearEvent } from '../types/almanac'
 
 interface EventsNightBandProps {
+  city: CityConfig
   selectedDate: DateKey
   selectedDay: DayMeta
 }
 
-const EVENT_CATS: Array<'全部活動' | NewYearEvent['category']> = [
-  '全部活動',
-  '初詣祭典',
-  '燈飾點燈',
-  '初売り折扣',
-  '跨年倒數',
-  '冬季體驗',
-]
-
-export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandProps) {
+export function EventsNightBand({ city, selectedDate, selectedDay }: EventsNightBandProps) {
   const [eventCat, setEventCat] = useState<'全部活動' | NewYearEvent['category']>('全部活動')
 
-  const visibleEvents = NEW_YEAR_EVENTS.filter(
+  useEffect(() => {
+    setEventCat('全部活動')
+  }, [city.id])
+
+  const availableCats = Array.from(new Set(city.events.map((e) => e.category)))
+  const visibleEvents = city.events.filter(
     (ev) => eventCat === '全部活動' || ev.category === eventCat,
   )
+  const spread = city.featureSpread
 
   return (
     <div className="bg-[var(--night)] text-[var(--paper-card)]">
-      {/* Section 03: Special Events & Dazaifu Feature */}
+      {/* Section 03: Special Events & City Feature */}
       <section id="events" className="border-b border-[var(--night-rule)] py-14 sm:py-20">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          {/* Editorial Feature Spread: Dazaifu Restored Main Hall */}
+          {/* Editorial Feature Spread */}
           <div className="grid grid-cols-1 gap-8 rounded-sm border border-[var(--night-rule)] bg-[var(--night-card)] p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-sm border border-[rgba(246,242,234,0.18)]">
                 <img
-                  src="/images/dazaifu-shrine.jpg"
-                  alt="修復完工後的朱紅神社御本殿與冬日石燈籠參道"
+                  src={spread.imageUrl ?? '/images/dazaifu-shrine.jpg'}
+                  alt={spread.imageAlt ?? `${city.name}新年氛圍主視覺`}
                   className="h-[250px] w-full object-cover sm:h-[320px]"
                 />
               </div>
@@ -58,30 +50,30 @@ export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandPr
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,180,111,0.4)] bg-[rgba(166,124,55,0.16)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#e6c786]">
                 <Sparkles className="h-3.5 w-3.5" />
-                2026–2027 年度歷史事件
+                {spread.badge}
               </div>
-              <h2 className="font-editorial mt-3 text-[26px] leading-snug font-bold text-[var(--paper-card)] sm:text-[34px]">
-                太宰府天滿宮御本殿 124 年大改修竣工，重啟首度新年初詣
+              <h2 className="font-editorial mt-3 text-[25px] leading-snug font-bold text-[var(--paper-card)] sm:text-[32px]">
+                {spread.title}
               </h2>
               <p className="mt-3 text-[14px] leading-[1.8] text-[rgba(246,242,234,0.78)]">
-                過去三年由建築師藤本壯介操刀、屋頂覆滿綠意的「仮殿」已於 2026 年 5 月圓滿落幕並拆除。修復一新的國指定重要文化財「御本殿」於 2026 年 9 月 19 日正式重啟正面參拜，且 2027 年正逢菅原道真公逝世 1125 年式年大祭。
+                {spread.description}
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--night-rule)] pt-4 sm:grid-cols-2">
                 <div>
                   <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[#d8b46f]">
-                    BEST WINDOW
+                    {spread.bestWindowLabel}
                   </div>
                   <div className="mt-1 text-[13px] font-semibold text-white">
-                    08:00 前或 17:30 後錯峰參拜
+                    {spread.bestWindowValue}
                   </div>
                 </div>
                 <div>
                   <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[#d8b46f]">
-                    RECOMMENDED ACCESS
+                    {spread.accessLabel}
                   </div>
                   <div className="mt-1 text-[13px] font-semibold text-white">
-                    西鐵天神直通急行「初詣号」（1/1–1/3）
+                    {spread.accessValue}
                   </div>
                 </div>
               </div>
@@ -92,10 +84,10 @@ export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandPr
           <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#e06a5f]">
-                03 / LIMITED NEW YEAR EVENTS
+                03 / {city.enName} LIMITED NEW YEAR EVENTS
               </div>
               <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-[var(--paper-card)] sm:text-[36px]">
-                元旦前後限定活動與冬季點燈
+                {city.name}元旦前後限定活動與冬季點燈
               </h2>
               <p className="mt-1.5 text-sm text-[rgba(246,242,234,0.7)]">
                 已標註於您所選日期{' '}
@@ -106,22 +98,24 @@ export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandPr
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {EVENT_CATS.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setEventCat(cat)}
-                  className={`cursor-pointer rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    eventCat === cat
-                      ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-white'
-                      : 'border-[var(--night-rule)] bg-[var(--night-card)] text-[rgba(246,242,234,0.75)] hover:border-[rgba(246,242,234,0.45)] hover:text-white'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+            {availableCats.length > 1 && (
+              <div className="flex flex-wrap gap-2">
+                {(['全部活動', ...availableCats] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setEventCat(cat)}
+                    className={`cursor-pointer rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      eventCat === cat
+                        ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-white'
+                        : 'border-[var(--night-rule)] bg-[var(--night-card)] text-[rgba(246,242,234,0.75)] hover:border-[rgba(246,242,234,0.45)] hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Event Cards */}
@@ -212,23 +206,23 @@ export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandPr
         </div>
       </section>
 
-      {/* Section 04: Overnight Transit & Yatai Playbook */}
+      {/* Section 04: Overnight Transit & Local Playbook */}
       <section id="transit" className="py-14 sm:py-18">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
           <div className="max-w-2xl">
             <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#e6c786]">
-              04 / OVERNIGHT TRANSIT & DINING PLAYBOOK
+              04 / {city.enName} TRANSIT & SURVIVAL PLAYBOOK
             </div>
             <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-white sm:text-[34px]">
-              跨年終夜鐵道與屋台防空指南
+              {city.name}跨年交通接駁與餐飲防空指南
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.7)]">
-              跨年夜福岡市地下鐵與西鐵電車皆安排深夜臨時列車；規劃太宰府初詣與除夕晚餐時，請務必掌握以下班距與管制。
+              跨年期間機場聯外交通、深夜臨時列車與在地餐飲皆與平日不同，行前務必掌握下列關鍵規則。
             </p>
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {TRANSIT_ADVISORIES.map((item) => (
+            {city.transitAdvisories.map((item) => (
               <div
                 key={item.id}
                 className="flex flex-col justify-between rounded-sm border border-[var(--night-rule)] bg-[var(--night-card)] p-5"
