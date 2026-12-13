@@ -1,0 +1,276 @@
+import { useState } from 'react'
+import {
+  AlertTriangle,
+  CalendarDays,
+  Check,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Sparkles,
+  TrainFront,
+} from 'lucide-react'
+import {
+  NEW_YEAR_EVENTS,
+  TRANSIT_ADVISORIES,
+  type DateKey,
+  type DayMeta,
+  type NewYearEvent,
+} from '../data/fukuokaData'
+
+interface EventsNightBandProps {
+  selectedDate: DateKey
+  selectedDay: DayMeta
+}
+
+const EVENT_CATS: Array<'全部活動' | NewYearEvent['category']> = [
+  '全部活動',
+  '初詣祭典',
+  '燈飾點燈',
+  '初売り折扣',
+  '跨年倒數',
+  '冬季體驗',
+]
+
+export function EventsNightBand({ selectedDate, selectedDay }: EventsNightBandProps) {
+  const [eventCat, setEventCat] = useState<'全部活動' | NewYearEvent['category']>('全部活動')
+
+  const visibleEvents = NEW_YEAR_EVENTS.filter(
+    (ev) => eventCat === '全部活動' || ev.category === eventCat,
+  )
+
+  return (
+    <div className="bg-[var(--night)] text-[var(--paper-card)]">
+      {/* Section 03: Special Events & Dazaifu Feature */}
+      <section id="events" className="border-b border-[var(--night-rule)] py-14 sm:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          {/* Editorial Feature Spread: Dazaifu Restored Main Hall */}
+          <div className="grid grid-cols-1 gap-8 rounded-sm border border-[var(--night-rule)] bg-[var(--night-card)] p-5 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-sm border border-[rgba(246,242,234,0.18)]">
+                <img
+                  src="/images/dazaifu-shrine.jpg"
+                  alt="修復完工後的朱紅神社御本殿與冬日石燈籠參道"
+                  className="h-[250px] w-full object-cover sm:h-[320px]"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-[2px] border border-[rgba(216,180,111,0.4)] bg-[rgba(166,124,55,0.16)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-[#e6c786]">
+                <Sparkles className="h-3.5 w-3.5" />
+                2026–2027 年度歷史事件
+              </div>
+              <h2 className="font-editorial mt-3 text-[26px] leading-snug font-bold text-[var(--paper-card)] sm:text-[34px]">
+                太宰府天滿宮御本殿 124 年大改修竣工，重啟首度新年初詣
+              </h2>
+              <p className="mt-3 text-[14px] leading-[1.8] text-[rgba(246,242,234,0.78)]">
+                過去三年由建築師藤本壯介操刀、屋頂覆滿綠意的「仮殿」已於 2026 年 5 月圓滿落幕並拆除。修復一新的國指定重要文化財「御本殿」於 2026 年 9 月 19 日正式重啟正面參拜，且 2027 年正逢菅原道真公逝世 1125 年式年大祭。
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--night-rule)] pt-4 sm:grid-cols-2">
+                <div>
+                  <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[#d8b46f]">
+                    BEST WINDOW
+                  </div>
+                  <div className="mt-1 text-[13px] font-semibold text-white">
+                    08:00 前或 17:30 後錯峰參拜
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[#d8b46f]">
+                    RECOMMENDED ACCESS
+                  </div>
+                  <div className="mt-1 text-[13px] font-semibold text-white">
+                    西鐵天神直通急行「初詣号」（1/1–1/3）
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Events Grid Header */}
+          <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#e06a5f]">
+                03 / LIMITED NEW YEAR EVENTS
+              </div>
+              <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-[var(--paper-card)] sm:text-[36px]">
+                元旦前後限定活動與冬季點燈
+              </h2>
+              <p className="mt-1.5 text-sm text-[rgba(246,242,234,0.7)]">
+                已標註於您所選日期{' '}
+                <span className="font-mono-tabular font-bold text-[#e6c786]">
+                  {selectedDay.shortDate}（週{selectedDay.weekday}）
+                </span>{' '}
+                正值舉辦期間的焦點活動。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {EVENT_CATS.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setEventCat(cat)}
+                  className={`cursor-pointer rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    eventCat === cat
+                      ? 'border-[var(--vermilion)] bg-[var(--vermilion)] text-white'
+                      : 'border-[var(--night-rule)] bg-[var(--night-card)] text-[rgba(246,242,234,0.75)] hover:border-[rgba(246,242,234,0.45)] hover:text-white'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Event Cards */}
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visibleEvents.map((ev) => {
+              const activeToday = ev.activeDates.includes(selectedDate)
+              return (
+                <article
+                  key={ev.id}
+                  className={`flex flex-col justify-between rounded-sm border p-5 transition-colors ${
+                    activeToday
+                      ? 'border-[rgba(216,180,111,0.55)] bg-[var(--night-card)]'
+                      : 'border-[var(--night-rule)] bg-[rgba(26,31,41,0.68)]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-[2px] border border-[var(--night-rule)] bg-[rgba(246,242,234,0.06)] px-2 py-0.5 text-[11px] font-semibold text-[#e6c786]">
+                        {ev.category}
+                      </span>
+                      {activeToday ? (
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--vermilion)] px-2 py-0.5 text-[11px] font-bold text-white">
+                          <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                          {selectedDay.shortDate} 舉辦中
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-[rgba(246,242,234,0.45)]">
+                          非 {selectedDay.shortDate} 檔期
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="font-editorial mt-3 text-[20px] leading-snug font-bold text-white">
+                      {ev.title}
+                    </h3>
+                    <div className="mt-0.5 text-xs text-[rgba(246,242,234,0.52)]">{ev.jpTitle}</div>
+
+                    <div className="mt-4 space-y-1.5 rounded-sm border border-[var(--night-rule)] bg-[rgba(18,21,28,0.65)] p-3 text-xs text-[rgba(246,242,234,0.82)]">
+                      <div className="flex items-center gap-2">
+                        <CalendarDays className="h-3.5 w-3.5 shrink-0 text-[#e6c786]" />
+                        <span className="font-mono-tabular font-semibold">{ev.period}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-3.5 w-3.5 shrink-0 text-[#e6c786]" />
+                        <span>{ev.timeText}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#e6c786]" />
+                        <span>{ev.location}</span>
+                      </div>
+                    </div>
+
+                    <p className="mt-3.5 text-[13px] leading-[1.75] text-[rgba(246,242,234,0.76)]">
+                      {ev.summary}
+                    </p>
+
+                    <ul className="mt-3.5 space-y-1.5">
+                      {ev.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-[12px] leading-relaxed text-[rgba(246,242,234,0.85)]"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d8b46f]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-5 border-t border-[var(--night-rule)] pt-3.5">
+                    <div className="text-[12px] leading-relaxed text-[#f0c597]">
+                      實戰提示：{ev.tip}
+                    </div>
+                    <a
+                      href={ev.officialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-4 hover:text-[#e6c786] hover:underline"
+                    >
+                      查詢官方最新資訊
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 04: Overnight Transit & Yatai Playbook */}
+      <section id="transit" className="py-14 sm:py-18">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-2xl">
+            <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#e6c786]">
+              04 / OVERNIGHT TRANSIT & DINING PLAYBOOK
+            </div>
+            <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-white sm:text-[34px]">
+              跨年終夜鐵道與屋台防空指南
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.7)]">
+              跨年夜福岡市地下鐵與西鐵電車皆安排深夜臨時列車；規劃太宰府初詣與除夕晚餐時，請務必掌握以下班距與管制。
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            {TRANSIT_ADVISORIES.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between rounded-sm border border-[var(--night-rule)] bg-[var(--night-card)] p-5"
+              >
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#e6c786]">
+                    <TrainFront className="h-4 w-4" />
+                    {item.operator}
+                  </div>
+                  <h3 className="font-editorial mt-2 text-[19px] font-bold text-white">
+                    {item.route}
+                  </h3>
+
+                  <div className="mt-3 grid grid-cols-1 gap-1.5 border-y border-[var(--night-rule)] py-3 text-xs">
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[rgba(246,242,234,0.55)]">運行區間</span>
+                      <span className="font-mono-tabular text-right font-semibold text-white">
+                        {item.period}
+                      </span>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <span className="text-[rgba(246,242,234,0.55)]">班距 / 狀態</span>
+                      <span className="font-mono-tabular text-right font-semibold text-[#e6c786]">
+                        {item.frequency}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="mt-3.5 text-[13px] leading-[1.75] text-[rgba(246,242,234,0.78)]">
+                    {item.details}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-start gap-2 rounded-[2px] border border-[rgba(199,51,38,0.45)] bg-[rgba(199,51,38,0.14)] p-3 text-[12px] leading-relaxed text-[#ffb3ab]">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff7c70]" />
+                  <span>{item.warning}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
