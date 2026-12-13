@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f2ea;
+  --paper-card: #fcfbf8;
+  --paper-muted: #ece6da;
+  --paper-deep: #e2dacb;
+  --ink: #171513;
+  --ink-soft: #565049;
+  --ink-faint: #847b71;
+  --rule: rgba(23, 21, 19, 0.13);
+  --rule-strong: rgba(23, 21, 19, 0.28);
+
+  --vermilion: #c73326;
+  --vermilion-soft: #f7e2df;
+  --vermilion-deep: #9c2319;
+  --gold: #a67c37;
+  --gold-soft: #f3ead7;
+  --pine: #1f5c43;
+  --pine-soft: #dff0e8;
+  --amber: #b35f14;
+  --amber-soft: #f9ead8;
+  --closed-bg: #ebe7e1;
+  --closed-text: #726a61;
+
+  --night: #12151c;
+  --night-card: #1a1f29;
+  --night-rule: rgba(246, 242, 234, 0.14);
+
+  --font-serif: "Shippori Mincho", "Noto Serif TC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--vermilion);
+    color: var(--paper-card);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Washi subtle fiber background texture */
+.washi-surface {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(23, 21, 19, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(166, 124, 55, 0.035) 1px, transparent 0);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Hakata-ori inspired subtle geometric border stripe */
+.hakata-ori-rule {
+  height: 6px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--vermilion) 0px,
+    var(--vermilion) 14px,
+    transparent 14px,
+    transparent 18px,
+    var(--gold) 18px,
+    var(--gold) 24px,
+    transparent 24px,
+    transparent 28px,
+    var(--ink) 28px,
+    var(--ink) 32px,
+    transparent 32px,
+    transparent 44px
+  );
+  opacity: 0.78;
+}
+
+/* Closed cell architectural diagonal hatch */
+.hatch-closed {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(23, 21, 19, 0.045),
+    rgba(23, 21, 19, 0.045) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+
+/* Hanko seal stamp */
+.hanko-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--vermilion);
+  color: var(--vermilion);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial-in {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-editorial-in-delay-1 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-editorial-in-delay-2 {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+/* Custom slim horizontal scrollbar for 8-day matrix */
+.editorial-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.editorial-scroll::-webkit-scrollbar-track {
+  background: var(--paper-muted);
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(23, 21, 19, 0.25);
+  border-radius: 999px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 21, 19, 0.45);
+}

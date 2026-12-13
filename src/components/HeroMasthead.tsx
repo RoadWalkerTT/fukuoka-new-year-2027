@@ -1,0 +1,285 @@
+import { ArrowDownRight, CalendarClock, ShieldCheck, Sparkles, TrainFront } from 'lucide-react'
+import { DAYS, type DateKey, type DayMeta, type Venue } from '../data/fukuokaData'
+
+interface HeroMastheadProps {
+  selectedDate: DateKey
+  selectedDay: DayMeta
+  venues: Venue[]
+  onSelectDate: (date: DateKey) => void
+  onLoadPreset: (presetId: string) => void
+}
+
+export function HeroMasthead({
+  selectedDate,
+  selectedDay,
+  venues,
+  onSelectDate,
+  onLoadPreset,
+}: HeroMastheadProps) {
+  const stats = venues.reduce(
+    (acc, venue) => {
+      const s = venue.schedule[selectedDate].status
+      if (s === 'closed') acc.closed += 1
+      else if (s === 'hatsuuri') acc.hatsuuri += 1
+      else if (s === 'short' || s === 'special') acc.special += 1
+      else acc.open += 1
+      return acc
+    },
+    { open: 0, hatsuuri: 0, special: 0, closed: 0 },
+  )
+
+  return (
+    <section id="top" className="relative border-b border-[var(--rule-strong)]">
+      <div className="mx-auto max-w-[1380px] px-4 pt-8 pb-10 sm:px-6 lg:px-10 lg:pt-12 lg:pb-14">
+        {/* Editorial Magazine Masthead Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Typographic Column */}
+          <div className="flex flex-col justify-between lg:col-span-6">
+            <div>
+              <div className="animate-editorial-in flex flex-wrap items-center gap-3 text-xs tracking-[0.1em] text-[var(--ink-soft)]">
+                <span className="hanko-seal px-2 py-1 text-[11px]">令和八至九年</span>
+                <span className="font-mono-tabular uppercase">ISSUE NO. 26–27 / HAKATA & TENJIN</span>
+                <span className="inline-flex items-center gap-1 rounded-[2px] border border-[rgba(31,92,67,0.3)] bg-[var(--pine-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--pine)]">
+                  <ShieldCheck className="h-3 w-3" />
+                  2026/12 實時核校
+                </span>
+              </div>
+
+              <h1 className="animate-editorial-in-delay-1 font-editorial mt-5 text-[36px] leading-[1.15] font-extrabold tracking-[0.02em] text-[var(--ink)] sm:text-[50px] lg:text-[56px]">
+                福岡元旦前後
+                <span className="mt-1 block text-[var(--vermilion)]">
+                  營業時刻與新春誌
+                </span>
+              </h1>
+
+              <p className="animate-editorial-in-delay-2 mt-5 max-w-[54ch] text-[15px] leading-[1.8] text-[var(--ink-soft)] sm:text-[16px]">
+                完整收錄 2026 年 12 月 29 日至 2027 年 1 月 5 日福岡博多、天神、百道濱、太宰府與鳥栖共 {venues.length} 處核心商場、景點與神社營業狀態。即時偵測元旦休館地雷，直擊 124 年大改修後重啟的太宰府御本殿首度初詣與全城初売り時程。
+              </p>
+            </div>
+
+            {/* Key Editorial Quick Facts */}
+            <div className="animate-editorial-in-delay-2 mt-7 grid grid-cols-1 gap-3 border-t border-[var(--rule)] pt-6 sm:grid-cols-3">
+              <div className="rounded-sm border border-[var(--rule)] bg-[var(--paper-card)] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--vermilion)]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  2026–2027 獨家焦點
+                </div>
+                <div className="mt-1.5 text-[13px] font-bold text-[var(--ink)]">
+                  太宰府御本殿重啟初詣
+                </div>
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-soft)]">
+                  藤本壯介仮殿已於 2026/05 功成身退，今年恢復國寶級正殿參拜。
+                </p>
+              </div>
+
+              <div className="rounded-sm border border-[var(--rule)] bg-[var(--paper-card)] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--pine)]">
+                  <CalendarClock className="h-3.5 w-3.5" />
+                  元旦 1/1 照常開逛
+                </div>
+                <div className="mt-1.5 text-[13px] font-bold text-[var(--ink)]">
+                  運河城・LaLaport・鳥栖
+                </div>
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-soft)]">
+                  天神與博多百貨全休，請善用元旦營業據點與百道濱海灣線。
+                </p>
+              </div>
+
+              <div className="rounded-sm border border-[var(--rule)] bg-[var(--paper-card)] p-3.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--gold)]">
+                  <TrainFront className="h-3.5 w-3.5" />
+                  跨年夜終夜鐵道
+                </div>
+                <div className="mt-1.5 text-[13px] font-bold text-[var(--ink)]">
+                  西鐵通宵＋地鐵至 02:30
+                </div>
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--ink-soft)]">
+                  1/1 至 1/3 西鐵加開天神直通太宰府急行「初詣号」。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Editorial Visual Frame + Vertical Marginalia */}
+          <div className="animate-editorial-in-delay-1 relative lg:col-span-6">
+            <div className="relative flex gap-3">
+              <div className="relative flex-1 overflow-hidden rounded-sm border border-[var(--ink)] bg-[var(--night)] shadow-[8px_8px_0px_0px_rgba(23,21,19,0.12)]">
+                <img
+                  src="/images/hero-fukuoka.jpg"
+                  alt="福岡冬季中洲水岸點燈與新年門松氛圍"
+                  className="h-[280px] w-full object-cover object-center sm:h-[360px] lg:h-[410px]"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[rgba(18,21,28,0.88)] via-[rgba(18,21,28,0.22)] to-transparent"
+                  aria-hidden="true"
+                />
+
+                {/* Top Floating Issue Stamp */}
+                <div className="absolute top-4 left-4 flex items-center gap-2 rounded-[2px] border border-[rgba(246,242,234,0.25)] bg-[rgba(18,21,28,0.72)] px-3 py-1.5 backdrop-blur-sm">
+                  <span className="h-2 w-2 rounded-full bg-[var(--vermilion)]" />
+                  <span className="font-mono-tabular text-[11px] tracking-[0.12em] text-[var(--paper-card)]">
+                    光の街・博多 15TH ANNIVERSARY · UNTIL 2027.01.11
+                  </span>
+                </div>
+
+                {/* Bottom Overlay Editorial Actions */}
+                <div className="absolute right-0 bottom-0 left-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <div className="font-mono-tabular text-[11px] tracking-[0.16em] text-[#d8b46f]">
+                      QUICK START ITINERARY
+                    </div>
+                    <div className="font-editorial mt-1 text-lg font-bold text-[var(--paper-card)] sm:text-xl">
+                      一鍵匯入 2027 元旦零踩雷動線
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onLoadPreset('preset-jan1')}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-[var(--vermilion)] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--vermilion-deep)]"
+                    >
+                      套用 1/1 零踩雷線
+                      <ArrowDownRight className="h-3.5 w-3.5" />
+                    </button>
+                    <a
+                      href="#matrix"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-[rgba(246,242,234,0.45)] bg-[rgba(18,21,28,0.55)] px-3.5 py-2 text-xs font-semibold text-[var(--paper-card)] backdrop-blur-sm transition-colors hover:bg-[rgba(246,242,234,0.16)]"
+                    >
+                      查看 8 日矩陣
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Signature Vertical Japanese/Chinese Editorial Rail */}
+              <div
+                aria-hidden="true"
+                className="hidden flex-col items-center justify-between border-l border-[var(--rule-strong)] pl-3 text-[12px] tracking-[0.28em] text-[var(--ink-soft)] xl:flex"
+              >
+                <span className="writing-vertical font-editorial font-bold text-[var(--vermilion)]">
+                  博多・天神・太宰府
+                </span>
+                <span className="h-12 w-px bg-[var(--rule-strong)]" />
+                <span className="writing-vertical font-editorial">
+                  二〇二六年末至二〇二七年始
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive 8-Day Command Strip */}
+        <div className="mt-9 rounded-sm border border-[var(--rule-strong)] bg-[var(--paper-card)] p-4 sm:p-5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono-tabular rounded-[2px] bg-[var(--ink)] px-2 py-0.5 text-[11px] font-semibold tracking-[0.1em] text-[var(--paper-card)]">
+                DATE RADAR
+              </span>
+              <h2 className="font-editorial text-[16px] font-bold text-[var(--ink)] sm:text-[18px]">
+                選擇造訪日期，即時切換全城營業狀態
+              </h2>
+            </div>
+            <div className="font-mono-tabular text-[12px] text-[var(--ink-soft)]">
+              2026.12.29 (TUE) — 2027.01.05 (TUE)
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+            {DAYS.map((day) => {
+              const active = day.key === selectedDate
+              const isKeyDay = day.key === '2026-12-31' || day.key === '2027-01-01' || day.key === '2027-01-02'
+              return (
+                <button
+                  key={day.key}
+                  type="button"
+                  onClick={() => onSelectDate(day.key)}
+                  className={`group relative flex cursor-pointer flex-col items-start rounded-sm border px-3 py-2.5 text-left transition-all ${
+                    active
+                      ? 'border-[var(--vermilion)] bg-[var(--ink)] text-[var(--paper-card)] shadow-[0_4px_14px_rgba(23,21,19,0.18)]'
+                      : 'border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--paper-card)]'
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <span className="font-mono-tabular text-[15px] font-bold">{day.shortDate}</span>
+                    <span
+                      className={`text-[11px] font-medium ${
+                        active ? 'text-[rgba(252,251,248,0.72)]' : 'text-[var(--ink-soft)]'
+                      }`}
+                    >
+                      週{day.weekday}
+                    </span>
+                  </div>
+                  <div
+                    className={`mt-1 text-[12px] font-bold ${
+                      active
+                        ? 'text-[#ff8f85]'
+                        : isKeyDay
+                          ? 'text-[var(--vermilion)]'
+                          : 'text-[var(--ink)]'
+                    }`}
+                  >
+                    {day.jpLabel}
+                  </div>
+                  <div
+                    className={`mt-0.5 line-clamp-1 text-[11px] ${
+                      active ? 'text-[rgba(252,251,248,0.76)]' : 'text-[var(--ink-faint)]'
+                    }`}
+                  >
+                    {day.tag}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Live Selected Date Intelligence Bar */}
+          <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[var(--rule)] pt-4 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono-tabular text-xs font-bold text-[var(--vermilion)]">
+                  {selectedDay.shortDate}（週{selectedDay.weekday}）・{selectedDay.jpLabel}
+                </span>
+                <span className="rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink)]">
+                  人潮指數：{selectedDay.crowdLevel}
+                </span>
+              </div>
+              <div className="font-editorial mt-1.5 text-[17px] font-bold text-[var(--ink)]">
+                {selectedDay.headline}
+              </div>
+              <p className="mt-1 text-[13px] leading-[1.7] text-[var(--ink-soft)]">
+                {selectedDay.strategy}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 lg:col-span-5">
+              <div className="rounded-sm border border-[rgba(31,92,67,0.25)] bg-[var(--pine-soft)] p-2.5 text-center">
+                <div className="font-mono-tabular text-xl font-bold text-[var(--pine)]">
+                  {stats.open}
+                </div>
+                <div className="text-[11px] font-semibold text-[var(--pine)]">正常營業</div>
+              </div>
+              <div className="rounded-sm border border-[rgba(199,51,38,0.28)] bg-[var(--vermilion-soft)] p-2.5 text-center">
+                <div className="font-mono-tabular text-xl font-bold text-[var(--vermilion-deep)]">
+                  {stats.hatsuuri}
+                </div>
+                <div className="text-[11px] font-semibold text-[var(--vermilion-deep)]">初売り</div>
+              </div>
+              <div className="rounded-sm border border-[rgba(179,95,20,0.28)] bg-[var(--amber-soft)] p-2.5 text-center">
+                <div className="font-mono-tabular text-xl font-bold text-[var(--amber)]">
+                  {stats.special}
+                </div>
+                <div className="text-[11px] font-semibold text-[var(--amber)]">時短/特別</div>
+              </div>
+              <div className="hatch-closed rounded-sm border border-[var(--rule)] bg-[var(--closed-bg)] p-2.5 text-center">
+                <div className="font-mono-tabular text-xl font-bold text-[var(--closed-text)]">
+                  {stats.closed}
+                </div>
+                <div className="text-[11px] font-semibold text-[var(--closed-text)]">休館公休</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
