@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   AlertCircle,
   Bookmark,
@@ -10,31 +10,17 @@ import {
   SlidersHorizontal,
   Train,
 } from 'lucide-react'
-import {
-  STATUS_META,
-  type DateKey,
-  type DayMeta,
-  type Venue,
-  type VenueArea,
-  type VenueCategory,
-} from '../data/fukuokaData'
+import { STATUS_META } from '../data/sharedDays'
+import type { CityConfig, DateKey, DayMeta, Venue, VenueCategory } from '../types/almanac'
 
 interface VenueRadarProps {
-  venues: Venue[]
+  city: CityConfig
   selectedDate: DateKey
   selectedDay: DayMeta
   pinnedIdsForDate: string[]
   onTogglePin: (date: DateKey, venueId: string) => void
   onSelectVenue: (venue: Venue) => void
 }
-
-const AREAS: Array<'全部地區' | VenueArea> = [
-  '全部地區',
-  '博多',
-  '天神・中洲',
-  '百道濱・海灣',
-  '太宰府・近郊',
-]
 
 const CATEGORIES: Array<'全部類型' | VenueCategory> = [
   '全部類型',
@@ -46,17 +32,30 @@ const CATEGORIES: Array<'全部類型' | VenueCategory> = [
 type StatusFilter = 'all' | 'open-only' | 'hatsuuri-only' | 'closed-only'
 
 export function VenueRadar({
-  venues,
+  city,
   selectedDate,
   selectedDay,
   pinnedIdsForDate,
   onTogglePin,
   onSelectVenue,
 }: VenueRadarProps) {
-  const [areaFilter, setAreaFilter] = useState<'全部地區' | VenueArea>('全部地區')
+  const venues = city.venues
+  const [areaFilter, setAreaFilter] = useState<string>('全部地區')
   const [categoryFilter, setCategoryFilter] = useState<'全部類型' | VenueCategory>('全部類型')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    setAreaFilter('全部地區')
+    setCategoryFilter('全部類型')
+    setStatusFilter('all')
+    setQuery('')
+  }, [city.id])
+
+  const areas = useMemo(() => {
+    const unique = Array.from(new Set(venues.map((v) => v.area)))
+    return ['全部地區', ...unique]
+  }, [venues])
 
   const filteredVenues = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -73,7 +72,8 @@ export function VenueRadar({
         if (statusFilter === 'closed-only' && dayStatus !== 'closed') return false
 
         if (q) {
-          const hay = `${venue.name} ${venue.jpName} ${venue.area} ${venue.highlightTag} ${venue.transit} ${venue.insiderTip}`.toLowerCase()
+          const hay =
+            `${venue.name} ${venue.jpName} ${venue.area} ${venue.highlightTag} ${venue.transit} ${venue.insiderTip}`.toLowerCase()
           if (!hay.includes(q)) return false
         }
         return true
@@ -92,10 +92,10 @@ export function VenueRadar({
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[var(--vermilion)]">
-              01 / DAILY LIVE DIRECTORY
+              01 / {city.enName} DAILY LIVE DIRECTORY
             </div>
             <h2 className="font-editorial mt-1.5 text-[28px] font-extrabold tracking-[0.02em] text-[var(--ink)] sm:text-[36px]">
-              {selectedDay.shortDate}（週{selectedDay.weekday}）全城營業雷達
+              {city.name} {selectedDay.shortDate}（週{selectedDay.weekday}）營業雷達
             </h2>
           </div>
 
@@ -105,7 +105,7 @@ export function VenueRadar({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋商場、景點、太宰府、鋼彈..."
+              placeholder={`搜尋${city.name}商場、景點、神社...`}
               className="w-full rounded-sm border border-[var(--rule-strong)] bg-[var(--paper-card)] py-2.5 pr-3 pl-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--vermilion)] focus:outline-none"
             />
           </div>
@@ -118,7 +118,7 @@ export function VenueRadar({
               <MapPin className="h-3.5 w-3.5" />
               地區：
             </span>
-            {AREAS.map((area) => (
+            {areas.map((area) => (
               <button
                 key={area}
                 type="button"
@@ -185,8 +185,9 @@ export function VenueRadar({
         {/* Result Count */}
         <div className="mt-4 flex items-center justify-between text-xs text-[var(--ink-soft)]">
           <span>
-            顯示 <strong className="font-mono-tabular text-[var(--ink)]">{filteredVenues.length}</strong>{' '}
-            處地點（共 {venues.length} 處）
+            顯示{' '}
+            <strong className="font-mono-tabular text-[var(--ink)]">{filteredVenues.length}</strong>{' '}
+            處地點（{city.name}共 {venues.length} 處）
           </span>
           {(areaFilter !== '全部地區' ||
             categoryFilter !== '全部類型' ||
@@ -235,7 +236,6 @@ export function VenueRadar({
                   }`}
                 >
                   <div className="p-5">
-                    {/* Top Meta Line */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-[2px] border border-[var(--rule)] bg-[var(--paper)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-soft)]">
@@ -254,7 +254,6 @@ export function VenueRadar({
                       </span>
                     </div>
 
-                    {/* Title */}
                     <div className="mt-3">
                       <h3 className="font-editorial text-[20px] leading-snug font-bold text-[var(--ink)]">
                         {venue.name}
@@ -264,7 +263,6 @@ export function VenueRadar({
                       </div>
                     </div>
 
-                    {/* Today's Exact Hours Strip */}
                     <div className="mt-4 rounded-sm border border-[var(--rule)] bg-[var(--paper)] px-3.5 py-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-soft)]">
@@ -286,7 +284,6 @@ export function VenueRadar({
                       )}
                     </div>
 
-                    {/* Highlight & Insider Tip */}
                     <div className="mt-3.5 flex items-center gap-1.5 text-[12px] font-semibold text-[var(--ink)]">
                       <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--gold)]" />
                       <span>{venue.highlightTag}</span>
@@ -309,7 +306,6 @@ export function VenueRadar({
                     )}
                   </div>
 
-                  {/* Card Footer Actions */}
                   <div className="flex items-center justify-between gap-2 border-t border-[var(--rule)] bg-[rgba(236,230,218,0.42)] px-4 py-3">
                     <div className="flex items-center gap-3">
                       <button

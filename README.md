@@ -1,45 +1,32 @@
-# 福岡年末年始 2026–2027 編年誌（Fukuoka New Year Almanac）
+# 香港直飛日本 13 城年末年始 2026–2027 編年誌
 
-專為 2026 年末至 2027 年初（`2026/12/29` 至 `2027/01/05`）前往日本福岡自由行旅客打造的互動式旅遊編年網站。
+專為 2026 年末至 2027 年初（`2026/12/29` 至 `2027/01/05`）由香港直飛日本自由行旅客打造的跨年商場、景點營業時間與元旦活動互動指南。
+
+## 涵蓋 2026 冬季香港直飛日本全部 13 個定期航點
+
+- **九州**：福岡（FUK）、熊本（KMJ）、鹿兒島（KOJ）、大分・別府（OIT）
+- **關東**：東京（NRT / HND）
+- **關西**：大阪・關西（KIX）
+- **北海道**：札幌・新千歲（CTS）
+- **中部北陸**：名古屋（NGO）、小松・金澤（KMQ）
+- **中國四國**：廣島（HIJ）、高松・香川（TAK）
+- **東北**：仙台（SDJ）
+- **沖繩**：沖繩・那霸（OKA）
+
+> 註：2026 冬季處於暫停或季節性狀態之航點（靜岡 FSZ、米子 YGJ、德島 TKS、石垣 ISG 等）均於網站航點說明區明確標示。
 
 ## 核心功能
 
-1. **當日營業雷達（Daily Live Directory）**：切換跨年 8 天任一日期，即時檢視博多、天神・中洲、百道濱・海灣、太宰府・近郊共 25 處核心商場、景點與神社的精準營業時間、樓層餐飲差異與實戰策略。
-2. **跨年 8 日營業狀態總矩陣（8-Day Master Timetable）**：一頁橫向對照 12/29 至 01/05 營業、縮短營業、初売り與休館狀態。
-3. **元旦限定活動與終夜鐵道指南**：收錄 2026/09 重啟的太宰府天滿宮御本殿首度初詣、光の街・博多 15 週年點燈、1/3 筥崎宮玉取祭（玉せせり）、福岡地鐵跨年臨時列車與西鐵太宰府終夜運行。
-4. **我的元旦行程袋＋休館地雷偵測**：將感興趣的地點排入各日行程，自動標記「當日休館衝突」並推薦同區開放備案，支援一鍵套用實戰動線與複製文字分享。
+1. **HKG 機場出境看板式 13 城切換列**：顯示各城機場代碼、飛行時間、直飛航司與初売り派別（1/2 主戰場 vs 1/3 百貨連休趨勢），支援網址參數分享（例如 `?city=tokyo`、`?city=osaka`）。
+2. **8 日即時營業雷達與總矩陣**：涵蓋 92 處核心商場、景點與神社，即時切換 12/29 至 01/05 營業狀態與樓層攻略。
+3. **跨城市元旦行程袋與休館地雷偵測**：自動偵測當日休館衝突，並提供同城開放據點一鍵替換與純文字行程分享。
 
-## 技術架構
-
-- React 19 + TypeScript 5
-- Vite 6 + Tailwind CSS v4
-- Lucide React Icons
-- Vercel Static Deployment + GitHub Actions CI/CD
-
-## 本地開發
+## 本地開發與部署
 
 ```bash
 npm install
 npm run dev
-```
-
-## 建置正式版
-
-```bash
 npm run build
-npm run preview
 ```
 
-## GitHub ＋ Vercel 自動部署說明
-
-本專案已內建 [vercel.json](./vercel.json) 與 [.github/workflows/deploy-vercel.yml](./.github/workflows/deploy-vercel.yml)：
-
-1. **方式 A（推薦：Vercel 原生 GitHub 整合）**
-   - 將本倉庫推送至 GitHub 後，於 [Vercel Dashboard](https://vercel.com/new) 選擇匯入此 Repository。
-   - Vercel 會自動讀取 `vercel.json`（Vite 框架、`npm run build`、`dist` 目錄），之後每次 `git push` 至 `main` 分支皆會自動建置並部署至正式環境，Pull Request 亦會自動生成 Preview URL。
-2. **方式 B（GitHub Actions CLI 自動部署）**
-   - 於 GitHub Repository Settings → Secrets and variables → Actions 新增：
-     - `VERCEL_TOKEN`
-     - `VERCEL_ORG_ID`
-     - `VERCEL_PROJECT_ID`
-   - 推送至 `main` 後，GitHub Actions 會先執行 TypeScript 檢查與生產建置，再自動透過 Vercel CLI 發布至正式站。
+本專案已設定 [vercel.json](./vercel.json) 與 [.github/workflows/deploy-vercel.yml](./.github/workflows/deploy-vercel.yml)，可一鍵匯入 Vercel 啟用推送自動部署。

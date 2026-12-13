@@ -1,7 +1,8 @@
 import { AlertTriangle, BookmarkCheck, Calendar, Compass, Grid3X3, Sparkles } from 'lucide-react'
-import type { DayMeta } from '../data/fukuokaData'
+import type { CityConfig, DayMeta } from '../types/almanac'
 
 interface NavbarProps {
+  city: CityConfig
   selectedDay: DayMeta
   totalPinnedCount: number
   conflictCount: number
@@ -9,25 +10,29 @@ interface NavbarProps {
 }
 
 export function Navbar({
+  city,
   selectedDay,
   totalPinnedCount,
   conflictCount,
   onOpenItinerary,
 }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--rule-strong)] bg-[rgba(246,242,234,0.92)] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--rule-strong)] bg-[rgba(246,242,234,0.94)] backdrop-blur-md">
       <div className="hakata-ori-rule" aria-hidden="true" />
       <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
         <a href="#top" className="group flex items-center gap-3 focus:outline-none">
           <span className="hanko-seal h-9 w-9 rounded-[3px] text-[13px] transition-transform duration-200 group-hover:scale-105">
-            福年
+            {city.sealText}
           </span>
           <div className="leading-tight">
-            <div className="font-editorial text-[15px] font-bold tracking-[0.06em] text-[var(--ink)] sm:text-[17px]">
-              福岡年末年始編年誌
+            <div className="font-editorial text-[15px] font-bold tracking-[0.05em] text-[var(--ink)] sm:text-[17px]">
+              日本年末年始編年誌
+              <span className="ml-2 hidden text-[13px] font-semibold text-[var(--vermilion)] sm:inline">
+                {city.name}版
+              </span>
             </div>
-            <div className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[var(--ink-soft)]">
-              FUKUOKA ALMANAC 2026–2027
+            <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+              HKG DIRECT 13 CITIES · ALMANAC 2026–2027
             </div>
           </div>
         </a>
@@ -59,25 +64,28 @@ export function Navbar({
             className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
           >
             <Calendar className="h-3.5 w-3.5" />
-            終夜交通與屋台
+            終夜交通攻略
           </a>
         </nav>
 
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <a
             href="#radar"
-            className="hidden items-center gap-2 rounded-sm border border-[var(--rule-strong)] bg-[var(--paper-card)] px-3 py-1.5 text-xs text-[var(--ink)] sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[var(--rule-strong)] bg-[var(--paper-card)] px-3 py-1.5 text-xs text-[var(--ink)] sm:inline-flex"
           >
-            <span className="h-2 w-2 rounded-full bg-[var(--vermilion)]" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--vermilion)]" />
+            <span className="font-mono-tabular font-bold text-[var(--vermilion)]">
+              {city.airportCodes}
+            </span>
+            <span className="text-[var(--rule-strong)]">|</span>
             <span className="font-mono-tabular font-semibold">{selectedDay.shortDate}</span>
             <span className="text-[var(--ink-soft)]">({selectedDay.weekday})</span>
-            <span className="font-medium text-[var(--vermilion)]">{selectedDay.jpLabel}</span>
           </a>
 
           <button
             type="button"
             onClick={onOpenItinerary}
-            className="group relative inline-flex cursor-pointer items-center gap-2 rounded-sm border border-[var(--ink)] bg-[var(--ink)] px-3.5 py-2 text-xs font-semibold tracking-[0.04em] text-[var(--paper-card)] transition-colors hover:border-[var(--vermilion)] hover:bg-[var(--vermilion)] sm:px-4"
+            className="group relative inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-sm border border-[var(--ink)] bg-[var(--ink)] px-3.5 py-2 text-xs font-semibold tracking-[0.04em] text-[var(--paper-card)] transition-colors hover:border-[var(--vermilion)] hover:bg-[var(--vermilion)] sm:px-4"
           >
             <BookmarkCheck className="h-3.5 w-3.5" />
             <span>行程袋</span>

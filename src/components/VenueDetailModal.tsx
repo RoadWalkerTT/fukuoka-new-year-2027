@@ -9,12 +9,8 @@ import {
   Train,
   X,
 } from 'lucide-react'
-import {
-  DAYS,
-  STATUS_META,
-  type DateKey,
-  type Venue,
-} from '../data/fukuokaData'
+import { BASE_DAYS, STATUS_META } from '../data/sharedDays'
+import type { DateKey, Venue } from '../types/almanac'
 
 interface VenueDetailModalProps {
   venue: Venue | null
@@ -56,7 +52,6 @@ export function VenueDetailModal({
       >
         <div className="hakata-ori-rule" aria-hidden="true" />
 
-        {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[var(--rule-strong)] p-5 sm:p-6">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -95,18 +90,16 @@ export function VenueDetailModal({
           </button>
         </div>
 
-        {/* Body */}
         <div className="space-y-6 p-5 sm:p-6">
-          {/* 8-Day Complete Schedule Grid */}
           <div>
             <div className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[var(--vermilion)]">
               8-DAY SCHEDULE & QUICK PIN
             </div>
             <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {DAYS.map((day) => {
+              {BASE_DAYS.map((day) => {
                 const entry = venue.schedule[day.key]
                 const meta = STATUS_META[entry.status]
-                const isPinned = itinerary[day.key].includes(venue.id)
+                const isPinned = (itinerary[day.key] || []).includes(venue.id)
                 const isSelected = day.key === selectedDate
                 const isClosed = entry.status === 'closed'
 
@@ -170,7 +163,6 @@ export function VenueDetailModal({
             </div>
           </div>
 
-          {/* Floor, Transit, Strategy Details */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-sm border border-[var(--rule)] bg-[var(--paper)] p-4">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink)]">
@@ -202,7 +194,6 @@ export function VenueDetailModal({
             </p>
           </div>
 
-          {/* Verification & Official Link */}
           <div className="flex flex-col gap-3 border-t border-[var(--rule)] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
               資料註記：{venue.verificationNote}
