@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { ChevronDown, Search } from 'lucide-react'
 import { STATUS_META } from '../data/sharedDays'
 import type { CityConfig, DateKey, DayMeta, Venue, VenueCategory } from '../types/almanac'
 
@@ -10,6 +11,17 @@ interface OpeningMatrixProps {
   onSelectVenue: (venue: Venue) => void
 }
 
+const MATRIX_CATS: Array<'全部' | VenueCategory> = [
+  '全部',
+  '商場百貨',
+  '景點設施',
+  '神社寺廟',
+  '美食市場',
+  '藥妝家電',
+]
+
+const INITIAL_ROWS = 25
+
 export function OpeningMatrix({
   city,
   days,
@@ -18,13 +30,32 @@ export function OpeningMatrix({
   onSelectVenue,
 }: OpeningMatrixProps) {
   const [catFilter, setCatFilter] = useState<'全部' | VenueCategory>('全部')
+  const [matrixQuery, setMatrixQuery] = useState('')
+  const [showAllRows, setShowAllRows] = useState(false)
 
   useEffect(() => {
     setCatFilter('全部')
+    setMatrixQuery('')
+    setShowAllRows(false)
   }, [city.id])
 
   const venues = city.venues
-  const rows = venues.filter((v) => catFilter === '全部' || v.category === catFilter)
+
+  const rows = useMemo(() => {
+    const q = matrixQuery.trim().toLowerCase()
+    return venues
+      .filter((v) => {
+        if (catFilter !== '全部' && v.category !== catFilter) return false
+        if (q) {
+          const hay = `${v.name} ${v.jpName} ${v.area} ${v.category}`.toLowerCase()
+          if (!hay.includes(q)) return false
+        }
+        return true
+      })
+      .sort((a, b) => (b.popularity ?? 88) - (a.popularity ?? 88))
+  }, [venues, catFilter, matrixQuery])
+
+  const visibleRows = showAllRows || matrixQuery.trim() ? rows : rows.slice(0, INITIAL_ROWS)
 
   return (
     <section
@@ -41,13 +72,27 @@ export function OpeningMatrix({
               {city.name} 跨年 8 日營業狀態總矩陣
             </h2>
             <p className="mt-1.5 text-sm text-[var(--ink-soft)]">
-              橫向對照 12/29 至 01/05 {city.name} {venues.length}{' '}
-              處核心商場與景點。點擊日期欄切換上方雷達，點擊任一地點檢視樓層與攻略細節。
+              橫向對照 12/29 至 01/05 {city.name} 全部 {venues.length}{' '}
+              處人氣商場、景點、市場與藥妝家電。點擊日期欄切換上方雷達，點擊任一地點檢視完整攻略。
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {(['全部', '商場百貨', '景點設施', '神社寺廟'] as const).map((cat) => (
+          <div className="relative w-full lg:w-72">
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-faint)]" />
+            <input
+              type="text"
+              value={matrixQuery}
+              onChange={(e) => setMatrixQuery(e.target.value)}
+              placeholder={`於總表快速過濾${city.name}地點...`}
+              className="w-full rounded-sm border border-[var(--rule-strong)] bg-[var(--paper-card)] py-2 pr-3 pl-9 text-xs text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--vermilion)] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        {/* Category Tabs & Status Legend */}
+        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {MATRIX_CATS.map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -62,22 +107,21 @@ export function OpeningMatrix({
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Status Legend */}
-        <div className="mt-5 flex flex-wrap items-center gap-3 text-xs">
-          {(['open', 'hatsuuri', 'short', 'special', 'closed'] as const).map((status) => {
-            const meta = STATUS_META[status]
-            return (
-              <span
-                key={status}
-                className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-semibold ${meta.bg} ${meta.text} ${meta.border}`}
-              >
-                <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
-                {meta.label}
-              </span>
-            )
-          })}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {(['open', 'hatsuuri', 'short', 'special', 'closed'] as const).map((status) => {
+              const meta = STATUS_META[status]
+              return (
+                <span
+                  key={status}
+                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold ${meta.bg} ${meta.text} ${meta.border}`}
+                >
+                  <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
+                  {meta.label}
+                </span>
+              )
+            })}
+          </div>
         </div>
 
         {/* Timetable Matrix */}
@@ -85,8 +129,8 @@ export function OpeningMatrix({
           <table className="w-full min-w-[1060px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--ink)] bg-[var(--ink)] text-[var(--paper-card)]">
-                <th className="sticky left-0 z-20 w-[235px] bg-[var(--ink)] px-4 py-3.5 text-xs font-semibold tracking-[0.08em]">
-                  地點名稱／商圈
+                <th className="sticky left-0 z-20 w-[245px] bg-[var(--ink)] px-4 py-3.5 text-xs font-semibold tracking-[0.08em]">
+                  地點名稱／商圈（{rows.length} 處）
                 </th>
                 {days.map((day) => {
                   const isActive = day.key === selectedDate
@@ -108,7 +152,7 @@ export function OpeningMatrix({
               </tr>
             </thead>
             <tbody>
-              {rows.map((venue, idx) => (
+              {visibleRows.map((venue, idx) => (
                 <tr
                   key={venue.id}
                   onClick={() => onSelectVenue(venue)}
@@ -116,8 +160,8 @@ export function OpeningMatrix({
                     idx % 2 === 1 ? 'bg-[rgba(246,242,234,0.45)]' : 'bg-[var(--paper-card)]'
                   }`}
                 >
-                  <td className="sticky left-0 z-10 border-r border-[var(--rule-strong)] bg-[var(--paper-card)] px-4 py-3">
-                    <div className="font-editorial text-[14px] font-bold text-[var(--ink)]">
+                  <td className="sticky left-0 z-10 border-r border-[var(--rule-strong)] bg-[var(--paper-card)] px-4 py-2.5">
+                    <div className="font-editorial text-[13.5px] font-bold text-[var(--ink)]">
                       {venue.name}
                     </div>
                     <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--ink-faint)]">
@@ -136,12 +180,12 @@ export function OpeningMatrix({
                     return (
                       <td
                         key={day.key}
-                        className={`border-l border-[var(--rule)] px-2 py-2.5 text-center align-middle ${
+                        className={`border-l border-[var(--rule)] px-2 py-2 text-center align-middle ${
                           isActive ? 'bg-[rgba(199,51,38,0.07)]' : ''
                         } ${isClosed ? 'hatch-closed' : ''}`}
                       >
                         <span
-                          className={`inline-block rounded-[2px] border px-2 py-0.5 text-[11px] font-bold ${meta.bg} ${meta.text} ${meta.border}`}
+                          className={`inline-block whitespace-nowrap rounded-[2px] border px-2 py-0.5 text-[11px] font-bold ${meta.bg} ${meta.text} ${meta.border}`}
                         >
                           {meta.shortLabel}
                         </span>
@@ -156,6 +200,19 @@ export function OpeningMatrix({
             </tbody>
           </table>
         </div>
+
+        {!showAllRows && !matrixQuery.trim() && rows.length > INITIAL_ROWS && (
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllRows(true)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-[var(--ink)] bg-[var(--paper-card)] px-5 py-2.5 text-xs font-bold text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
+            >
+              <ChevronDown className="h-4 w-4" />
+              展開全部 {rows.length} 處時刻表（尚餘 {rows.length - INITIAL_ROWS} 列）
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

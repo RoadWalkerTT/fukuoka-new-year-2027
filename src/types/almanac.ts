@@ -10,7 +10,7 @@ export type DateKey =
 
 export type DayStatus = 'open' | 'short' | 'hatsuuri' | 'closed' | 'special'
 
-export type VenueCategory = '商場百貨' | '景點設施' | '神社寺廟'
+export type VenueCategory = '商場百貨' | '景點設施' | '神社寺廟' | '美食市場' | '藥妝家電'
 
 export type CityId =
   | 'fukuoka'
@@ -48,6 +48,7 @@ export interface Venue {
   officialUrl: string
   floorNotes: string
   insiderTip: string
+  popularity?: number
   schedule: Record<DateKey, DaySchedule>
 }
 
