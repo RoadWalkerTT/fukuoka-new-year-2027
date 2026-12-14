@@ -20,48 +20,48 @@ export function Navbar({
     <header className="sticky top-0 z-40 border-b border-[var(--rule-strong)] bg-[rgba(246,242,234,0.94)] backdrop-blur-md">
       <div className="hakata-ori-rule" aria-hidden="true" />
       <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
-        <a href="#top" className="group flex items-center gap-3 focus:outline-none">
-          <span className="hanko-seal h-9 w-9 rounded-[3px] text-[13px] transition-transform duration-200 group-hover:scale-105">
+        <a href="#top" className="group flex shrink-0 items-center gap-3 focus:outline-none">
+          <span className="hanko-seal h-9 w-9 shrink-0 rounded-[3px] text-[13px] transition-transform duration-200 group-hover:scale-105">
             {city.sealText}
           </span>
-          <div className="leading-tight">
+          <div className="leading-tight whitespace-nowrap">
             <div className="font-editorial text-[15px] font-bold tracking-[0.05em] text-[var(--ink)] sm:text-[17px]">
               日本年末年始編年誌
               <span className="ml-2 hidden text-[13px] font-semibold text-[var(--vermilion)] sm:inline">
                 {city.name}版
               </span>
             </div>
-            <div className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[var(--ink-soft)]">
-              HKG DIRECT 13 CITIES · ALMANAC 2026–2027
+            <div className="font-mono-tabular text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-soft)]">
+              HKG DIRECT 13 CITIES · 2026–2027
             </div>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-7 text-[13px] font-medium tracking-[0.04em] text-[var(--ink-soft)] lg:flex">
+        <nav className="hidden items-center gap-4 text-[13px] font-medium tracking-[0.03em] text-[var(--ink-soft)] whitespace-nowrap lg:flex xl:gap-6">
           <a
             href="#radar"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
+            className="inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
           >
             <Compass className="h-3.5 w-3.5" />
             當日營業雷達
           </a>
           <a
             href="#matrix"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
+            className="inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
           >
             <Grid3X3 className="h-3.5 w-3.5" />
             8 日時刻總表
           </a>
           <a
             href="#events"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
+            className="inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
           >
             <Sparkles className="h-3.5 w-3.5" />
             元旦限定活動
           </a>
           <a
             href="#transit"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
+            className="inline-flex shrink-0 items-center gap-1.5 transition-colors hover:text-[var(--vermilion)]"
           >
             <Calendar className="h-3.5 w-3.5" />
             終夜交通攻略
