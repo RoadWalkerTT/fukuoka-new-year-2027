@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
+  AlertCircle,
   AlertTriangle,
   ArrowRightLeft,
   Check,
   Copy,
+  ExternalLink,
   Sparkles,
   Trash2,
   X,
@@ -88,7 +90,12 @@ export function ItineraryDrawer({
           if (!v) continue
           const s = v.schedule[day.key]
           const label = STATUS_META[s.status].label
-          const warn = s.status === 'closed' ? ' [注意：當日休館]' : ''
+          const warn =
+            s.status === 'closed'
+              ? ' [注意：當日休館]'
+              : s.status === 'unverified'
+                ? ' [未能驗證：出發前請查官網]'
+                : ''
           lines.push(`  - ${v.name}｜${label} ${s.hours}${warn}`)
         }
       }
@@ -229,13 +236,16 @@ export function ItineraryDrawer({
                 const entry = venue.schedule[activeDay]
                 const meta = STATUS_META[entry.status]
                 const isClosed = entry.status === 'closed'
+                const isUnverified = entry.status === 'unverified'
 
                 const alternatives = isClosed
                   ? venues
                       .filter(
                         (cand) =>
                           cand.id !== venue.id &&
+                          cand.verificationLevel === 'verified' &&
                           cand.schedule[activeDay].status !== 'closed' &&
+                          cand.schedule[activeDay].status !== 'unverified' &&
                           !currentIds.includes(cand.id),
                       )
                       .slice(0, 2)
@@ -247,7 +257,9 @@ export function ItineraryDrawer({
                     className={`rounded-sm border p-4 ${
                       isClosed
                         ? 'border-[var(--vermilion)] bg-[var(--vermilion-soft)]'
-                        : 'border-[var(--rule-strong)] bg-[var(--paper-card)]'
+                        : isUnverified
+                          ? 'border-dashed border-[var(--amber)] bg-[var(--amber-soft)]'
+                          : 'border-[var(--rule-strong)] bg-[var(--paper-card)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -281,6 +293,24 @@ export function ItineraryDrawer({
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
+
+                    {isUnverified && (
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(179,95,20,0.28)] pt-2.5 text-xs text-[var(--amber)]">
+                        <span className="inline-flex items-center gap-1.5 font-semibold">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                          未能驗證 2026–2027 特別時刻，請先至官網確認
+                        </span>
+                        <a
+                          href={venue.officialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-bold underline underline-offset-4 hover:text-[var(--ink)]"
+                        >
+                          前往官網
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      </div>
+                    )}
 
                     {isClosed && (
                       <div className="mt-3 border-t border-[rgba(199,51,38,0.25)] pt-3">

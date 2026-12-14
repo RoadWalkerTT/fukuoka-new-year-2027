@@ -30,21 +30,28 @@ export function OpeningMatrix({
   onSelectVenue,
 }: OpeningMatrixProps) {
   const [catFilter, setCatFilter] = useState<'全部' | VenueCategory>('全部')
+  const [verifiedOnly, setVerifiedOnly] = useState(false)
   const [matrixQuery, setMatrixQuery] = useState('')
   const [showAllRows, setShowAllRows] = useState(false)
 
   useEffect(() => {
     setCatFilter('全部')
+    setVerifiedOnly(false)
     setMatrixQuery('')
     setShowAllRows(false)
   }, [city.id])
 
   const venues = city.venues
+  const verifiedTotal = useMemo(
+    () => venues.filter((v) => v.verificationLevel === 'verified').length,
+    [venues],
+  )
 
   const rows = useMemo(() => {
     const q = matrixQuery.trim().toLowerCase()
     return venues
       .filter((v) => {
+        if (verifiedOnly && v.verificationLevel !== 'verified') return false
         if (catFilter !== '全部' && v.category !== catFilter) return false
         if (q) {
           const hay = `${v.name} ${v.jpName} ${v.area} ${v.category}`.toLowerCase()
@@ -52,8 +59,13 @@ export function OpeningMatrix({
         }
         return true
       })
-      .sort((a, b) => (b.popularity ?? 88) - (a.popularity ?? 88))
-  }, [venues, catFilter, matrixQuery])
+      .sort((a, b) => {
+        const verA = a.verificationLevel === 'verified' ? 0 : 1
+        const verB = b.verificationLevel === 'verified' ? 0 : 1
+        if (verA !== verB) return verA - verB
+        return (b.popularity ?? 88) - (a.popularity ?? 88)
+      })
+  }, [venues, catFilter, verifiedOnly, matrixQuery])
 
   const visibleRows = showAllRows || matrixQuery.trim() ? rows : rows.slice(0, INITIAL_ROWS)
 
@@ -92,6 +104,17 @@ export function OpeningMatrix({
         {/* Category Tabs & Status Legend */}
         <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setVerifiedOnly((v) => !v)}
+              className={`cursor-pointer rounded-[2px] border px-3 py-1.5 text-xs font-bold transition-colors ${
+                verifiedOnly
+                  ? 'border-[var(--pine)] bg-[var(--pine)] text-white'
+                  : 'border-[rgba(31,92,67,0.4)] bg-[var(--pine-soft)] text-[var(--pine)] hover:bg-[var(--pine)] hover:text-white'
+              }`}
+            >
+              只看已驗證 ({verifiedTotal})
+            </button>
             {MATRIX_CATS.map((cat) => (
               <button
                 key={cat}
@@ -109,18 +132,20 @@ export function OpeningMatrix({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            {(['open', 'hatsuuri', 'short', 'special', 'closed'] as const).map((status) => {
-              const meta = STATUS_META[status]
-              return (
-                <span
-                  key={status}
-                  className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold ${meta.bg} ${meta.text} ${meta.border}`}
-                >
-                  <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
-                  {meta.label}
-                </span>
-              )
-            })}
+            {(['open', 'hatsuuri', 'short', 'special', 'closed', 'unverified'] as const).map(
+              (status) => {
+                const meta = STATUS_META[status]
+                return (
+                  <span
+                    key={status}
+                    className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold ${meta.bg} ${meta.text} ${meta.border}`}
+                  >
+                    <span className={`h-2 w-2 rounded-full ${meta.dot}`} />
+                    {meta.label}
+                  </span>
+                )
+              },
+            )}
           </div>
         </div>
 

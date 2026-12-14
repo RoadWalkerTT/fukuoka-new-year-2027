@@ -7,7 +7,13 @@ import { Navbar } from './components/Navbar'
 import { OpeningMatrix } from './components/OpeningMatrix'
 import { VenueDetailModal } from './components/VenueDetailModal'
 import { VenueRadar } from './components/VenueRadar'
-import { CITIES, CITY_MAP, TOTAL_VENUES_COUNT } from './data/cities'
+import {
+  CITIES,
+  CITY_MAP,
+  TOTAL_UNVERIFIED_COUNT,
+  TOTAL_VENUES_COUNT,
+  TOTAL_VERIFIED_COUNT,
+} from './data/cities'
 import { BASE_DAYS } from './data/sharedDays'
 import type { CityId, DateKey, DayMeta, Venue } from './types/almanac'
 
@@ -276,11 +282,12 @@ export function App() {
             <div className="flex items-center gap-2.5">
               <span className="hanko-seal px-2 py-0.5 text-[11px]">日年誌</span>
               <span className="font-editorial text-[16px] font-bold text-[var(--ink)]">
-                香港直飛日本 13 城年末年始 2026–2027 編年誌（共 {TOTAL_VENUES_COUNT} 處核心據點）
+                香港直飛日本 13 城年末年始 2026–2027 編年誌（共 {TOTAL_VENUES_COUNT} 處：已驗證{' '}
+                {TOTAL_VERIFIED_COUNT} 處・未能驗證 {TOTAL_UNVERIFIED_COUNT} 處）
               </span>
             </div>
             <p className="mt-2 max-w-2xl text-xs leading-[1.8] text-[var(--ink-soft)]">
-              本站涵蓋 2026 冬季香港直飛日本全部 13 個定期直航航點（福岡、東京、大阪、札幌、名古屋、沖繩、仙台、廣島、高松、小松金澤、熊本、鹿兒島、大分），資料依據 2026 年 12 月各大商業設施、美術館、觀光單位與鐵道公司之公告及歷年運營規則整理。行前請以各場館與航空公司官網為最終依據。
+              本站採嚴格查核原則：凡標示「已驗證」者均對應 2026–2027 官方或公開年末年始營業公告；凡尚未取得 2026–2027 確定特別時刻之據點一律標註「未能驗證」，不以過往年度或平日時刻替代推估。行前請務必透過各場館官方網站連結作最終確認。
             </p>
           </div>
           <div className="font-mono-tabular text-[11px] text-[var(--ink-faint)]">

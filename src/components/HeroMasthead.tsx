@@ -29,13 +29,14 @@ export function HeroMasthead({
   const stats = venues.reduce(
     (acc, venue) => {
       const s = venue.schedule[selectedDate].status
-      if (s === 'closed') acc.closed += 1
+      if (s === 'unverified') acc.unverified += 1
+      else if (s === 'closed') acc.closed += 1
       else if (s === 'hatsuuri') acc.hatsuuri += 1
       else if (s === 'short' || s === 'special') acc.special += 1
       else acc.open += 1
       return acc
     },
-    { open: 0, hatsuuri: 0, special: 0, closed: 0 },
+    { open: 0, hatsuuri: 0, special: 0, closed: 0, unverified: 0 },
   )
 
   const primaryPreset = city.presetRoutes[0]
@@ -61,7 +62,7 @@ export function HeroMasthead({
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-[2px] border border-[rgba(31,92,67,0.3)] bg-[var(--pine-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--pine)]">
                   <ShieldCheck className="h-3 w-3" />
-                  2026/12 實時核校
+                  2026–2027 嚴格查核・未核實標示未能驗證
                 </span>
               </div>
 
@@ -272,30 +273,38 @@ export function HeroMasthead({
               </p>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 lg:col-span-5">
-              <div className="rounded-sm border border-[rgba(31,92,67,0.25)] bg-[var(--pine-soft)] p-2.5 text-center">
-                <div className="font-mono-tabular text-xl font-bold text-[var(--pine)]">
+            <div className="grid grid-cols-5 gap-1.5 lg:col-span-5">
+              <div className="rounded-sm border border-[rgba(31,92,67,0.25)] bg-[var(--pine-soft)] p-2 text-center">
+                <div className="font-mono-tabular text-lg font-bold text-[var(--pine)]">
                   {stats.open}
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--pine)]">正常營業</div>
+                <div className="text-[10.5px] font-semibold text-[var(--pine)]">正常營業</div>
               </div>
-              <div className="rounded-sm border border-[rgba(199,51,38,0.28)] bg-[var(--vermilion-soft)] p-2.5 text-center">
-                <div className="font-mono-tabular text-xl font-bold text-[var(--vermilion-deep)]">
+              <div className="rounded-sm border border-[rgba(199,51,38,0.28)] bg-[var(--vermilion-soft)] p-2 text-center">
+                <div className="font-mono-tabular text-lg font-bold text-[var(--vermilion-deep)]">
                   {stats.hatsuuri}
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--vermilion-deep)]">初売り</div>
+                <div className="text-[10.5px] font-semibold text-[var(--vermilion-deep)]">
+                  初売り
+                </div>
               </div>
-              <div className="rounded-sm border border-[rgba(179,95,20,0.28)] bg-[var(--amber-soft)] p-2.5 text-center">
-                <div className="font-mono-tabular text-xl font-bold text-[var(--amber)]">
+              <div className="rounded-sm border border-[rgba(179,95,20,0.28)] bg-[var(--amber-soft)] p-2 text-center">
+                <div className="font-mono-tabular text-lg font-bold text-[var(--amber)]">
                   {stats.special}
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--amber)]">時短/特別</div>
+                <div className="text-[10.5px] font-semibold text-[var(--amber)]">時短/特別</div>
               </div>
-              <div className="hatch-closed rounded-sm border border-[var(--rule)] bg-[var(--closed-bg)] p-2.5 text-center">
-                <div className="font-mono-tabular text-xl font-bold text-[var(--closed-text)]">
+              <div className="hatch-closed rounded-sm border border-[var(--rule)] bg-[var(--closed-bg)] p-2 text-center">
+                <div className="font-mono-tabular text-lg font-bold text-[var(--closed-text)]">
                   {stats.closed}
                 </div>
-                <div className="text-[11px] font-semibold text-[var(--closed-text)]">休館公休</div>
+                <div className="text-[10.5px] font-semibold text-[var(--closed-text)]">休館</div>
+              </div>
+              <div className="rounded-sm border border-dashed border-[rgba(23,21,19,0.28)] bg-[#f1eee9] p-2 text-center">
+                <div className="font-mono-tabular text-lg font-bold text-[#6c655d]">
+                  {stats.unverified}
+                </div>
+                <div className="text-[10.5px] font-semibold text-[#6c655d]">未能驗證</div>
               </div>
             </div>
           </div>

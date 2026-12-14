@@ -157,7 +157,8 @@ export function CityDepartureBar({
                     isSelected ? 'text-[rgba(252,251,248,0.72)]' : 'text-[var(--ink-soft)]'
                   }`}
                 >
-                  {city.hatsuuriWave} · {city.venues.length} 處
+                  已驗證 {city.venues.filter((v) => v.verificationLevel === 'verified').length} /{' '}
+                  {city.venues.length} 處
                 </div>
               </button>
             )
