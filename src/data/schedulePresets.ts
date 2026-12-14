@@ -246,14 +246,10 @@ export function hydrateVenues(seeds: CompactVenueSeed[]): Venue[] {
     category: s.category,
     highlightTag: s.highlight,
     transit: s.transit,
-    verificationLevel: s.confirmed ? 'confirmed' : 'pattern',
-    verificationNote:
-      s.note ??
-      (s.confirmed
-        ? '依官方常態及 2026–2027 年末年始營運公告整理'
-        : '依歷年年末年始營運慣例推估，出發前請點選官網確認最終時刻'),
+    verificationLevel: 'unverified',
+    verificationNote: '未能驗證：尚未查獲 2026–2027 年末年始官方公告，請點選官網確認。',
     officialUrl: s.url,
-    floorNotes: s.floor ?? `${s.area}核心人氣據點，一般營運時段約 ${s.hours ?? '10:00–20:00'}，個別專櫃與餐飲最後點餐依現場公告。`,
+    floorNotes: s.floor ?? `${s.area}人氣據點，2026–2027 年末年始特別安排請以官網公告為準。`,
     insiderTip: s.tip,
     popularity: s.pop ?? 82,
     schedule: buildScheduleFromPreset(s.preset, s.hours, s.overrides),

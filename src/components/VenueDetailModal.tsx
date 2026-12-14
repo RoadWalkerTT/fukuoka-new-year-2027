@@ -61,15 +61,15 @@ export function VenueDetailModal({
               <span className="rounded-[2px] border border-[var(--rule-strong)] px-2 py-0.5 font-semibold text-[var(--ink-soft)]">
                 {venue.category}
               </span>
-              {venue.verificationLevel === 'confirmed' ? (
+              {venue.verificationLevel === 'verified' ? (
                 <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--pine-soft)] px-2 py-0.5 font-semibold text-[var(--pine)]">
                   <ShieldCheck className="h-3 w-3" />
-                  2026–2027 公告核校
+                  2026–2027 官方／公開資料已驗證
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--amber-soft)] px-2 py-0.5 font-semibold text-[var(--amber)]">
-                  <AlertCircle className="h-3 w-3" />
-                  往年慣例／出發前核對官網
+                <span className="inline-flex items-center gap-1 rounded-[2px] border border-dashed border-[rgba(23,21,19,0.3)] bg-[#f1eee9] px-2 py-0.5 font-semibold text-[#565049]">
+                  <AlertCircle className="h-3 w-3 text-[var(--amber)]" />
+                  未能驗證・不採往年或平日推測
                 </span>
               )}
             </div>

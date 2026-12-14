@@ -8,7 +8,7 @@ export type DateKey =
   | '2027-01-04'
   | '2027-01-05'
 
-export type DayStatus = 'open' | 'short' | 'hatsuuri' | 'closed' | 'special'
+export type DayStatus = 'open' | 'short' | 'hatsuuri' | 'closed' | 'special' | 'unverified'
 
 export type VenueCategory = '商場百貨' | '景點設施' | '神社寺廟' | '美食市場' | '藥妝家電'
 
@@ -43,7 +43,7 @@ export interface Venue {
   category: VenueCategory
   highlightTag: string
   transit: string
-  verificationLevel: 'confirmed' | 'pattern'
+  verificationLevel: 'verified' | 'unverified'
   verificationNote: string
   officialUrl: string
   floorNotes: string
