@@ -71,6 +71,7 @@ export interface TransitAdvisory {
   frequency: string
   details: string
   warning: string
+  sources?: { label: string; url: string }[]
 }
 
 export interface PresetRoute {
@@ -101,7 +102,7 @@ export const DAYS: DayMeta[] = [
     tag: '年貨採買高峰',
     headline: '市區商場最後全日檔期，鳥栖 Outlets 提早閉館',
     strategy:
-      '鳥栖 Premium Outlets 當日縮短至 19:00；市區百貨食品樓層擠滿採買年節御節料理的當地人。地鐵與西鐵起開始切換土休日時刻表。',
+      '鳥栖 Premium Outlets 當日縮短至 19:00；市區百貨食品樓層擠滿採買年節御節料理的當地人。福岡市地下鐵由 12/30 至 1/3 採休日班表。',
     crowdLevel: '繁忙',
   },
   {
@@ -112,7 +113,7 @@ export const DAYS: DayMeta[] = [
     tag: '全城提早打烊',
     headline: '多數商場 17:00 至 18:00 閉館，夜間轉往跨年與初詣',
     strategy:
-      '除夕務必在 17:00 前結束百貨購物與採買晚餐，並提前預訂除夕夜餐廳。23:00 後可善用福岡地鐵跨年臨時列車與西鐵太宰府終夜運行前往櫛田神社或太宰府初詣。',
+      '除夕務必在 17:00 前結束百貨購物與採買晚餐，並提前預訂除夕夜餐廳。西鐵已公布天神至太宰府的跨年通宵班次；福岡市地下鐵跨年臨時班次待公布，夜間前往櫛田神社等地前請先核對回程末班車。',
     crowdLevel: '極高',
   },
   {
@@ -779,10 +780,10 @@ export const VENUES: Venue[] = [
     transit: '西鐵「太宰府站」步行 5 分鐘（1/1–1/3 西鐵天神直通急行「初詣号」）',
     verificationLevel: 'confirmed',
     verificationNote: '藤本壯介設計之「仮殿」已於 2026 年 5 月拆除，124 年大改修御本殿已於 2026/09/19 重啟正面參拜',
-    officialUrl: 'https://www.dazaifutenmangu.or.jp/',
-    floorNotes: '12/31 深夜起至 1/3 全天 24 小時開放參拜；平常開門 06:30–18:30。表參道梅枝餅老店跨年夜與三日全數營業。',
+    officialUrl: 'https://www.dazaifutenmangu.or.jp/archives/2005',
+    floorNotes: '神社大門由 12/31 06:30 連續開放至 1/4 21:00（日本時間）。店舖、展館及其他服務的營業時間另計。',
     insiderTip:
-      '本年度最大亮點！這是 124 年令和大改修完工後首次新年初詣，且 2027 年適逢菅原道真公逝世 1125 年式年大祭。三日周邊實施全面交通管制，嚴禁自駕，務必搭西鐵電車並於 08:30 前或 17:00 後錯峰參拜。',
+      '本年度最大亮點！這是 124 年令和大改修完工後首次新年初詣，且 2027 年適逢菅原道真公逝世 1125 年式年大祭。周邊部分道路分時段實施交通管制，建議搭西鐵電車前往。',
     schedule: {
       '2026-12-29': { status: 'open', hours: '06:30–18:30' },
       '2026-12-30': { status: 'open', hours: '06:30–18:30' },
@@ -790,7 +791,7 @@ export const VENUES: Venue[] = [
       '2027-01-01': { status: 'special', hours: '24 小時開放', note: '初詣最高峰・西鐵初詣号' },
       '2027-01-02': { status: 'special', hours: '24 小時開放', note: '西鐵直通急行運行' },
       '2027-01-03': { status: 'special', hours: '24 小時開放', note: '至 20:00 左右人潮漸緩' },
-      '2027-01-04': { status: 'open', hours: '06:30–18:30', note: '人潮大幅減緩' },
+      '2027-01-04': { status: 'special', hours: '延續通宵開放，21:00 關門', note: '日本時間；僅指神社大門' },
       '2027-01-05': { status: 'open', hours: '06:30–18:30' },
     },
   },
@@ -880,10 +881,10 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     id: 'dazaifu-reborn',
     title: '太宰府天滿宮・修復御本殿首度初詣',
     jpTitle: '太宰府天満宮 御本殿初詣',
-    period: '2026/12/31 深夜 – 2027/01/03',
+    period: '2026/12/31 06:30 至 2027/01/04 21:00（日本時間）',
     area: '太宰府・近郊',
     category: '初詣祭典',
-    timeText: '三日 24 小時開放參拜',
+    timeText: '期間神社大門連續開放',
     location: '太宰府天滿宮（西鐵太宰府站步行 5 分鐘）',
     summary:
       '歷時 3 年、124 年一度的令和大改修已正式竣工（藤本壯介仮殿已於 2026 年 5 月功成身退），2026 年 9 月 19 日重啟國重要文化財御本殿正面參拜，本季為修復後首場新年初詣。',
@@ -893,8 +894,8 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
       '與櫛田神社、筥崎宮並列福岡獨有「三社參り」新年文化核心',
     ],
     tip: '1/1–1/3 10:00–15:00 參道排隊可達 60 至 90 分鐘，改在 08:00 前或 17:30 後前往體感最佳。',
-    activeDates: ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'],
-    officialUrl: 'https://www.dazaifutenmangu.or.jp/',
+    activeDates: ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'],
+    officialUrl: 'https://www.dazaifutenmangu.or.jp/archives/2005',
   },
   {
     id: 'tamaseseri-2027',
@@ -992,21 +993,29 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
     id: 'subway-ny',
     operator: '福岡市地下鐵',
     route: '空港線・箱崎線・七隈線（跨年臨時列車）',
-    period: '2027/01/01 00:00 – 02:30 左右',
-    frequency: '約 20 至 30 分鐘一班',
+    period: '待官方公布',
+    frequency: '跨年臨時班次待官方公布',
     details:
-      '大晦日末班車後於元旦 0 時至 2 時段加開「年越し臨時列車」：空港線（姪浜—福岡機場）、箱崎線（中洲川端—貝塚）約 30 分間隔（不直通 JR 筑肥線）；七隈線（橋本—博多）約 20–30 分間隔。',
-    warning: '12/30 至 1/3 全線原則套用土休日時刻表，請留意早晚班距。',
+      '福岡市已公布 12/30 至 1/3 採休日班表，跨年臨時列車的詳細時刻將另行公布。',
+    warning: '不要假設凌晨仍有地鐵；出發前請查所乘路線、車站及方向的末班車。',
+    sources: [
+      { label: '福岡市年末年始交通公告', url: 'https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/1215/0701.html' },
+      { label: '福岡市地下鐵最新公告', url: 'https://subway.city.fukuoka.lg.jp/topics/?category=dia' },
+    ],
   },
   {
     id: 'nishitetsu-ny',
     operator: '西日本鐵道（西鐵電車）',
     route: '天神大牟田線・太宰府線（終夜運行＋初詣号）',
     period: '12/31 深夜通宵運行 ／ 1/1–1/3 白天直通急行',
-    frequency: '終夜約 30 分一班 ／ 日間初詣号約 30 分一班',
+    frequency: '跨年通宵約 30 分一班；日間班次見官方時刻表',
     details:
-      '日本少數維持大晦日終夜運行的主要私鐵。12/31 深夜至元旦首班車前，西鐵福岡（天神）至太宰府約每 30 分鐘發車；1/1–1/3 白天（約 09:00–16:00）加開免轉車直通急行「初詣号」。',
-    warning: '太宰府天滿宮周邊於 12/31 晚間至 1/3 實施大規模汽車交通管制，強烈禁止自駕。',
+      '12/31 末班車後至元旦首班車前，西鐵福岡（天神）至太宰府約每 30 分鐘一班，部分班次須在西鐵二日市轉車。1/1–1/3 白天另有直通急行「初詣号」。',
+    warning: '太宰府天滿宮周邊部分道路分時段實施交通管制，建議乘搭西鐵。',
+    sources: [
+      { label: '西鐵跨年通宵時刻表', url: 'https://www.nishitetsu.jp/train/newyear_train2/' },
+      { label: '西鐵 1/1–1/3 直通急行時刻表', url: 'https://www.nishitetsu.jp/train/newyear_train3/' },
+    ],
   },
   {
     id: 'yatai-dining',

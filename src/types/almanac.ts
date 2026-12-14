@@ -86,6 +86,7 @@ export interface TransitAdvisory {
   frequency: string
   details: string
   warning: string
+  sources?: { label: string; url: string }[]
 }
 
 export interface PresetRoute {
