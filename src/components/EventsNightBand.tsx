@@ -254,6 +254,23 @@ export function EventsNightBand({ city, selectedDate, selectedDay }: EventsNight
                   <p className="mt-3.5 text-[13px] leading-[1.75] text-[rgba(246,242,234,0.78)]">
                     {item.details}
                   </p>
+                  {!!item.sources?.length && (
+                    <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                      {item.sources.map(({ label, url }) => (
+                        <li key={url}>
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex min-h-8 items-center gap-1.5 text-xs font-semibold text-[#e6c786] underline underline-offset-4 hover:text-white"
+                          >
+                            {label}
+                            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
                 <div className="mt-4 flex items-start gap-2 rounded-[2px] border border-[rgba(199,51,38,0.45)] bg-[rgba(199,51,38,0.14)] p-3 text-[12px] leading-relaxed text-[#ffb3ab]">
