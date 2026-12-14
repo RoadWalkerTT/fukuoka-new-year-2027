@@ -10,10 +10,19 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/react')) return 'vendor-react'
           if (id.includes('node_modules/lucide-react')) return 'vendor-icons'
-          if (id.includes('/data/cities/extra/fukuoka') || id.includes('/data/cities/extra/tokyo') || id.includes('/data/cities/extra/osaka')) {
+          if (id.includes('/data/verified/')) return 'data-verified'
+          if (
+            id.includes('/data/cities/extra/fukuoka') ||
+            id.includes('/data/cities/extra/tokyo') ||
+            id.includes('/data/cities/extra/osaka')
+          ) {
             return 'data-tier1'
           }
-          if (id.includes('/data/cities/extra/sapporo') || id.includes('/data/cities/extra/nagoya') || id.includes('/data/cities/extra/okinawa')) {
+          if (
+            id.includes('/data/cities/extra/sapporo') ||
+            id.includes('/data/cities/extra/nagoya') ||
+            id.includes('/data/cities/extra/okinawa')
+          ) {
             return 'data-major'
           }
           if (id.includes('/data/cities/extra/')) {
