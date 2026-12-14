@@ -80,9 +80,9 @@ export const TOKYO_CITY: CityConfig = {
       crowdLevel: '極高',
     },
     '2027-01-02': {
-      headline: '三越伊勢丹派 10:00 初売り開跑，高島屋全店仍休館',
+      headline: '三越伊勢丹派 10:00 初売り開跑，高島屋・GINZA SIX・大丸・澀谷 PARCO・東武池袋仍休館',
       strategy:
-        '優先攻略伊勢丹新宿（18:00 提早閉館）與銀座三越。若計畫前往新宿或日本橋高島屋，務必改排至明日 1/3。',
+        '優先攻略伊勢丹新宿（18:00 提早閉館）與銀座三越。特別注意澀谷 PARCO（含任天堂／寶可夢中心）、高島屋、大丸東京、GINZA SIX、松屋銀座與東武池袋本日全數休館，請排至 1/3。',
       crowdLevel: '極高',
     },
     '2027-01-03': {
@@ -409,8 +409,8 @@ export const OSAKA_CITY: CityConfig = {
   },
   dayStrategies: {
     '2026-12-31': {
-      headline: 'USJ 17:00 切換跨年專場，梅田與難波百貨 18:00 閉館',
-      strategy: '未購得 USJ 跨年派對票者，17:00 即須離園。夜間可前往通天閣周邊、道頓堀或搭南海電鐵赴住吉大社跨年初詣。',
+      headline: 'HEP FIVE、難波 Parks、難波 CITY、天王寺 MIO 除夕即休館；USJ 17:00 切換跨年專場',
+      strategy: '請勿於 12/31 前往 HEP FIVE、難波 Parks、難波 CITY 與天王寺 MIO（均 12/31–1/1 連休）。未購得 USJ 跨年專票者 17:00 須離園，夜間可搭南海電鐵赴住吉大社初詣。',
       crowdLevel: '極高',
     },
     '2027-01-01': {
