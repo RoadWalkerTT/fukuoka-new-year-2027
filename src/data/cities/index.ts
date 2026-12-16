@@ -1,4 +1,4 @@
-import type { CityConfig, CityId, Venue } from '../../types/almanac'
+import type { CityConfig, CityId, DateKey, DaySchedule, Venue } from '../../types/almanac'
 import { FUKUOKA_CITY } from './fukuoka'
 import { NAGOYA_CITY, OKINAWA_CITY, OSAKA_CITY, SAPPORO_CITY, TOKYO_CITY } from './majorHubs'
 import {
@@ -60,13 +60,431 @@ function enforceStrictVerification(venue: Venue): Venue {
   }
 }
 
+type AuditCorrection = {
+  url: string
+  summary: string
+  base?: DaySchedule
+  dates?: Partial<Record<DateKey, DaySchedule>>
+}
+
+// Venue-level corrections backed by operator calendars, notices or access rules.
+// Keep other schedule cells intact; current advisories do not predict future closures.
+const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  "oit-amu-plaza-oita": {
+    "url": "https://www.jroitacity.jp/newsevent/detail/index261208.html",
+    "summary": "AMU 主館 1/1 休館；附近市場、交通設施另計。",
+    "dates": {
+      "2027-01-01": {
+        "status": "closed",
+        "hours": "元旦休館"
+      }
+    }
+  },
+  "tak-chichu-art-museum": {
+    "url": "https://benesse-artsite.jp/calendar/monthly.html",
+    "summary": "官曆：1/1、1/4 休館；12/31 15:00 關（14:00 截止入館）。須預約入館時段。",
+    "dates": {
+      "2026-12-31": {
+        "status": "short",
+        "hours": "10:00–15:00",
+        "note": "14:00 最後入館"
+      },
+      "2027-01-01": {
+        "status": "closed",
+        "hours": "元旦休館"
+      }
+    }
+  },
+  "tak-art-house-project": {
+    "url": "https://benesse-artsite.jp/calendar/monthly.html",
+    "summary": "各屋 1/1、1/4 休；12/29–31 與 1/5 きんざ休，其他各屋時間見官曆。",
+    "dates": {
+      "2026-12-31": {
+        "status": "special",
+        "hours": "大部分屋開放",
+        "note": "きんざ休；各屋按官曆"
+      },
+      "2027-01-01": {
+        "status": "closed",
+        "hours": "元旦各屋休館"
+      }
+    }
+  },
+  "tak-teshima-art-museum": {
+    "url": "https://benesse-artsite.jp/calendar/monthly.html",
+    "summary": "官方月曆列 1/1 休館；其他日期按官曆。",
+    "dates": {
+      "2027-01-01": {
+        "status": "closed",
+        "hours": "元旦休館"
+      }
+    }
+  },
+  "ngo-ghibli-park": {
+    "url": "https://ghibli-park.jp/calendar/",
+    "summary": "官曆列 12/28–1/3 及 1/5 休園；1/4 10:00–17:00，須事前預約。",
+    "dates": {
+      "2027-01-05": {
+        "status": "closed",
+        "hours": "休園"
+      }
+    }
+  },
+  "ngo-city-art-museum": {
+    "url": "https://art-museum.city.nagoya.jp/guide/calendar/",
+    "summary": "官方館曆 12/29–1/2 及 1/4 休館；1/3 開館。",
+    "dates": {
+      "2027-01-04": {
+        "status": "closed",
+        "hours": "週一休館"
+      }
+    }
+  },
+  "kmj-zoo-botanical": {
+    "url": "https://www.ezooko.jp/one_html3/pub/default.aspx?c_id=6",
+    "summary": "1/4 按週一例休，未見特別開園公告。海獅館附近部分園路另受工程影響。",
+    "dates": {
+      "2027-01-04": {
+        "status": "closed",
+        "hours": "週一例休",
+        "note": "未見當日特別開園公告"
+      }
+    }
+  },
+  "koj-city-art-museum": {
+    "url": "https://www.city.kagoshima.lg.jp/artmuseum/about.html",
+    "summary": "1/4 按週一例休，未見特別開館公告。",
+    "dates": {
+      "2027-01-04": {
+        "status": "closed",
+        "hours": "週一例休"
+      }
+    }
+  },
+  "koj-kirishima-open-air-museum": {
+    "url": "https://open-air-museum.org/news/news-44468",
+    "summary": "當期展覽官頁列週一休，1/4 未見特別開館公告。",
+    "dates": {
+      "2027-01-04": {
+        "status": "closed",
+        "hours": "週一例休"
+      }
+    }
+  },
+  "oit-myoban-yunohana": {
+    "url": "https://yuno-hana.jp/top_news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
+    "summary": "12/31 露天及包場 16:00 結束，1/1 17:00 結束；1/2 起恢復通常營業。",
+    "dates": {
+      "2026-12-31": {
+        "status": "short",
+        "hours": "露天／包場 10:00–16:00",
+        "note": "15:00 截止；小屋及商店 09:00–16:00"
+      },
+      "2027-01-01": {
+        "status": "short",
+        "hours": "露天／包場 10:00–17:00",
+        "note": "16:00 截止；小屋及商店 10:00–17:00"
+      }
+    }
+  },
+  "kmq-korinbo-tokyu": {
+    "url": "https://www.korinbo-tokyu-square.com/?cd=008715&scd=000253",
+    "summary": "香林坊東急 Square 已於 2025/2/28 終止營業。此紀錄不代表後繼店家。",
+    "base": {
+      "status": "closed",
+      "hours": "已終止營業"
+    }
+  },
+  "kmj-aso-nakadake-crater": {
+    "url": "https://www.aso-volcano.jp/info/",
+    "summary": "截至 12/16：中岳第一火口約 1 公里範圍管制（警戒 2 級）。並非整個阿蘇封閉；跨年出發前再查。",
+    "base": {
+      "status": "unverified",
+      "hours": "跨年通行未確認"
+    }
+  },
+  "oit-kuju-ski-resort": {
+    "url": "https://www.kujyuski.co.jp/media-contents/155",
+    "summary": "12/14 公告：原定 12/18 開季再延期，新日期未公布。並非已確定跨年停駛。",
+    "base": {
+      "status": "unverified",
+      "hours": "開季日期待公告"
+    }
+  },
+  "oit-yabakei-aonodomon": {
+    "url": "https://www.city-nakatsu.jp/doc/2026090700024",
+    "summary": "中津市公告：青之洞門路段繼續禁止車輛通行；行人可通行。出發前再查。",
+    "base": {
+      "status": "unverified",
+      "hours": "車輛禁行；行人可通行"
+    }
+  },
+  "kmj-aeon-mall-kumamoto": {
+    "url": "https://kumamoto.aeonmall.jp/",
+    "summary": "營運方目前公布暫停營業（嘉島湯元水春除外），重開日待公布。跨年不應視為已確定開放。",
+    "base": {
+      "status": "unverified",
+      "hours": "暫停營業；重開日未定"
+    }
+  },
+  "koj-chiringashima": {
+    "url": "https://www.ibusuki.or.jp/tourism/view/chiringashima/",
+    "summary": "跨年不在沙洲步行渡島季節；海岸觀景不受此說法影響。",
+    "base": {
+      "status": "closed",
+      "hours": "非沙洲步行渡島季節"
+    }
+  },
+  "oka-sefa-utaki": {
+    "url": "https://sefa.okinawa/news/category/topics/",
+    "summary": "工程預定至 1/5：御門口之後禁止進入。場外可到達不等於核心拝所開放；出發前查公告。",
+    "base": {
+      "status": "special",
+      "hours": "御門口後禁止進入"
+    }
+  },
+  "kumamoto-kato-shrine": {
+    "url": "https://www.kato-jinja.or.jp/%e4%bb%a4%e5%92%8c9%e5%b9%b4-%e5%88%9d%e8%a9%a3%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
+    "summary": "初詣車輛管制：12/31 21:00 至 1/3 21:00，神社至監物台樹木園、埋門下禁車。1/4 起車輛只可由京町方向進入；參拜時間另查。",
+    "dates": {
+      "2026-12-31": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "21:00 起車輛管制"
+      },
+      "2027-01-01": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "初詣車輛管制"
+      },
+      "2027-01-02": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "初詣車輛管制"
+      },
+      "2027-01-03": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "車輛管制至 21:00"
+      },
+      "2027-01-04": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "車輛只可從京町方向進入"
+      },
+      "2027-01-05": {
+        "status": "unverified",
+        "hours": "參拜時間待確認",
+        "note": "車輛只可從京町方向進入"
+      }
+    }
+  },
+  "koj-ogawa-falls": {
+    "url": "https://minamiosumi-tourism.com/guide/ogawa-no-taki/",
+    "summary": "町規則 08:30–17:00。1/4–5 周邊道路及步道施工，或需繞道；不等於瀑布關閉。",
+    "base": {
+      "status": "open",
+      "hours": "08:30–17:00"
+    },
+    "dates": {
+      "2027-01-04": {
+        "status": "special",
+        "hours": "08:30–17:00",
+        "note": "工程期間，可能須繞道"
+      },
+      "2027-01-05": {
+        "status": "special",
+        "hours": "08:30–17:00",
+        "note": "工程期間，可能須繞道"
+      }
+    }
+  },
+  "koj-fukiagehama-park": {
+    "url": "https://fukiagepark.synapse.kagoshima.jp/sp/sp-content/sp-guide/riyou.html",
+    "summary": "園方常規年末 12/29–31 休園；縣方旅遊案內列 1/1 起正常開放，冬季 08:30–17:00。",
+    "base": {
+      "status": "open",
+      "hours": "08:30–17:00"
+    },
+    "dates": {
+      "2026-12-29": {
+        "status": "closed",
+        "hours": "年末休園"
+      },
+      "2026-12-30": {
+        "status": "closed",
+        "hours": "年末休園"
+      },
+      "2026-12-31": {
+        "status": "closed",
+        "hours": "年末休園"
+      }
+    }
+  },
+  "koj-takachiho-farm": {
+    "url": "https://www.takachiho-bokujou.co.jp/news/20261215-2/",
+    "summary": "農場本年公告：12/31 14:30 結束、1/1 休業，1/2 恢復常規。",
+    "base": {
+      "status": "open",
+      "hours": "09:00–17:00"
+    },
+    "dates": {
+      "2026-12-31": {
+        "status": "short",
+        "hours": "09:00–14:30",
+        "note": "餐廳 13:30 最後點餐"
+      },
+      "2027-01-01": {
+        "status": "closed",
+        "hours": "元旦休業"
+      }
+    }
+  },
+  "oit-harajiri-falls": {
+    "url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/harajiri/harajiri.html",
+    "summary": "道之驛 12/31–1/1 休館；不是瀑布封閉。冬季主要商店 09:00–16:30。",
+    "dates": {
+      "2026-12-31": {
+        "status": "special",
+        "hours": "道之驛休館",
+        "note": "不等於瀑布封閉"
+      },
+      "2027-01-01": {
+        "status": "special",
+        "hours": "道之驛休館",
+        "note": "不等於瀑布封閉"
+      }
+    }
+  },
+  "kmj-izumi-shrine": {
+    "url": "https://www.suizenji.or.jp/news/detail/newyear-prayer-info-2026/",
+    "summary": "以下為授與所。1/1–3 祈願另為 09:00–16:00；1/4–5 不接一般祈願。",
+    "dates": {
+      "2026-12-31": {
+        "status": "special",
+        "hours": "授與所 08:30–17:00、23:00 重開"
+      },
+      "2027-01-01": {
+        "status": "special",
+        "hours": "授與所 00:00–18:00"
+      },
+      "2027-01-02": {
+        "status": "special",
+        "hours": "授與所 08:00–17:00"
+      },
+      "2027-01-03": {
+        "status": "special",
+        "hours": "授與所 08:00–17:00"
+      },
+      "2027-01-04": {
+        "status": "open",
+        "hours": "授與所 08:30–17:00",
+        "note": "不接一般祈願"
+      },
+      "2027-01-05": {
+        "status": "open",
+        "hours": "授與所 08:30–17:00",
+        "note": "不接一般祈願"
+      }
+    }
+  },
+  "koj-kirishima-jingu": {
+    "url": "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+    "summary": "授與所 1/2–3 07:00 開始，1/4–5 至 17:30；參拜與祈願時段另計。",
+    "dates": {
+      "2027-01-02": {
+        "status": "special",
+        "hours": "授與所 07:00 起",
+        "note": "結束時間請看官網"
+      },
+      "2027-01-03": {
+        "status": "special",
+        "hours": "授與所 07:00 起",
+        "note": "結束時間請看官網"
+      },
+      "2027-01-04": {
+        "status": "open",
+        "hours": "授與所至 17:30"
+      },
+      "2027-01-05": {
+        "status": "open",
+        "hours": "授與所至 17:30"
+      }
+    }
+  },
+  "kmj-aso-farm-land": {
+    "url": "https://asofarmland.co.jp/price",
+    "summary": "年末年始部分日遊設施及大阿蘇餐廳暫停；不等於全園關閉，按各設施官網公告。",
+    "base": {
+      "status": "unverified",
+      "hours": "各日遊設施時間不同"
+    }
+  },
+  "kmj-bic-camera-kumamoto": {
+    "url": "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html",
+    "summary": "分店跨年表列除夕及元旦 19:00 關門。",
+    "dates": {
+      "2026-12-31": {
+        "status": "short",
+        "hours": "至 19:00",
+        "note": "開門時間依分店公告"
+      },
+      "2027-01-01": {
+        "status": "short",
+        "hours": "至 19:00",
+        "note": "開門時間依分店公告"
+      }
+    }
+  },
+  "oit-takegawara-onsen": {
+    "url": "https://www.city.beppu.oita.jp/sangyou/onsen/nenmatsu.html",
+    "summary": "別府市公布跨年照常。砂湯一般 21:30 截止受理，繁忙時可能提早。",
+    "base": {
+      "status": "open",
+      "hours": "普通浴 06:30–22:30／砂湯 08:00–22:30"
+    }
+  },
+  "oit-yukemuri-observatory": {
+    "url": "https://beppu-tourism.com/spot/yukemuri-tenbodai/",
+    "summary": "冬季展望台及停車場均為 08:00–21:00，不是 24 小時。",
+    "base": {
+      "status": "open",
+      "hours": "08:00–21:00"
+    }
+  }
+}
+
+function applyAuditCorrection(venue: Venue): Venue {
+  const correction = AUDIT_CORRECTIONS[venue.id]
+  if (!correction) return venue
+
+  const schedule = { ...venue.schedule }
+  let confirmed = false
+  for (const date of Object.keys(schedule) as DateKey[]) {
+    const entry = correction.dates?.[date] ?? correction.base ?? schedule[date]
+    schedule[date] = entry
+    if (entry.status !== 'unverified') confirmed = true
+  }
+
+  return {
+    ...venue,
+    schedule,
+    officialUrl: correction.url,
+    verificationLevel: confirmed ? 'verified' : 'unverified',
+    verificationNote: correction.summary,
+    highlightTag: correction.summary,
+    insiderTip: '',
+    floorNotes: '',
+  }
+}
+
 function buildCity(city: CityConfig, extra: Venue[]): CityConfig {
   const baseWithPop = city.venues.map((v, i) => ({
     ...v,
     popularity: v.popularity ?? Math.max(90, 99 - Math.floor(i / 3)),
   }))
 
-  const venues = [...baseWithPop, ...extra].map(enforceStrictVerification)
+  const venues = [...baseWithPop, ...extra].map(enforceStrictVerification).map(applyAuditCorrection)
   return {
     ...city,
     venues,
