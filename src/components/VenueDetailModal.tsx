@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react'
 import { BASE_DAYS, STATUS_META } from '../data/sharedDays'
+import { accessLabel, isVerifiedOnDay } from '../lib/venueAccess'
 import type { DateKey, Venue } from '../types/almanac'
 
 interface VenueDetailModalProps {
@@ -37,6 +38,7 @@ export function VenueDetailModal({
   }, [venue, onClose])
 
   if (!venue) return null
+  const selectedAccessWarning = venue.schedule[selectedDate].accessWarning
 
   return (
     <div
@@ -61,10 +63,10 @@ export function VenueDetailModal({
               <span className="rounded-[2px] border border-[var(--rule-strong)] px-2 py-0.5 font-semibold text-[var(--ink-soft)]">
                 {venue.category}
               </span>
-              {venue.verificationLevel === 'verified' ? (
+              {isVerifiedOnDay(venue, selectedDate) ? (
                 <span className="inline-flex items-center gap-1 rounded-[2px] bg-[var(--pine-soft)] px-2 py-0.5 font-semibold text-[var(--pine)]">
                   <ShieldCheck className="h-3 w-3" />
-                  2026–2027 官方／公開資料已驗證
+                  所選日期有官方／公開資料
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 rounded-[2px] border border-dashed border-[rgba(23,21,19,0.3)] bg-[#f1eee9] px-2 py-0.5 font-semibold text-[#565049]">
@@ -124,7 +126,7 @@ export function VenueDetailModal({
                       <span
                         className={`mt-1.5 inline-block rounded-[2px] border px-1.5 py-0.5 text-[10px] font-bold ${meta.bg} ${meta.text} ${meta.border}`}
                       >
-                        {meta.label}
+                        {accessLabel(entry)}
                       </span>
                       <div className="font-mono-tabular mt-1.5 text-[12px] font-semibold text-[var(--ink)]">
                         {entry.hours}
@@ -162,6 +164,13 @@ export function VenueDetailModal({
               })}
             </div>
           </div>
+
+          {selectedAccessWarning && (
+            <div className="rounded-sm border border-[var(--amber)] bg-[var(--amber-soft)] p-3 text-sm text-[var(--ink)]">
+              <strong>通行提示：</strong>{selectedAccessWarning}{' '}
+              <a href={venue.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline">官方公告</a>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-sm border border-[var(--rule)] bg-[var(--paper)] p-4">
