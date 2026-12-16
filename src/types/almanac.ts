@@ -33,6 +33,8 @@ export interface DaySchedule {
   status: DayStatus
   hours: string
   note?: string
+  /** Date-specific access restriction or current warning; never treat as a fully open alternative. */
+  accessWarning?: string
 }
 
 export interface Venue {

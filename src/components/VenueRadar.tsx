@@ -14,6 +14,7 @@ import {
   Train,
 } from 'lucide-react'
 import { STATUS_META } from '../data/sharedDays'
+import { accessLabel, isFullyOpenOnDay, isVerifiedOnDay } from '../lib/venueAccess'
 import type { CityConfig, DateKey, DayMeta, Venue, VenueCategory } from '../types/almanac'
 
 interface VenueRadarProps {
@@ -40,6 +41,7 @@ type StatusFilter =
   | 'open-only'
   | 'hatsuuri-only'
   | 'closed-only'
+  | 'limited-only'
   | 'unverified-only'
 type SortMode = 'smart' | 'popularity'
 
@@ -87,8 +89,8 @@ export function VenueRadar({
   }, [venues])
 
   const verifiedCount = useMemo(
-    () => venues.filter((v) => v.verificationLevel === 'verified').length,
-    [venues],
+    () => venues.filter((v) => isVerifiedOnDay(v, selectedDate)).length,
+    [venues, selectedDate],
   )
 
   const filteredVenues = useMemo(() => {
@@ -108,15 +110,10 @@ export function VenueRadar({
         if (categoryFilter !== '全部類型' && venue.category !== categoryFilter) return false
 
         const dayStatus = venue.schedule[selectedDate].status
-        if (statusFilter === 'verified-only' && venue.verificationLevel !== 'verified') return false
-        if (statusFilter === 'unverified-only' && venue.verificationLevel !== 'unverified')
-          return false
-        if (
-          statusFilter === 'open-only' &&
-          (dayStatus === 'closed' || dayStatus === 'unverified')
-        ) {
-          return false
-        }
+        if (statusFilter === 'verified-only' && !isVerifiedOnDay(venue, selectedDate)) return false
+        if (statusFilter === 'unverified-only' && isVerifiedOnDay(venue, selectedDate)) return false
+        if (statusFilter === 'open-only' && !isFullyOpenOnDay(venue, selectedDate)) return false
+        if (statusFilter === 'limited-only' && !venue.schedule[selectedDate].accessWarning) return false
         if (statusFilter === 'hatsuuri-only' && dayStatus !== 'hatsuuri') return false
         if (statusFilter === 'closed-only' && dayStatus !== 'closed') return false
 
@@ -133,8 +130,8 @@ export function VenueRadar({
         if (sortMode === 'popularity') {
           return popB - popA
         }
-        const verA = a.verificationLevel === 'verified' ? 0 : 1
-        const verB = b.verificationLevel === 'verified' ? 0 : 1
+        const verA = isVerifiedOnDay(a, selectedDate) ? 0 : 1
+        const verB = isVerifiedOnDay(b, selectedDate) ? 0 : 1
         if (verA !== verB) return verA - verB
         const sa = priorityOrder[a.schedule[selectedDate].status]
         const sb = priorityOrder[b.schedule[selectedDate].status]
@@ -228,6 +225,7 @@ export function VenueRadar({
                   { id: 'all', label: '全部狀態' },
                   { id: 'verified-only', label: `已驗證 (${verifiedCount})` },
                   { id: 'open-only', label: '已驗證有營業' },
+                  { id: 'limited-only', label: '通行受限' },
                   { id: 'hatsuuri-only', label: '只看初売り' },
                   { id: 'closed-only', label: '檢視休館地雷' },
                   { id: 'unverified-only', label: '未能驗證' },
@@ -331,7 +329,7 @@ export function VenueRadar({
                 const meta = STATUS_META[today.status]
                 const isPinned = pinnedIdsForDate.includes(venue.id)
                 const isClosed = today.status === 'closed'
-                const isUnverified = venue.verificationLevel === 'unverified'
+                const isUnverified = !isVerifiedOnDay(venue, selectedDate)
                 const pop = venue.popularity ?? 88
 
                 return (
@@ -366,7 +364,7 @@ export function VenueRadar({
                           className={`inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-bold ${meta.bg} ${meta.text} ${meta.border}`}
                         >
                           <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
-                          {meta.label}
+                          {accessLabel(today)}
                         </span>
                       </div>
 
@@ -414,7 +412,7 @@ export function VenueRadar({
                         <span>{venue.transit}</span>
                       </div>
 
-                      {venue.verificationLevel === 'verified' ? (
+                      {!isUnverified ? (
                         <div className="mt-3 flex items-start gap-1.5 rounded-[2px] border border-[rgba(31,92,67,0.28)] bg-[var(--pine-soft)] px-2.5 py-1.5 text-[11px] text-[var(--pine)]">
                           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                           <span className="line-clamp-2">{venue.verificationNote}</span>
@@ -422,7 +420,7 @@ export function VenueRadar({
                       ) : (
                         <div className="mt-3 flex items-start gap-1.5 rounded-[2px] border border-dashed border-[rgba(23,21,19,0.28)] bg-[#f1eee9] px-2.5 py-1.5 text-[11px] text-[#565049]">
                           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--amber)]" />
-                          <span>未能驗證 2026–2027 特別時刻，不採平日／往年推測，請點選官網查證</span>
+                          <span>所選日期時刻未能驗證，請點選官網查證</span>
                         </div>
                       )}
                     </div>

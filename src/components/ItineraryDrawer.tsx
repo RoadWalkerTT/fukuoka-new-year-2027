@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { BASE_DAYS, STATUS_META } from '../data/sharedDays'
+import { accessLabel, isFullyOpenOnDay, itineraryVenueLines } from '../lib/venueAccess'
 import type { CityConfig, CityId, DateKey, Venue } from '../types/almanac'
 
 interface ItineraryDrawerProps {
@@ -88,15 +89,7 @@ export function ItineraryDrawer({
         for (const id of ids) {
           const v = cMap.get(id)
           if (!v) continue
-          const s = v.schedule[day.key]
-          const label = STATUS_META[s.status].label
-          const warn =
-            s.status === 'closed'
-              ? ' [注意：當日休館]'
-              : s.status === 'unverified'
-                ? ' [未能驗證：出發前請查官網]'
-                : ''
-          lines.push(`  - ${v.name}｜${label} ${s.hours}${warn}`)
+          lines.push(...itineraryVenueLines(v, day.key))
         }
       }
       lines.push('')
@@ -125,7 +118,7 @@ export function ItineraryDrawer({
       aria-label="我的日本元旦行程袋"
     >
       <div
-        className="flex h-full w-full max-w-xl flex-col border-l border-[var(--ink)] bg-[var(--paper)] shadow-2xl"
+        className="flex h-full min-h-0 w-full max-w-xl flex-col overflow-hidden border-l border-[var(--ink)] bg-[var(--paper)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="hakata-ori-rule" aria-hidden="true" />
@@ -220,7 +213,7 @@ export function ItineraryDrawer({
         </div>
 
         {/* Drawer Content */}
-        <div className="editorial-scroll flex-1 space-y-5 overflow-y-auto p-5">
+        <div className="editorial-scroll min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
           {currentVenues.length === 0 ? (
             <div className="rounded-sm border border-dashed border-[var(--rule-strong)] bg-[var(--paper-card)] px-5 py-8 text-center">
               <div className="font-editorial text-base font-bold text-[var(--ink)]">
@@ -243,9 +236,7 @@ export function ItineraryDrawer({
                       .filter(
                         (cand) =>
                           cand.id !== venue.id &&
-                          cand.verificationLevel === 'verified' &&
-                          cand.schedule[activeDay].status !== 'closed' &&
-                          cand.schedule[activeDay].status !== 'unverified' &&
+                          isFullyOpenOnDay(cand, activeDay) &&
                           !currentIds.includes(cand.id),
                       )
                       .slice(0, 2)
@@ -275,7 +266,7 @@ export function ItineraryDrawer({
                             <span
                               className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[11px] font-bold ${meta.bg} ${meta.text} ${meta.border}`}
                             >
-                              {meta.label}
+                              {accessLabel(entry)}
                             </span>
                             <span className="font-mono-tabular font-semibold text-[var(--ink)]">
                               {entry.hours}
@@ -294,7 +285,17 @@ export function ItineraryDrawer({
                       </button>
                     </div>
 
-                    {isUnverified && (
+                    {entry.note && (
+                      <p className="mt-2 text-xs text-[var(--ink-soft)]">{entry.note}</p>
+                    )}
+                    {entry.accessWarning && (
+                      <div className="mt-3 rounded-sm border border-[var(--amber)] bg-[var(--amber-soft)] p-2.5 text-sm text-[var(--ink)]">
+                        <strong>通行提示：</strong>{entry.accessWarning}{' '}
+                        <a href={venue.officialUrl} target="_blank" rel="noreferrer" className="font-bold underline">官方公告</a>
+                      </div>
+                    )}
+
+                    {isUnverified && !entry.accessWarning && (
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(179,95,20,0.28)] pt-2.5 text-xs text-[var(--amber)]">
                         <span className="inline-flex items-center gap-1.5 font-semibold">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -383,7 +384,7 @@ export function ItineraryDrawer({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--rule-strong)] bg-[var(--paper-card)] p-4">
+        <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-t border-[var(--rule-strong)] bg-[var(--paper-card)] p-4">
           <button
             type="button"
             onClick={() => onClearCity(city.id)}

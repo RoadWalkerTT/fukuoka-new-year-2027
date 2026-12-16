@@ -992,8 +992,8 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
   {
     id: 'subway-ny',
     operator: '福岡市地下鐵',
-    route: '空港線・箱崎線・七隈線（跨年臨時列車）',
-    period: '待官方公布',
+    route: '空港線・箱崎線・七隈線（假日班次與除夕加班車）',
+    period: '12/30–1/3 假日班次（日本時間）',
     frequency: '跨年臨時班次待官方公布',
     details:
       '福岡市已公布 12/30 至 1/3 採休日班表，跨年臨時列車的詳細時刻將另行公布。',

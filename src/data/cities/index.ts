@@ -200,7 +200,8 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     "summary": "截至 12/16：中岳第一火口約 1 公里範圍管制（警戒 2 級）。並非整個阿蘇封閉；跨年出發前再查。",
     "base": {
       "status": "unverified",
-      "hours": "跨年通行未確認"
+      "hours": "跨年通行未確認",
+      "accessWarning": "截至 2026/12/16，噴火警戒 2 級：中岳第一火口約 1 公里範圍禁止進入。只限火口周邊；跨年出發前再查。"
     }
   },
   "oit-kuju-ski-resort": {
@@ -236,11 +237,12 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     }
   },
   "oka-sefa-utaki": {
-    "url": "https://sefa.okinawa/news/category/topics/",
+    "url": "https://sefa.okinawa/news/topics/713/",
     "summary": "工程預定至 1/5：御門口之後禁止進入。場外可到達不等於核心拝所開放；出發前查公告。",
     "base": {
       "status": "special",
-      "hours": "御門口後禁止進入"
+      "hours": "御門口後禁止進入",
+      "accessWarning": "工程預定至 2027/1/5（含當日），御門口之後禁止進入。出發前再查有否延長。"
     }
   },
   "kumamoto-kato-shrine": {
@@ -470,6 +472,9 @@ function applyAuditCorrection(venue: Venue): Venue {
     ...venue,
     schedule,
     officialUrl: correction.url,
+    transit: venue.id === 'kmj-aso-nakadake-crater'
+      ? '火口周邊目前禁止進入；請先查看官方管制公告，不要沿火口交通路線前往管制區。'
+      : venue.transit,
     verificationLevel: confirmed ? 'verified' : 'unverified',
     verificationNote: correction.summary,
     highlightTag: correction.summary,
