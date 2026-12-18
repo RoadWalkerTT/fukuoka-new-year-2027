@@ -12,13 +12,14 @@ import { mkVerified, UV, type VerifiedVenueRecord } from './types'
  */
 export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   'canal-city': {
+    officialUrl: 'https://canalcity.co.jp/information/detail/66',
     verificationNote:
-      '已驗證（eggsnthingsjapan.com、happy-bag.biz 2026–2027 公開資料；canalcity.co.jp）：2027/01/01（五）10:00 元旦照常營業並舉辦初売り與福袋販售；12/31 確切縮短時刻待官網正式公告',
-    schedule: mkVerified({ status: 'open', hours: '10:00–21:00', note: '餐飲至 23:00' }, {
-      '2026-12-31': UV('大晦日確切縮短時刻尚未公布，請核對官網'),
-      '2027-01-01': { status: 'hatsuuri', hours: '10:00–21:00', note: '元旦照常營業＆初売り（餐飲至 23:00，各店略有差異）' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:00–21:00', note: '餐飲至 23:00' },
-      '2027-01-03': { status: 'hatsuuri', hours: '10:00–21:00', note: '餐飲至 23:00' },
+      '已驗證（博多運河城 2026/12/16 官方公告）：12/31 商店 10:00–19:00、餐廳 11:00–21:00；1/1 起恢復通常營業。個別店舖另計。',
+    highlightTag: '元旦照常營業',
+    floorNotes: '12/31 商店 10:00–19:00、餐廳 11:00–21:00；1/1 起商店 10:00–21:00、餐廳 11:00–23:00。個別店舖時段請查官方公告。',
+    insiderTip: '元旦博多與天神多家百貨休館，可改到運河城；商店一般 10:00 開門，餐廳一般 11:00 開門。',
+    schedule: mkVerified({ status: 'open', hours: '10:00–21:00', note: '餐廳 11:00–23:00，個別店舖另計' }, {
+      '2026-12-31': { status: 'short', hours: '10:00–19:00', note: '餐廳 11:00–21:00，個別店舖另計' },
     }),
   },
   'lalaport-fukuoka': {
