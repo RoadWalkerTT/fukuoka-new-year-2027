@@ -1,3 +1,4 @@
+import { DAZAIFU_BUS_NEW_YEAR, FUKUOKA_SUBWAY_NYE } from './fukuokaHolidayTransit'
 export type DateKey =
   | '2026-12-29'
   | '2026-12-30'
@@ -113,7 +114,7 @@ export const DAYS: DayMeta[] = [
     tag: '全城提早打烊',
     headline: '多數商場 17:00 至 18:00 閉館，夜間轉往跨年與初詣',
     strategy:
-      '除夕務必在 17:00 前結束百貨購物與採買晚餐，並提前預訂除夕夜餐廳。西鐵已公布天神至太宰府的跨年通宵班次；福岡市地下鐵跨年臨時班次待公布，夜間前往櫛田神社等地前請先核對回程末班車。',
+      '除夕務必在 17:00 前結束百貨購物與採買晚餐，並提前預訂除夕夜餐廳。西鐵已公布天神至太宰府的跨年通宵班次；福岡市地鐵空港線、箱崎線與七隈線於 1/1 凌晨 0 時至 2 時段合計加開 30 班（日本時間），非通宵；請按車站及方向核對回程末班車。',
     crowdLevel: '極高',
   },
   {
@@ -627,7 +628,7 @@ export const VENUES: Venue[] = [
     area: '百道濱・海灣',
     category: '景點設施',
     highlightTag: '年末年始無休・元旦贈限量貼紙',
-    transit: 'JR 香椎線「海之中道站」步行 5 分鐘，或博多埠頭搭市營渡輪 20 分鐘',
+    transit: 'JR 香椎線「海ノ中道站」步行約 5 分鐘，或從博多埠頭搭安田產業汽船「うみなかライン」約 20 分鐘；12/29–1/5 回程末班 17:35（日本時間），出發前請查營運狀況',
     verificationLevel: 'unverified',
     verificationNote: '依海洋世界海之中道官方冬季營業公告整理，最終入館 16:00',
     officialUrl: 'https://marine-world.jp/',
@@ -777,9 +778,9 @@ export const VENUES: Venue[] = [
     area: '太宰府・近郊',
     category: '神社寺廟',
     highlightTag: '2026/09 御本殿重啟後首度初詣',
-    transit: '西鐵「太宰府站」步行 5 分鐘（1/1–1/3 西鐵天神直通急行「初詣号」）',
+    transit: '西鐵「太宰府站」步行 5 分鐘。' + DAZAIFU_BUS_NEW_YEAR.summary,
     verificationLevel: 'unverified',
-    verificationNote: '藤本壯介設計之「仮殿」已於 2026 年 5 月拆除，124 年大改修御本殿已於 2026/09/19 重啟正面參拜',
+    verificationNote: '124 年大改修後，御本殿已於 2026/09/19 重啟正面參拜',
     officialUrl: 'https://www.dazaifutenmangu.or.jp/archives/2005',
     floorNotes: '神社大門由 12/31 06:30 連續開放至 1/4 21:00（日本時間）。店舖、展館及其他服務的營業時間另計。',
     insiderTip:
@@ -887,7 +888,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     timeText: '期間神社大門連續開放',
     location: '太宰府天滿宮（西鐵太宰府站步行 5 分鐘）',
     summary:
-      '歷時 3 年、124 年一度的令和大改修已正式竣工（藤本壯介仮殿已於 2026 年 5 月功成身退），2026 年 9 月 19 日重啟國重要文化財御本殿正面參拜，本季為修復後首場新年初詣。',
+      '歷時 3 年、124 年一度的令和大改修已正式竣工，2026 年 9 月 19 日重啟國重要文化財御本殿正面參拜，本季為修復後首場新年初詣。',
     highlights: [
       '2027 年適逢菅原道真公逝世 1125 年式年大祭，歷史意義非凡',
       '12/31 深夜西鐵天神至太宰府終夜行駛；1/1–1/3 白天加開直通急行「初詣号」',
@@ -944,7 +945,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     period: '2026/12/29 – 2027/01/05',
     area: '百道濱・海灣',
     category: '冬季體驗',
-    timeText: '福岡塔 09:30–22:00（無早朝初日出）；燈飾日落後至 22:00',
+    timeText: '展望室 09:30–22:00（最遲 21:30 入場）；外牆點燈 1/1 00:00–00:30，及 1/1–1/11 每晚 17:00–23:00（日本時間）',
     location: '福岡塔南側廣場 / BOSS E・ZO FUKUOKA 周邊',
     summary:
       '百道濱海灣區為元旦重要觀光娛樂聚落。福岡塔 2027 年官方公告不舉辦早朝初日出營業，維持 09:30–22:00 正常開館並於 1/1–1/11 點亮「祝 2027」新年點燈；BOSS E・ZO 於 1/1 營業 11:00–18:00 並舉辦新春鐵道樂園。',
@@ -964,7 +965,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
       '2027-01-04',
       '2027-01-05',
     ],
-    officialUrl: 'https://www.fukuokatower.co.jp/',
+    officialUrl: 'https://www.fukuokatower.co.jp/event/archives/286',
   },
   {
     id: 'hatsuuri-wave',
@@ -994,13 +995,12 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
     operator: '福岡市地下鐵',
     route: '空港線・箱崎線・七隈線（假日班次與除夕加班車）',
     period: '12/30–1/3 假日班次（日本時間）',
-    frequency: '跨年臨時班次待官方公布',
-    details:
-      '福岡市已公布 12/30 至 1/3 採休日班表，跨年臨時列車的詳細時刻將另行公布。',
-    warning: '不要假設凌晨仍有地鐵；出發前請查所乘路線、車站及方向的末班車。',
+    frequency: '1/1 凌晨 0 時至 2 時段加開 30 班',
+    details: FUKUOKA_SUBWAY_NYE.summary + ' 空港線與箱崎線共 20 班、七隈線 10 班；其餘時間按假日班表。',
+    warning: '不要假設有凌晨轉乘或機場接駁；出發前請查所乘路線、車站及方向的末班車。',
     sources: [
       { label: '福岡市年末年始交通公告', url: 'https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/1215/0701.html' },
-      { label: '福岡市地下鐵最新公告', url: 'https://subway.city.fukuoka.lg.jp/topics/?category=dia' },
+      { label: '福岡市地鐵加班車公告及時刻表', url: FUKUOKA_SUBWAY_NYE.url },
     ],
   },
   {
@@ -1011,11 +1011,22 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
     frequency: '跨年通宵約 30 分一班；日間班次見官方時刻表',
     details:
       '12/31 末班車後至元旦首班車前，西鐵福岡（天神）至太宰府約每 30 分鐘一班，部分班次須在西鐵二日市轉車。1/1–1/3 白天另有直通急行「初詣号」。',
-    warning: '太宰府天滿宮周邊部分道路分時段實施交通管制，建議乘搭西鐵。',
+    warning: DAZAIFU_BUS_NEW_YEAR.summary + ' 神社周邊部分道路分時段實施交通管制。',
     sources: [
       { label: '西鐵跨年通宵時刻表', url: 'https://www.nishitetsu.jp/train/newyear_train2/' },
       { label: '西鐵 1/1–1/3 直通急行時刻表', url: 'https://www.nishitetsu.jp/train/newyear_train3/' },
+      { label: '西鐵巴士年末年始停駛安排', url: DAZAIFU_BUS_NEW_YEAR.url },
     ],
+  },
+  {
+    id: 'uminaka-ferry',
+    operator: '安田產業汽船',
+    route: '博多埠頭（Bayside Place）↔ 海之中道「うみなかライン」',
+    period: '12/29–1/5 按 B 班表（日本時間）',
+    frequency: '船程約 20 分鐘；海之中道末班回程 17:35',
+    details: '下船步行約 1 分鐘到海洋世界。這條直達線並非市營渡輪；另可搭 JR 香椎線到海ノ中道站。',
+    warning: '班次可能因天氣調整，出發前查官方營運狀況。',
+    sources: [{ label: '安田產業汽船官方班表', url: 'https://yasuda-gp.net/hakata/uminaka-3' }],
   },
   {
     id: 'yatai-dining',
@@ -1046,7 +1057,7 @@ export const PRESET_ROUTES: PresetRoute[] = [
   },
   {
     id: 'preset-jan3',
-    title: '1/3 三社參り＋筥崎宮玉取祭',
+    title: '1/3 太宰府初詣＋筥崎宮玉取祭',
     dateKey: '2027-01-03',
     subtitle: '早訪修復後太宰府御本殿，13:00 卡位 500 年天下奇祭',
     venueIds: ['dazaifu-tenmangu', 'hakozakigu', 'daimaru-fukuoka', 'amu-plaza-hakata'],

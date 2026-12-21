@@ -10,6 +10,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
+import { DAZAIFU_BUS_NEW_YEAR, FUKUOKA_SUBWAY_NYE } from '../data/fukuokaHolidayTransit'
 import { BASE_DAYS, STATUS_META } from '../data/sharedDays'
 import { accessLabel, isFullyOpenOnDay, itineraryVenueLines } from '../lib/venueAccess'
 import type { CityConfig, CityId, DateKey, Venue } from '../types/almanac'
@@ -86,6 +87,14 @@ export function ItineraryDrawer({
         const ids = plan[day.key] || []
         if (ids.length === 0) continue
         lines.push(`■ ${day.shortDate}（週${day.weekday}・${day.jpLabel}）`)
+        if (c.id === 'fukuoka') {
+          if (day.key === '2026-12-31' || day.key === '2027-01-01') {
+            lines.push(`  交通：${FUKUOKA_SUBWAY_NYE.summary} ${FUKUOKA_SUBWAY_NYE.url}`)
+          }
+          if (day.key >= '2027-01-01' && day.key <= '2027-01-03' && ids.includes('dazaifu-tenmangu')) {
+            lines.push(`  交通：${DAZAIFU_BUS_NEW_YEAR.summary} ${DAZAIFU_BUS_NEW_YEAR.url}`)
+          }
+        }
         for (const id of ids) {
           const v = cMap.get(id)
           if (!v) continue
