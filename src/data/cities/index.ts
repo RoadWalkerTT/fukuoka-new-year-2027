@@ -205,11 +205,12 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     }
   },
   "oit-kuju-ski-resort": {
-    "url": "https://www.kujyuski.co.jp/media-contents/155",
-    "summary": "12/14 公告：原定 12/18 開季再延期，新日期未公布。並非已確定跨年停駛。",
+    "url": "https://www.kujyuski.co.jp/media-contents/157",
+    "summary": "12/20 官方宣布預定 12/23 開季；跨年各日實際營業時間、雪道及纜車未確認。出發前查雪況、開放設施及道路。",
     "base": {
       "status": "unverified",
-      "hours": "開季日期待公告"
+      "hours": "預定 12/23 開季；跨年時段待確認",
+      "note": "勿視為保證開放的替代行程；確認實際營業及雪況後再出發。"
     }
   },
   "oit-yabakei-aonodomon": {

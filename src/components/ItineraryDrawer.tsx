@@ -1,3 +1,4 @@
+import { needsSakurajimaFerry, sakurajimaFerryNote, SAKURAJIMA_FERRY } from '../data/kagoshimaHolidayTransit'
 import { useEffect, useState } from 'react'
 import {
   AlertCircle,
@@ -94,6 +95,9 @@ export function ItineraryDrawer({
           if (day.key >= '2027-01-01' && day.key <= '2027-01-03' && ids.includes('dazaifu-tenmangu')) {
             lines.push(`  交通：${DAZAIFU_BUS_NEW_YEAR.summary} ${DAZAIFU_BUS_NEW_YEAR.url}`)
           }
+        }
+        if (c.id === 'kagoshima' && ids.some(needsSakurajimaFerry)) {
+          lines.push(`  交通：${sakurajimaFerryNote(day.key)} ${SAKURAJIMA_FERRY.url}`)
         }
         for (const id of ids) {
           const v = cMap.get(id)

@@ -1,3 +1,4 @@
+import { SAKURAJIMA_FERRY } from '../kagoshimaHolidayTransit'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
 
 function makeSchedule(
@@ -860,9 +861,9 @@ export const KUMAMOTO_CITY: CityConfig = {
     badge: '九州核心跨年動線',
     title: '元旦仰望熊本城天守閣初詣，1/2 攻佔鶴屋百貨與上下通初売り',
     description:
-      '熊本市區緊湊好逛，搭乘路面電車即可輕鬆串聯熊本站、櫻町、熊本城與通町筋。元旦當日由「加藤神社初詣 → 熊本城天守閣 → 櫻町熊本」無縫銜接，1/2 再轉戰鶴屋百貨與上下通拱廊街。',
+      '熊本市區緊湊好逛，搭乘路面電車即可輕鬆串聯熊本站、櫻町、熊本城與通町筋。元旦當日由「加藤神社初詣 → 熊本城北口入園、南口退園 → 櫻町熊本」串聯；行幸坂僅可下行，前往二之丸須經城彩苑側繞道，1/2 再轉戰鶴屋百貨與上下通拱廊街。',
     bestWindowLabel: 'JAN 1 WALKING LOOP',
-    bestWindowValue: '加藤神社 → 熊本城 → 櫻町熊本（全步行可達）',
+    bestWindowValue: '加藤神社 → 熊本城（北入南出）→ 櫻町熊本',
     accessLabel: 'EXTENSION TIP',
     accessValue: '搭九州新幹線僅 33 分鐘即可直達博多串聯雙城',
     imageUrl: '/images/dazaifu-shrine.jpg',
@@ -871,7 +872,7 @@ export const KUMAMOTO_CITY: CityConfig = {
   dayStrategies: {
     '2027-01-01': {
       headline: '櫻町熊本、熊本城與加藤神社元旦照常開放，鶴屋百貨休館',
-      strategy: '步行串聯加藤神社初詣、熊本城天守閣與櫻町熊本商場（含熊本熊村與巴士總站）。',
+      strategy: '步行串聯加藤神社初詣、熊本城天守閣與櫻町熊本商場。熊本城 1/1 北口入、南口出；行幸坂只可下行，前往二之丸須經城彩苑側繞道。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
@@ -960,6 +961,21 @@ export const KUMAMOTO_CITY: CityConfig = {
   ],
   events: [
     {
+      id: 'kumamoto-ev-wakuwakuza',
+      title: '湧湧座新春短劇「細川家名君傳」',
+      jpTitle: 'わくわく座新春特別企画「細川家名君伝」',
+      period: '2027/01/02 – 2027/01/04',
+      area: '熊本中心部',
+      category: '冬季體驗',
+      timeText: '11:00／13:00／15:00（日本時間）',
+      location: '熊本城博物館 湧湧座 2F ものがたり御殿',
+      summary: '熊本市公布新春短劇，講述細川重賢公的故事。需支付博物館入館費。',
+      highlights: ['每日三場', '需入館費', '全日開館時段請查館方'],
+      tip: '城彩苑商店與博物館營業時間各自獨立，請按演出時刻安排。',
+      activeDates: ['2027-01-02', '2027-01-03', '2027-01-04'],
+      officialUrl: 'https://www.city.kumamoto.jp/smart/article/pub/detail.aspx?cls=2&id=18896',
+    },
+    {
       id: 'kumamoto-ev-1',
       title: '熊本城迎新開園＆阿蘇冬景公路自駕',
       jpTitle: '熊本城お正月・阿蘇冬旅',
@@ -1038,11 +1054,11 @@ export const KAGOSHIMA_CITY: CityConfig = {
     badge: '薩摩新春風物詩',
     title: '眺望櫻島活火山迎接元旦曙光，1/2 感受山形屋「紅花太鼓」初商い',
     description:
-      '鹿兒島將新年首賣稱為「初商い（Hatsu-akinai）」。元旦推薦搭 15 分鐘櫻島渡輪遠眺火山或赴仙巖園賞海景庭園，晚上在 AMU PLAZA 鹿兒島品嚐黑豬涮涮鍋；1/2 上午 09:30 鎖定百年百貨山形屋門口震撼人心的紅花太鼓演舞。',
+      '鹿兒島將新年首賣稱為「初商い（Hatsu-akinai）」。元旦推薦搭約 15 分鐘櫻島渡輪遠眺火山或赴仙巖園賞海景庭園，務必留意尾班船；AMU PLAZA 鹿兒島主館 1/1 休館，改於 1/2 按餐廳個別時段安排晚餐。1/2 上午 09:30 鎖定百年百貨山形屋門口震撼人心的紅花太鼓演舞。',
     bestWindowLabel: 'JAN 2 TRADITION',
     bestWindowValue: '山形屋 2 號館玄關 09:30 紅花太鼓 → 10:00 開賣',
     accessLabel: 'SAKURAJIMA FERRY',
-    accessValue: '鹿兒島港 ↔ 櫻島渡輪 24 小時全年無休（約 15 分鐘）',
+    accessValue: '櫻島渡輪非通宵；12/30–1/2 ' + SAKURAJIMA_FERRY.holidayHours,
     imageUrl: '/images/hero-fukuoka.jpg',
     imageAlt: '海灣夜景與日本新年燈火氛圍',
   },
@@ -1065,16 +1081,16 @@ export const KAGOSHIMA_CITY: CityConfig = {
       jpName: 'アミュプラザ鹿児島',
       area: '鹿兒島中央站',
       category: '商場百貨',
-      highlightTag: '元旦通常營業・摩天輪地標商場',
+      highlightTag: '元旦主館休館・摩天輪地標商場',
       transit: 'JR「鹿兒島中央站」直結',
       verificationLevel: 'unverified',
-      verificationNote: '依 2026–2027 營運整理，AMU PLAZA 鹿兒島元旦維持營業（部分專櫃調整），1/2 全面初売り',
+      verificationNote: '官方公告：12/31 18:00 閉館，1/1 主館休館，部分店舖時段另計，1/2 初売り',
       officialUrl: 'https://amu.jrkagoshimacity.com/',
       floorNotes: '直結新幹線車站，頂樓設有 Amuran 摩天輪，B1 美食街與薩摩黑豬餐廳林立。',
-      insiderTip: '元旦當日天文館老店多休假，直接回鹿兒島中央站 AMU PLAZA 逛街吃黑豬肉最穩妥。',
+      insiderTip: '1/1 主館休館，切勿以 AMU 作元旦晚餐保證；1/2 可先查餐廳營業時段。',
       schedule: makeSchedule('10:00–20:00', {
         '2026-12-31': { status: 'short', hours: '10:00–18:00' },
-        '2027-01-01': { status: 'open', hours: '10:00–19:00', note: '元旦照常營業' },
+        '2027-01-01': { status: 'closed', hours: '主館休館', note: '個別店舖另有營業安排' },
         '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '全面初売り' },
       }),
     },
@@ -1106,7 +1122,7 @@ export const KAGOSHIMA_CITY: CityConfig = {
       highlightTag: '全年無休・借景櫻島世界遺產庭園',
       transit: '鹿兒島中央站搭觀光巴士約 25 分鐘（2025 年新設 JR 仙巖園站更便捷）',
       verificationLevel: 'unverified',
-      verificationNote: '仙巖園全年無休 09:00–17:00；櫻島渡輪 24 小時全年無休航行',
+      verificationNote: '仙巖園全年無休 09:00–17:00；櫻島渡輪非通宵，按官方每日班表營運',
       officialUrl: 'https://www.senganen.jp/',
       floorNotes: '島津藩主別邸，元旦期間常設新年盆栽展示與兩棒餅茶屋營業。',
       insiderTip: '2025 年全新啟用的 JR 日豐本線「仙巖園站」大幅縮短車程，元旦避開市區塞車超好用。',
@@ -1151,6 +1167,19 @@ export const KAGOSHIMA_CITY: CityConfig = {
     },
   ],
   transitAdvisories: [
+    {
+      id: 'kagoshima-tr-ferry',
+      operator: '鹿兒島市櫻島渡輪',
+      route: '鹿兒島港 ↔ 櫻島港（約 15 分鐘）',
+      period: '2026/12/29 – 2027/01/05',
+      frequency: '12/30–1/1 特別班表、1/2 繁忙班表',
+      details: SAKURAJIMA_FERRY.holidayHours + '。12/29 平日班表，1/3 土日祝班表；其他日期請查常規班表與臨時公告。',
+      warning: '已取消通宵營運，尾班開出後碼頭關閉。請預留回程時間，出發前核對停航資訊。',
+      sources: [
+        { label: '鹿兒島市年末年始官方班表', url: SAKURAJIMA_FERRY.url },
+        { label: '常規班表及最新公告', url: SAKURAJIMA_FERRY.generalUrl },
+      ],
+    },
     {
       id: 'kagoshima-tr-1',
       operator: '鹿兒島機場連絡巴士＆九州新幹線',

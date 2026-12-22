@@ -19,7 +19,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--rule-strong)] bg-[rgba(246,242,234,0.94)] backdrop-blur-md">
       <div className="hakata-ori-rule" aria-hidden="true" />
-      <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
+      <div className="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-10">
         <a href="#top" className="group flex shrink-0 items-center gap-3 focus:outline-none">
           <span className="hanko-seal h-9 w-9 shrink-0 rounded-[3px] text-[13px] transition-transform duration-200 group-hover:scale-105">
             {city.sealText}

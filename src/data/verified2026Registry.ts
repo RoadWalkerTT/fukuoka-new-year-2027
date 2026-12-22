@@ -346,14 +346,15 @@ const BASE_TEN_CITIES_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 鹿兒島 KAGOSHIMA (2 core) ========================
   'kagoshima-amu': {
+    officialUrl: 'https://www.jrkagoshimacity.com/newsevent/detail/?cd=002442',
     verificationNote:
-      '已驗證（jrkagoshimacity.com 2026–2027 官方公告）：2026/12/31 18:00 閉館、2027/01/01 全館休館、1/2 起初売り',
-    highlightTag: '更正確認：2027/01/01 全館休館・1/2 初売り',
+      '已驗證（jrkagoshimacity.com 2026–2027 官方公告）：2026/12/31 18:00 閉館、2027/01/01 主館休館、1/2 起初売り',
+    highlightTag: '更正確認：2027/01/01 主館休館・1/2 初売り',
     insiderTip:
-      '2026–2027 官方已公告 12/31 18:00 閉館且 2027/01/01 為全館休館日，元旦切勿白跑，改於 1/2 參加初売り。',
+      '2026–2027 官方已公告 12/31 18:00 閉館且 2027/01/01 為主館休館日，元旦切勿白跑，改於 1/2 參加初売り，餐廳請查各店時間。',
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00' }, {
       '2026-12-31': { status: 'short', hours: '10:00–18:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '2027 元旦確定休館' },
+      '2027-01-01': { status: 'closed', hours: '主館休館', note: '2027 元旦主館休館；部分店舖時段另計' },
       '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '初売り＆福袋開跑' },
     }),
   },

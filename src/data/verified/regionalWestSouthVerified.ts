@@ -1,3 +1,4 @@
+import { sakurajimaFerryNote } from '../kagoshimaHolidayTransit'
 import { mkVerified, UV, type VerifiedVenueRecord } from './types'
 
 /**
@@ -397,29 +398,37 @@ export const REGIONAL_WEST_SOUTH_VERIFIED: Record<string, VerifiedVenueRecord> =
   // ======================== 熊本 KUMAMOTO (19 verified) ========================
   'kumamoto-castle': {
     verificationNote: '已驗證（熊本市公式資訊 city.kumamoto.jp / castle.kumamoto-guide.jp 2026–2027 公告）：12/29（火）全年唯一休園日；12/30–31 開園（12/31 終夜點燈）；1/1（金）免費開園；1/2 起通常收費',
-    highlightTag: '重大注意：12/29 全年唯一休園日・1/1 元旦免費開園',
-    insiderTip: '熊本城一年僅休 12/29 一天，切勿白跑；12/31 夜間行幸坂開放與全白終夜點燈，1/1 上午 09:00 免費入園並有武將隊開門口上。',
+    officialUrl: 'https://www.kumamoto-guide.mom/kumamoto-castle/news/detail/1504',
+    highlightTag: '12/29 休園・1/1 免費開園、北入南出',
+    insiderTip: '熊本城一年僅休 12/29 一天，切勿白跑；12/31 夜間行幸坂開放與全白終夜點燈，1/1 上午 09:00 免費入園並有武將隊開門口上；北口入、南口出。',
     schedule: mkVerified({ status: 'open', hours: '09:00–17:00', note: '最終入園 16:00・天守最終登閣 16:30' }, {
       '2026-12-29': { status: 'closed', hours: '全年唯一休園日' },
       '2026-12-31': { status: 'special', hours: '09:00–17:00', note: '夜間行幸坂開放＋終夜全白點燈' },
-      '2027-01-01': { status: 'special', hours: '09:00–17:00 免費', note: '元旦免費入園・09:00 武將隊開門口上' },
+      '2027-01-01': { status: 'special', hours: '09:00–17:00 免費', note: '元旦免費入園・09:00 武將隊開門口上・最後入園 16:00', accessWarning: '北口入園、南口退園；行幸坂僅可下行，前往二之丸須由城彩苑側繞道。' },
     }),
   },
   'kmj-wakuwakuza': {
-    verificationNote: '已驗證（熊本市觀光指南 kumamoto-guide.jp 2026–2027 公告）：2026/12/01 重開後，12/29（火）至 1/3（日）年末年始休館，1/4（月）恢復開館 09:00–17:30',
-    highlightTag: '12/29–1/3 全館休館・1/4 重開（不同於城彩苑賣店）',
-    schedule: mkVerified({ status: 'closed', hours: '年末年始休館' }, {
-      '2027-01-04': { status: 'open', hours: '09:00–17:30', note: '新年開館首日（最終入館 17:00）' },
-      '2027-01-05': { status: 'open', hours: '09:00–17:30', note: '最終入館 17:00' },
+    officialUrl: 'https://sakuranobaba-johsaien.jp/about_wakuwakuza/',
+    verificationNote: '館方年末年始常設說明：12/29 休館、12/30–31 臨時開館、1/1 免費；一般開館 09:00–17:30（最後入館 17:00）。熊本市今季公告確認 1/2–4 於 2F 演出「細川家名君傳」，11:00、13:00、15:00 各一場（需入館費）。特別時段如有變動請查館方。',
+    highlightTag: '12/29 休館・1/1 免費（館方常設說明）・1/2–4 新春演出',
+    insiderTip: '1/2–4 演出已獲熊本市公告確認，全年一般開館時間不等於逐日特別營業時間；出發前核對館方。',
+    schedule: mkVerified(UV('通常 09:00–17:30、最後入館 17:00；未見當日獨立公告'), {
+      '2026-12-29': { status: 'closed', hours: '休館' },
+      '2026-12-30': { status: 'unverified', hours: '館方稱臨時開館', note: '一般 09:00–17:30；當日獨立時段未公布' },
+      '2026-12-31': { status: 'unverified', hours: '館方稱臨時開館', note: '一般 09:00–17:30；當日獨立時段未公布' },
+      '2027-01-01': { status: 'unverified', hours: '館方稱免費開館', note: '一般 09:00–17:30；當日獨立時段未公布' },
+      '2027-01-02': { status: 'special', hours: '演出 11:00／13:00／15:00', note: '需入館費；全日營業時段未獨立確認' },
+      '2027-01-03': { status: 'special', hours: '演出 11:00／13:00／15:00', note: '需入館費；全日營業時段未獨立確認' },
+      '2027-01-04': { status: 'special', hours: '演出 11:00／13:00／15:00', note: '需入館費；全日營業時段未獨立確認' },
     }),
   },
   'kmj-johsaien': {
-    verificationNote: '已驗證（櫻之馬場城彩苑 sakuranobaba-johsaien.jp / 1592.jp）：「櫻之小路」飲食與伴手禮區年末年始無休營業（12/29–1/3 各店時段微調；館內湧湧座 12/29–1/3 休館、觀光案內所 12/30–31 休業）',
-    highlightTag: '櫻之小路跨年無休（湧湧座 12/29–1/3 休館）',
+    verificationNote: '已驗證（櫻之馬場城彩苑 sakuranobaba-johsaien.jp / 1592.jp）：「櫻之小路」飲食與伴手禮區年末年始無休營業（12/29–1/3 各店時段微調；館內湧湧座獨立營業、觀光案內所 12/30–31 休業）',
+    highlightTag: '櫻之小路跨年無休（湧湧座另查）',
     schedule: mkVerified({ status: 'open', hours: '09:00–18:00', note: '餐飲 11:00–18:00（12/29–1/3 個別微調）' }, {
       '2026-12-30': { status: 'special', hours: '09:00–18:00', note: '綜合觀光案內所休業・餐飲與賣店開' },
       '2026-12-31': { status: 'special', hours: '09:00–18:00', note: '綜合觀光案內所休業・部分店鋪縮時' },
-      '2027-01-01': { status: 'special', hours: '09:00–18:00', note: '元旦照常營業（湧湧座休館中）' },
+      '2027-01-01': { status: 'special', hours: '09:00–18:00', note: '元旦商店照常營業（湧湧座另查）' },
     }),
   },
   'kmj-kumamon-square': {
@@ -577,10 +586,14 @@ export const REGIONAL_WEST_SOUTH_VERIFIED: Record<string, VerifiedVenueRecord> =
     }),
   },
   'kagoshima-senganen': {
-    verificationNote: '已驗證（仙巖園 senganen.jp / 鹿兒島市櫻島渡輪 city.kagoshima.lg.jp 2026–2027 公告）：仙巖園全年無休 09:00–17:00（大門松 12/13–1/7、冬牡丹 12/26–1/11）；櫻島渡輪跨年無休運航並視人潮增班',
-    highlightTag: '仙巖園與櫻島渡輪跨年無休（大門松＆冬牡丹展）',
-    schedule: mkVerified({ status: 'open', hours: '09:00–17:00', note: '最終入場 16:30・櫻島渡輪 24h 無休' }, {
-      '2027-01-01': { status: 'special', hours: '09:00–17:00', note: '元旦無休・大門松與冬牡丹展・渡輪增班' },
+    verificationNote: '已驗證（仙巖園與鹿兒島市渡輪公告）：仙巖園全年無休 09:00–17:00（大門松 12/13–1/7、冬牡丹 12/26–1/11）；渡輪取消通宵服務，12/30–1/1 特別班表、1/2 繁忙班表。',
+    highlightTag: '仙巖園跨年無休・渡輪非通宵',
+    insiderTip: '仙巖園在鹿兒島市區一側，遊園不必搭船；若另往櫻島，請按渡輪當日班表留意尾班與停航公告。',
+    schedule: mkVerified({ status: 'open', hours: '09:00–17:00', note: '最終入場 16:30・櫻島渡輪非通宵；請查當日班表' }, {
+      '2026-12-30': { status: 'open', hours: '09:00–17:00', note: '最終入場 16:30・' + sakurajimaFerryNote('2026-12-30') },
+      '2026-12-31': { status: 'open', hours: '09:00–17:00', note: '最終入場 16:30・' + sakurajimaFerryNote('2026-12-31') },
+      '2027-01-01': { status: 'special', hours: '09:00–17:00', note: '元旦無休・大門松與冬牡丹展・' + sakurajimaFerryNote('2027-01-01') },
+      '2027-01-02': { status: 'open', hours: '09:00–17:00', note: '最終入場 16:30・' + sakurajimaFerryNote('2027-01-02') },
     }),
   },
   'koj-ishin-furusato': {
@@ -835,17 +848,15 @@ export const REGIONAL_WEST_SOUTH_VERIFIED: Record<string, VerifiedVenueRecord> =
     schedule: mkVerified({ status: 'open', hours: '08:30–17:00', note: '售票至 16:30・強風大雪可能臨時管制' }, {}),
   },
   'oit-kuju-ski-resort': {
-    verificationNote: '已驗證（九重森林公園滑雪場 kujyuski.co.jp 2026–2027 雪季公告）：2026/12/18 正式開滑，年末年始無休並比照土日祝時段 08:30–17:30 營業',
-    highlightTag: '2026–2027 雪季已開幕・跨年旺季 08:30–17:30 無休',
-    schedule: mkVerified({ status: 'special', hours: '08:30–17:30', note: '年末年始旺季比照土日祝時段' }, {
-      '2027-01-04': { status: 'open', hours: '09:00–17:00', note: '平日營業時間（實際夜滑與雪況見官網）' },
-      '2027-01-05': { status: 'open', hours: '09:00–17:00', note: '平日營業時間' },
-    }),
+    officialUrl: 'https://www.kujyuski.co.jp/media-contents/157',
+    verificationNote: '12/20 館方宣布預定 12/23 開季；跨年各日營業時間、雪道與纜車實況未確認。',
+    highlightTag: '預定 12/23 開季・跨年實況待確認',
+    schedule: mkVerified(UV('預定 12/23 開季；跨年時段、雪道與纜車須查官網'), {}),
   },
   'oit-kuju-flower-park': {
     verificationNote: '已驗證（大分縣公式觀光 visit-oita.jp / hanakoen.com）：每年 12/01 至隔年 2 月底為冬季全面休園期，2026–2027 跨年期間全園關閉無法入園賞花',
     highlightTag: '地雷警告：12/01–2 月底冬季全面休園',
-    insiderTip: '冬季全園休園無花可賞，切勿排入跨年行程，同區域可改訪九重夢大吊橋或九重森林公園滑雪場。',
+    insiderTip: '冬季全園休園無花可賞，切勿排入跨年行程，同區域可考慮九重夢大吊橋；九重滑雪場須先查實際營業與雪況。',
     schedule: mkVerified({ status: 'closed', hours: '冬季全面休園', note: '每年 12/01 至 2 月底休園' }, {}),
   },
   'oit-african-safari': {
