@@ -1,3 +1,4 @@
+import { SETOUCHI } from '../setouchiHolidayTransit'
 import { SAKURAJIMA_FERRY } from '../kagoshimaHolidayTransit'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
 
@@ -480,7 +481,7 @@ export const TAKAMATSU_CITY: CityConfig = {
     },
     '2027-01-02': {
       headline: '高松三越 10:00 初売り開跑，丸龜町商店街恢復活力',
-      strategy: '高松三越 1/2 展開新春祭，部分預約食品福袋於 1/3–1/4 領取；亦適合搭高速船跳島小豆島或直島（留意直島美術館多於週一或 12/29–1/1 休館）。',
+      strategy: '高松三越 1/2 展開新春祭，部分預約食品福袋於 1/3–1/4 領取；可跳島小豆島或直島；直島／豐島部分藝術館新票暫時只可即日現場購買，豐島 1/2–3 町營巴士停駛，未確認交通宜改排其他景點。',
       crowdLevel: '繁忙',
     },
   },
@@ -561,21 +562,40 @@ export const TAKAMATSU_CITY: CityConfig = {
   events: [
     {
       id: 'takamatsu-ev-1',
-      title: '直島／小豆島瀨戶內跳島跨年提醒',
+      title: '直島／豐島／小豆島瀨戶內跳島跨年提醒',
       jpTitle: '瀬戸内アート・離島年末年始',
       period: '2026/12/29 – 2027/01/05',
       area: '瀨戶內離島',
       category: '冬季體驗',
-      timeText: '高松港渡輪全年航行',
+      timeText: '各航線按冬季及開／休館班表；日本時間',
       location: '高松港出發往直島、豐島、小豆島',
-      summary: '高松港往返小豆島與直島的渡輪於年末年始維持航行，但地中美術館、豐島美術館等藝術館多於 12/28–1/1 前後有年末休館日，務必行前查詢貝尼斯藝術官網。',
-      highlights: ['高松港鄰近高松築港站步行 3 分鐘', '小豆島寒霞溪纜車元旦照常營運看瀨戶內海景', '1/2 起多數藝術設施陸續恢復開放'],
-      tip: '安排跳島藝術巡禮請優先排在 1/2–1/5（留意每週一休館日）。',
+      summary: '截至 12/23，Benesse 網上新票暫停，已購 QR 仍有效；恢復前開館日僅現場售新票（地中／豐島 10:00、南寺 09:30、杉本博司 Gallery 11:00），不接受電話或電郵預約，額滿即止。豐島 12/29–1/1、1/5 休館，1/2–4 開館；直島地中美術館與家計畫 1/1、1/4 休館。',
+      highlights: ['豐島町營巴士 12/29–1/3 全日停駛，部分單車租借休業', '直島宮浦–豐島家浦與高松直航屬不同船；12/29–1/1、1/5 勿依賴前者', '家計畫 きんざ 1/2–3 截至 12/21 公告已售罄，庫存可變動'],
+      tip: '豐島美術館可考慮 1/4（先查船、巴士及票況）；1/2–3 須先確認替代島內交通。直島 1/4 場內免費接駁車按休館停駛規則，不等於町營巴士停駛。',
       activeDates: ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'],
-      officialUrl: 'https://benesse-artsite.jp/',
+      officialUrl: SETOUCHI.notice,
     },
   ],
   transitAdvisories: [
+    {
+      id: 'takamatsu-tr-islands',
+      operator: '豐島渡輪／四國汽船／土庄町',
+      route: '高松–家浦、直島宮浦–家浦（不同航線）',
+      period: '2026/12/29 – 2027/01/05',
+      frequency: '冬季及美術館開／休館班表',
+      details: '高松–家浦元旦休館日班表：高松發 07:41／13:05／18:03；家浦發 07:00／12:00／17:20（日本時間），不停直島本村；先到先上、視天候。直島宮浦–家浦則按豐島／犬島開館日營運，12/29–1/1、1/5 不應依賴。',
+      warning: '豐島町營巴士 12/29–1/3 全日停駛；部分單車租借休業。直島町營巴士與場內免費接駁車不同，1/4 後者按週一美術館休館停駛規則，請核對當日公告。',
+      sources: [
+        { label: '豐島巴士', url: SETOUCHI.bus },
+        { label: '高松直航班表', url: SETOUCHI.takamatsuFerry },
+        { label: '四國汽船運航狀況', url: SETOUCHI.crossIslandStatus },
+        { label: '直島場內接駁', url: SETOUCHI.naoshimaShuttle },
+        { label: '美術館售票公告', url: SETOUCHI.notice },
+        { label: '開館日曆', url: SETOUCHI.calendar },
+        { label: '12/21 票況', url: SETOUCHI.availability },
+        { label: '已購票安排', url: SETOUCHI.ticketStatus },
+      ],
+    },
     {
       id: 'takamatsu-tr-1',
       operator: '高松機場利木津巴士＆琴電',

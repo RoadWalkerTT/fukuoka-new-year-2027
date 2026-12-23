@@ -81,43 +81,24 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     }
   },
   "tak-chichu-art-museum": {
-    "url": "https://benesse-artsite.jp/calendar/monthly.html",
-    "summary": "官曆：1/1、1/4 休館；12/31 15:00 關（14:00 截止入館）。須預約入館時段。",
+    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
+    "summary": "1/1、1/4 休館；12/31 15:00 關（14:00 最後入館）。截至 12/23 網上新票暫停，開館日 10:00 起現場售票，額滿即止；已購票 QR 仍有效，復原後按官網預約。",
     "dates": {
-      "2026-12-31": {
-        "status": "short",
-        "hours": "10:00–15:00",
-        "note": "14:00 最後入館"
-      },
-      "2027-01-01": {
-        "status": "closed",
-        "hours": "元旦休館"
-      }
+      "2027-01-01": { "status": "closed", "hours": "元旦休館" }
     }
   },
   "tak-art-house-project": {
-    "url": "https://benesse-artsite.jp/calendar/monthly.html",
-    "summary": "各屋 1/1、1/4 休；12/29–31 與 1/5 きんざ休，其他各屋時間見官曆。",
+    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
+    "summary": "各屋 1/1、1/4 休；12/29–31、1/5 きんざ休，1/2–3 截至 12/21 公告已售罄。南寺網上新票暫停期間開館日 09:30 起於本村 Lounge & Archive 即日售票，額滿即止；其他各屋按官曆。",
     "dates": {
-      "2026-12-31": {
-        "status": "special",
-        "hours": "大部分屋開放",
-        "note": "きんざ休；各屋按官曆"
-      },
-      "2027-01-01": {
-        "status": "closed",
-        "hours": "元旦各屋休館"
-      }
+      "2027-01-01": { "status": "closed", "hours": "元旦各屋休館" }
     }
   },
   "tak-teshima-art-museum": {
-    "url": "https://benesse-artsite.jp/calendar/monthly.html",
-    "summary": "官方月曆列 1/1 休館；其他日期按官曆。",
+    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
+    "summary": "12/29–1/1、1/5 休館；1/2–4 開館。網上新票暫停期間開館日 10:00 起現場售票，額滿即止。12/29–1/3 町營巴士終日停駛，部分單車租借休業，先確認島內交通。",
     "dates": {
-      "2027-01-01": {
-        "status": "closed",
-        "hours": "元旦休館"
-      }
+      "2027-01-01": { "status": "closed", "hours": "元旦休館" }
     }
   },
   "ngo-ghibli-park": {

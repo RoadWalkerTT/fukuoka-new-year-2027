@@ -1,3 +1,4 @@
+import { setouchiItineraryNotes } from '../data/setouchiHolidayTransit'
 import { needsSakurajimaFerry, sakurajimaFerryNote, SAKURAJIMA_FERRY } from '../data/kagoshimaHolidayTransit'
 import { useEffect, useState } from 'react'
 import {
@@ -98,6 +99,9 @@ export function ItineraryDrawer({
         }
         if (c.id === 'kagoshima' && ids.some(needsSakurajimaFerry)) {
           lines.push(`  交通：${sakurajimaFerryNote(day.key)} ${SAKURAJIMA_FERRY.url}`)
+        }
+        if (c.id === 'takamatsu') {
+          for (const note of setouchiItineraryNotes(day.key, ids)) lines.push(`  交通：${note}`)
         }
         for (const id of ids) {
           const v = cMap.get(id)
