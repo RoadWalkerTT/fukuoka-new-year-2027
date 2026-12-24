@@ -1,3 +1,4 @@
+import { tokyoSendaiItineraryNotes } from '../data/holidayTransitTokyoSendai'
 import { setouchiItineraryNotes } from '../data/setouchiHolidayTransit'
 import { needsSakurajimaFerry, sakurajimaFerryNote, SAKURAJIMA_FERRY } from '../data/kagoshimaHolidayTransit'
 import { useEffect, useState } from 'react'
@@ -102,6 +103,9 @@ export function ItineraryDrawer({
         }
         if (c.id === 'takamatsu') {
           for (const note of setouchiItineraryNotes(day.key, ids)) lines.push(`  交通：${note}`)
+        }
+        for (const note of tokyoSendaiItineraryNotes(c.id, day.key, ids)) {
+          lines.push(`  交通：${note.text} ${note.sources.map((source) => source.url).join(' ')}`)
         }
         for (const id of ids) {
           const v = cMap.get(id)
@@ -231,6 +235,16 @@ export function ItineraryDrawer({
 
         {/* Drawer Content */}
         <div className="editorial-scroll min-h-0 flex-1 space-y-5 overflow-y-auto p-5">
+          {tokyoSendaiItineraryNotes(city.id, activeDay, currentIds).map((note) => (
+            <div key={note.text} className="rounded-sm border border-[var(--amber)] bg-[var(--amber-soft)] p-3 text-sm text-[var(--ink)]">
+              <strong>交通提示：</strong>{note.text}
+              <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                {note.sources.map(({ label, url }) => (
+                  <a key={url} href={url} target="_blank" rel="noreferrer" className="font-bold underline">{label}</a>
+                ))}
+              </div>
+            </div>
+          ))}
           {currentVenues.length === 0 ? (
             <div className="rounded-sm border border-dashed border-[var(--rule-strong)] bg-[var(--paper-card)] px-5 py-8 text-center">
               <div className="font-editorial text-base font-bold text-[var(--ink)]">

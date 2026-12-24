@@ -1,3 +1,4 @@
+import { TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
 
 function makeSchedule(
@@ -51,7 +52,7 @@ export const TOKYO_CITY: CityConfig = {
       label: '跨年不打烊參拜',
       tone: 'gold',
       title: '明治神宮 12/31 終夜開門',
-      body: 'JR 山手線等跨年路線維持深夜加開，元旦 00:00 至 03:00 為人潮最高峰。',
+      body: 'JR 山手線有跨年深夜加班；都營地鐵及 Tokyo Metro 不通宵。元旦 00:00 至 03:00 人潮最盛，先查返程。',
     },
   ],
   featureSpread: {
@@ -259,7 +260,7 @@ export const TOKYO_CITY: CityConfig = {
       area: '淺草・晴空塔',
       category: '神社寺廟',
       highlightTag: '除夕撞鐘與江戶下町新春氣氛',
-      transit: '東京 Metro 銀座線「淺草站」步行 5 分鐘',
+      transit: '東京 Metro 銀座線「淺草站」步行 5 分鐘；12/31 尾班車不延後，1/1 凌晨無通宵地鐵，先查返程。',
       verificationLevel: 'unverified',
       verificationNote: '本堂跨年夜通宵開放，正月三日仲見世通屋台與老鋪全數熱鬧營業',
       officialUrl: 'https://www.senso-ji.jp/',
@@ -323,12 +324,17 @@ export const TOKYO_CITY: CityConfig = {
   transitAdvisories: [
     {
       id: 'tokyo-tr-jr',
-      operator: 'JR 東日本・首都圈地鐵',
-      route: '山手線・中央線・淺草線等跨年終夜運行',
-      period: '12/31 深夜 – 1/1 清晨（部分路線）',
-      frequency: '約 15 至 30 分鐘一班（依各社 12 月正式公告）',
-      details: 'JR 山手線等主要幹線於跨年夜安排終夜運行，方便前往明治神宮與淺草寺初詣；12/30–1/3 全線多採土休日時刻表。',
-      warning: '澀谷站周邊於 12/31 晚間實施禁酒令與動線管制，忠犬八公廣場會封閉。',
+      operator: 'JR 東日本・都營地鐵・Tokyo Metro',
+      route: 'JR 指定路段跨年加班；都營及 Tokyo Metro 不通宵',
+      period: '12/31 尾班車後 – 1/1 清晨（僅 JR 指定路段）',
+      frequency: '山手線約 01:00–04:50、10–30 分鐘；其他路線班距各異',
+      details: TOKYO_NYE_TRANSIT.summary + ' 中央・總武線各站停車（三鷹–千葉）約每 10–125 分鐘；中央線快速只在三鷹–高尾指定班次加開。12/30–1/3 採假日班表。',
+      warning: '搭 JR 山手線可至原宿前往明治神宮；去淺草寺勿依賴地鐵通宵。澀谷站周邊另有跨年禁酒與動線管制。',
+      sources: [
+        { label: 'JR 東日本臨時列車（第 8 頁）', url: TOKYO_NYE_TRANSIT.jr },
+        { label: '都營地鐵官方公告', url: TOKYO_NYE_TRANSIT.toei },
+        { label: 'Tokyo Metro 官方公告', url: TOKYO_NYE_TRANSIT.metro },
+      ],
     },
     {
       id: 'tokyo-tr-cash',

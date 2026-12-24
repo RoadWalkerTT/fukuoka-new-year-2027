@@ -1,3 +1,4 @@
+import { SENDAI_LOOPLE_NY } from '../holidayTransitTokyoSendai'
 import { SETOUCHI } from '../setouchiHolidayTransit'
 import { SAKURAJIMA_FERRY } from '../kagoshimaHolidayTransit'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
@@ -193,6 +194,19 @@ export const SENDAI_CITY: CityConfig = {
     },
   ],
   transitAdvisories: [
+    {
+      id: 'sendai-tr-loople-new-year',
+      operator: 'Loople 仙台觀光循環巴士',
+      route: '1/1–1/3 改道：不停仙台城跡等三站',
+      period: '2027/01/01 – 2027/01/03',
+      frequency: '仙台站前 09:00–16:00 全部班次改道',
+      details: SENDAI_LOOPLE_NY.summary,
+      warning: '並非全線停駛或城跡閉鎖；元旦初日出行程須先核對地鐵首班及冬季步行路況。',
+      sources: [
+        { label: 'Loople 官方改道公告', url: SENDAI_LOOPLE_NY.notice },
+        { label: '仙台市官方交通指引', url: SENDAI_LOOPLE_NY.access },
+      ],
+    },
     {
       id: 'sendai-tr-1',
       operator: '仙台機場 Access 線',
