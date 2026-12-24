@@ -17,66 +17,30 @@ import {
 import { BASE_DAYS } from './data/sharedDays'
 import type { CityId, DateKey, DayMeta, Venue } from './types/almanac'
 
-const STORAGE_KEY = 'jp_hkg_ny_2026_2027_itineraries_v2'
+import { parseCityParam, restoreItineraries, STORAGE_KEY, validateItineraries } from './lib/itineraryStorage'
+
+const DATES = BASE_DAYS.map((day) => day.key)
 
 function createEmptyDayMap(): Record<DateKey, string[]> {
-  return {
-    '2026-12-29': [],
-    '2026-12-30': [],
-    '2026-12-31': [],
-    '2027-01-01': [],
-    '2027-01-02': [],
-    '2027-01-03': [],
-    '2027-01-04': [],
-    '2027-01-05': [],
-  }
-}
-
-function createEmptyAllItineraries(): Record<CityId, Record<DateKey, string[]>> {
-  return CITIES.reduce(
-    (acc, city) => {
-      acc[city.id] = createEmptyDayMap()
-      return acc
-    },
-    {} as Record<CityId, Record<DateKey, string[]>>,
-  )
+  const result = {} as Record<DateKey, string[]>
+  for (const date of DATES) result[date] = []
+  return result
 }
 
 function loadInitialItineraries(): Record<CityId, Record<DateKey, string[]>> {
-  const base = createEmptyAllItineraries()
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<Record<CityId, Partial<Record<DateKey, string[]>>>>
-      for (const city of CITIES) {
-        if (parsed[city.id]) {
-          base[city.id] = { ...createEmptyDayMap(), ...parsed[city.id] }
-        }
-      }
-      return base
-    }
-    // Migrate legacy v1 Fukuoka-only itinerary if present
-    const legacy = window.localStorage.getItem('fukuoka_ny_2026_2027_itinerary_v1')
-    if (legacy) {
-      const parsedLegacy = JSON.parse(legacy) as Partial<Record<DateKey, string[]>>
-      base.fukuoka = { ...createEmptyDayMap(), ...parsedLegacy }
-    }
+    return restoreItineraries(window.localStorage, CITIES, DATES)
   } catch {
-    // Ignore storage access errors
+    return validateItineraries(undefined, CITIES, DATES)
   }
-  return base
 }
 
 function loadInitialCity(): CityId {
   try {
-    const param = new URLSearchParams(window.location.search).get('city')
-    if (param && param in CITY_MAP) {
-      return param as CityId
-    }
+    return parseCityParam(window.location.search, CITIES)
   } catch {
-    // Fallback to Fukuoka
+    return 'fukuoka'
   }
-  return 'fukuoka'
 }
 
 export function App() {
