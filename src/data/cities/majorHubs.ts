@@ -1,4 +1,4 @@
-import { TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
+import { OSAKA_NYE_TRANSIT, TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
 
 function makeSchedule(
@@ -416,7 +416,7 @@ export const OSAKA_CITY: CityConfig = {
   dayStrategies: {
     '2026-12-31': {
       headline: 'HEP FIVE、難波 Parks、難波 CITY、天王寺 MIO 除夕即休館；USJ 17:00 切換跨年專場',
-      strategy: '請勿於 12/31 前往 HEP FIVE、難波 Parks、難波 CITY 與天王寺 MIO（均 12/31–1/1 連休）。未購得 USJ 跨年專票者 17:00 須離園，夜間可搭南海電鐵赴住吉大社初詣。',
+      strategy: '請勿於 12/31 前往 HEP FIVE、難波 Parks、難波 CITY 與天王寺 MIO（均 12/31–1/1 連休）。未購得 USJ 跨年專票者 17:00 須離園；如赴住吉大社初詣，南海不設通宵或延長運行，須先確認去程及返程尾班車，建議改 1/1 日間。',
       crowdLevel: '極高',
     },
     '2027-01-01': {
@@ -565,15 +565,17 @@ export const OSAKA_CITY: CityConfig = {
       highlightTag: '大阪最強初詣大社・逾 200 萬人次',
       transit: '南海本線「住吉大社站」步行 3 分鐘',
       verificationLevel: 'unverified',
-      verificationNote: '12/31 深夜 22:00 開門通宵參拜，正月三日延長開放並設大量屋台',
-      officialUrl: 'https://www.sumiyoshitaisha.net/',
-      floorNotes: '以朱紅反橋（太鼓橋）與國寶本殿聞名；跨年期間從難波搭南海電鐵僅 10 分鐘即可抵達。',
-      insiderTip: '欲避開深夜擁擠，可於 1/1 傍晚或 1/2 清晨前往，順遊路面電車阪堺電車。',
+      verificationNote: '12/31 22:00 再開門至 1/1 20:00；1/2–1/3 06:00–19:00，1/4–1/5 06:00–18:00，12/31–1/5 無屋台',
+      officialUrl: 'https://sumiyoshitaisha.net/newyear/',
+      floorNotes: '以朱紅反橋（太鼓橋）與國寶本殿聞名；12/31–1/3 神社停車場關閉，南海除夕不通宵或延長運行。',
+      insiderTip: '建議 1/1 日間初詣；除夕夜先核對確切去程及返程尾班車。',
       schedule: makeSchedule('06:30–17:00', {
         '2026-12-31': { status: 'special', hours: '22:00 起通宵參拜' },
-        '2027-01-01': { status: 'special', hours: '00:00–22:00', note: '大阪初詣最高峰' },
-        '2027-01-02': { status: 'special', hours: '06:00–21:00' },
-        '2027-01-03': { status: 'special', hours: '06:00–21:00' },
+        '2027-01-01': { status: 'special', hours: '00:00–20:00', note: '大阪初詣最高峰・無屋台' },
+        '2027-01-02': { status: 'special', hours: '06:00–19:00' },
+        '2027-01-03': { status: 'special', hours: '06:00–19:00' },
+        '2027-01-04': { status: 'special', hours: '06:00–18:00' },
+        '2027-01-05': { status: 'special', hours: '06:00–18:00' },
       }),
     },
   ],
@@ -612,12 +614,13 @@ export const OSAKA_CITY: CityConfig = {
   transitAdvisories: [
     {
       id: 'osaka-tr-1',
-      operator: 'JR 西日本・京阪・近鐵・南海',
+      operator: 'JR 西日本・京阪・近鐵／南海及 Osaka Metro 限制',
       route: '關西跨年深夜臨時列車',
       period: '12/31 深夜 – 1/1 清晨',
-      frequency: '依各路線約 15 至 30 分鐘一班',
-      details: 'JR 大阪環狀線、京阪電鐵（往伏見稻荷）、近鐵與南海電鐵（往住吉大社）歷年均設跨年深夜臨時班次或延長運行。',
-      warning: 'Osaka Metro 近年多採延長末班車而非全線通宵，請於 12 月中旬確認當年度最終時刻表。',
+      frequency: 'JR 指定區間約 10 分鐘一班；其他路線依官方時刻',
+      details: 'JR 大阪環狀線 1/1 約 00:00–03:00、JR 夢咲線（櫻島–西九條）12/31 約 23:30 至 1/1 03:00 加開；京阪、近鐵僅指定路線通宵，不能推定可到住吉大社。',
+      warning: OSAKA_NYE_TRANSIT.summary,
+      sources: [{ label: 'JR 西日本', url: OSAKA_NYE_TRANSIT.jr }, { label: '南海電鐵', url: OSAKA_NYE_TRANSIT.nankai }, { label: 'Osaka Metro', url: OSAKA_NYE_TRANSIT.metro }, { label: '京阪', url: OSAKA_NYE_TRANSIT.keihan }, { label: '近鐵', url: OSAKA_NYE_TRANSIT.kintetsu }],
     },
     {
       id: 'osaka-tr-2',

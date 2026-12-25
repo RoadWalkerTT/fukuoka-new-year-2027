@@ -264,12 +264,12 @@ const BASE_TEN_CITIES_VERIFIED: Record<string, VerifiedVenueRecord> = {
   // ======================== 小松・金澤 KOMATSU / KANAZAWA (5 core) ========================
   'komatsu-kenrokuen': {
     verificationNote:
-      '已驗證（kanazawa-kankoukyoukai.or.jp 2026–2027 公告）：12/31–1/3 免費開園（08:00–17:00）；12/31 至 1/1 08:00 終夜開園（官方註明：無夜間點燈）',
+      '已驗證（kanazawa-kankoukyoukai.or.jp 2026–2027 公告）：12/31–1/3 免費開園（08:00–17:00）；12/31 至 1/1 08:00 終夜開園（官方註明：僅園路照明、無裝飾點燈；櫻岡口及上坂口封閉）',
     highlightTag: '12/31–1/3 免費開園＋除夕終夜開園（無夜間點燈）',
     insiderTip:
-      '官方明確註記 12/31 終夜免費開園期間「無夜間點燈」，請自備照明並留意腳步與積雪。',
+      '除夕終夜僅園路照明；想賞燈請改到金澤城公園（日落至 21:00）。請留意腳步與積雪。',
     schedule: mkVerified({ status: 'open', hours: '08:00–17:00' }, {
-      '2026-12-31': { status: 'special', hours: '08:00–通宵免費開園', note: '終夜開園・無夜間點燈' },
+      '2026-12-31': { status: 'special', hours: '08:00–通宵免費開園', note: '終夜開園・僅園路照明・無裝飾點燈' },
       '2027-01-01': { status: 'special', hours: '00:00–17:00 免費', note: '四日免費開園' },
       '2027-01-02': { status: 'special', hours: '08:00–17:00 免費' },
       '2027-01-03': { status: 'special', hours: '08:00–17:00 免費' },

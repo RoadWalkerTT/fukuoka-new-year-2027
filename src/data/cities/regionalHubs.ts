@@ -670,9 +670,9 @@ export const KOMATSU_CITY: CityConfig = {
   ],
   featureSpread: {
     badge: '2026 復航北陸直飛',
-    title: '兼六園 12/31–1/3 連續四日免費開園，12/31 跨夜獨賞雪吊點燈',
+    title: '兼六園 12/31–1/3 免費開園，除夕終夜散步（無雪吊點燈）',
     description:
-      '冬季金澤以保護名松免受重雪壓斷的「雪吊（Yukitsuri）」聞名於世。2026/12/31 至 2027/01/03 期間兼六園全面免費開放，除夕夜更通宵開放賞燈，搭配鄰近尾山神社彩繪玻璃神門初詣，是全香港直飛航點中最具古典詩意的跨年體驗。',
+      '冬季金澤以保護名松免受重雪壓斷的「雪吊（Yukitsuri）」聞名於世。2026/12/31 至 2027/01/03 期間兼六園全面免費開放，除夕終夜開放至 1/1 08:00，但僅園路照明、無雪吊點燈，櫻岡口及上坂口封閉。想欣賞燈飾可在日落至 21:00 前到金澤城公園，兩者是不同景點。',
     bestWindowLabel: 'FREE ENTRY PERIOD',
     bestWindowValue: '2026/12/31（終夜）至 2027/01/03 免費',
     accessLabel: 'AIRPORT ACCESS',
@@ -682,8 +682,8 @@ export const KOMATSU_CITY: CityConfig = {
   },
   dayStrategies: {
     '2026-12-31': {
-      headline: '兼六園開始免費並通宵雪吊點燈，近江町市場年貨達最高峰',
-      strategy: '上午去近江町市場吃最後一波冬令松葉蟹與甜蝦，深夜赴兼六園賞雪吊與尾山神社初詣。',
+      headline: '兼六園開始免費並終夜開園（無雪吊點燈），近江町市場年貨達高峰',
+      strategy: '上午去近江町市場；日落至 21:00 前到金澤城公園賞燈，深夜兼六園僅園路照明，再安排尾山神社初詣。',
       crowdLevel: '極高',
     },
     '2027-01-01': {
@@ -704,15 +704,15 @@ export const KOMATSU_CITY: CityConfig = {
       jpName: '兼六園',
       area: '金澤市內',
       category: '景點設施',
-      highlightTag: '12/31–1/3 連四日免費＋除夕終夜雪吊點燈',
+      highlightTag: '12/31–1/3 連四日免費＋除夕終夜開園（無雪吊點燈）',
       transit: 'JR「金澤站」搭周遊巴士約 15 分鐘',
       verificationLevel: 'unverified',
       verificationNote: '官方確定 2026/12/31–2027/01/03 全日免費開園（08:00–17:00，12/31 終夜開放）',
       officialUrl: 'https://www.pref.ishikawa.jp/siro-niwa/kenrokuen/',
       floorNotes: '日本三大名園之首，冬季雪吊與徽軫燈籠為必拍地標。',
-      insiderTip: '除夕夜至元旦清晨的雪吊點燈氣氛絕佳，務必著防水防滑雪靴。',
+      insiderTip: '除夕終夜僅園路照明；櫻岡口及上坂口封閉，務必著防水防滑鞋。',
       schedule: makeSchedule('08:00–17:00', {
-        '2026-12-31': { status: 'special', hours: '08:00–通宵免費開園', note: '雪吊跨夜點燈' },
+        '2026-12-31': { status: 'special', hours: '08:00–通宵免費開園', note: '終夜至 1/1 08:00，僅園路照明・無雪吊點燈' },
         '2027-01-01': { status: 'special', hours: '免費開園至 17:00', note: '四日免費開園' },
         '2027-01-02': { status: 'special', hours: '08:00–17:00', note: '免費開園' },
         '2027-01-03': { status: 'special', hours: '08:00–17:00', note: '免費開園最終日' },
@@ -818,18 +818,18 @@ export const KOMATSU_CITY: CityConfig = {
   events: [
     {
       id: 'komatsu-ev-1',
-      title: '兼六園 除夕終夜免費開園＆雪吊點燈',
+      title: '兼六園 除夕終夜免費開園（無雪吊點燈）',
       jpTitle: '兼六園 年末年始無料開園・終夜開園',
       period: '2026/12/31 – 2027/01/03',
       area: '金澤市內',
-      category: '燈飾點燈',
-      timeText: '12/31 終夜開放；1/1–1/3 08:00–17:00',
-      location: '兼六園・金澤城公園',
-      summary: '連續四日免收門票暢遊日本三大名園，除夕夜特別通宵開放欣賞冬季雪吊夜間光影。',
-      highlights: ['四天全程免費入場', '12/31 夜間限定雪吊點燈', '可串聯尾山神社與金澤神社跨年初詣'],
+      category: '冬季體驗',
+      timeText: '12/31 終夜至 1/1 08:00；1/1–1/3 日間至 17:00',
+      location: '兼六園',
+      summary: '連續四日免費入園，除夕夜只開園路照明，不設雪吊點燈；金澤城公園則於 12/29–1/2 日落至 21:00 點燈（12/31 亦同）。',
+      highlights: ['四天全程免費入場', '除夕夜僅園路照明，櫻岡口及上坂口封閉', '可串聯尾山神社與金澤神社跨年初詣'],
       tip: '北陸冬季常伴隨雨雪（「別忘了帶傘」為金澤名言），務必攜帶耐風摺傘與防水鞋。',
       activeDates: ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'],
-      officialUrl: 'https://www.kanazawa-kankoukyoukai.or.jp/',
+      officialUrl: 'https://www.kanazawa-kankoukyoukai.or.jp/article/detail_486.html',
     },
   ],
   transitAdvisories: [

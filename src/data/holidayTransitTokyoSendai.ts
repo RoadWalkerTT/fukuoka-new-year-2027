@@ -13,7 +13,17 @@ export const SENDAI_LOOPLE_NY = {
   summary: '1/1–1/3 Loople 仙台站前 09:00–16:00 所有班次改道，不停⑥仙台城跡、⑦青葉山站、⑧理學部自然史標本館前。前往仙台城跡及宮城縣護國神社，請搭地鐵東西線至國際中心站，再步行上本丸約 20 分鐘；清晨出發先確認首班車及路況。',
 }
 
-export function tokyoSendaiItineraryNotes(city: CityId, date: DateKey, venueIds: string[]) {
+export const OSAKA_NYE_TRANSIT = {
+  nankai: 'https://www.nankai.co.jp/news/261201_1.html',
+  metro: 'https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php',
+  jr: 'https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf',
+  keihan: 'https://www.keihan.co.jp/traffic/news/2026/detail/geishun.html',
+  kintetsu: 'https://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html',
+  shrine: 'https://sumiyoshitaisha.net/newyear/',
+  summary: '12/31 除夕至 1/1 清晨：南海電鐵不設通宵或延長運行；Osaka Metro／New Tram 不通宵。住吉大社 22:00 再開門不代表有通宵列車，請先確認去程及返程尾班車，或改 1/1 日間初詣。1/1–1/3 指定空港急行臨時停住吉大社站，不代表加開深夜列車。',
+}
+
+export function holidayItineraryNotes(city: CityId, date: DateKey, venueIds: string[]) {
   if (!venueIds.length) return []
   if (city === 'tokyo' && (date === '2026-12-31' || date === '2027-01-01')) {
     return [{
@@ -26,6 +36,13 @@ export function tokyoSendaiItineraryNotes(city: CityId, date: DateKey, venueIds:
     return [{
       text: SENDAI_LOOPLE_NY.summary,
       sources: [{ label: 'Loople 改道公告', url: SENDAI_LOOPLE_NY.notice }, { label: '仙台市交通指引', url: SENDAI_LOOPLE_NY.access }],
+    }]
+  }
+  if (city === 'osaka' && (date === '2026-12-31' || date === '2027-01-01') &&
+      venueIds.includes('osaka-sumiyoshi')) {
+    return [{
+      text: OSAKA_NYE_TRANSIT.summary,
+      sources: [{ label: '南海電鐵', url: OSAKA_NYE_TRANSIT.nankai }, { label: 'Osaka Metro', url: OSAKA_NYE_TRANSIT.metro }, { label: '住吉大社', url: OSAKA_NYE_TRANSIT.shrine }],
     }]
   }
   return []

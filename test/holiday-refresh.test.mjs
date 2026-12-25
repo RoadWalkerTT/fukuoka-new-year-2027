@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { buildSync } from 'esbuild'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const { outputFiles } = buildSync({
+  stdin: { contents: "export { CITY_MAP } from './src/data/cities/index'; export { holidayItineraryNotes } from './src/data/holidayTransitTokyoSendai'", resolveDir: root, loader: 'ts' },
+  bundle: true, format: 'esm', platform: 'node', write: false,
+})
+const { CITY_MAP, holidayItineraryNotes } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'))
+const venue = (city, id) => CITY_MAP[city].venues.find(v => v.id === id)
+
+test('Osaka effective shrine dates, restrictions and transport advice agree', () => {
+  const v = venue('osaka', 'osaka-sumiyoshi')
+  assert.equal(v.schedule['2027-01-01'].hours, '00:00–20:00')
+  assert.equal(v.schedule['2027-01-04'].hours, '06:00–18:00')
+  assert.doesNotMatch(v.schedule['2027-01-04'].note, /閉鎖/)
+  assert.match(v.verificationNote, /12\/31–1\/5 無露店/)
+  const c = CITY_MAP.osaka
+  assert.match(c.dayStrategies['2026-12-31'].strategy, /不設通宵或延長運行/)
+  assert.match(c.transitAdvisories.find(x=>x.id==='osaka-tr-1').warning, /南海電鐵不設通宵或延長運行/)
+  for (const d of ['2026-12-31','2027-01-01']) {
+    const n = holidayItineraryNotes('osaka', d, [v.id])
+    assert.equal(n.length, 1)
+    assert.match(n[0].text, /返程尾班車/)
+    assert.ok(n[0].sources.some(s=>s.label==='南海電鐵'))
+  }
+  assert.equal(holidayItineraryNotes('osaka','2027-01-02',[v.id]).length, 0)
+})
+test('Kanazawa does not advertise an overnight light show in any active layer', () => {
+  const c = CITY_MAP.komatsu
+  assert.match(c.featureSpread.title, /無雪吊點燈/)
+  assert.match(c.dayStrategies['2026-12-31'].headline, /無雪吊點燈/)
+  const e = c.events.find(e=>e.id==='komatsu-ev-1')
+  assert.equal(e.category,'冬季體驗')
+  assert.equal(e.location,'兼六園')
+  assert.match(e.summary,/金澤城公園則於 12\/29–1\/2 日落至 21:00/)
+  const v = venue('komatsu','komatsu-kenrokuen')
+  assert.match(v.schedule['2026-12-31'].note,/無裝飾點燈/)
+  assert.match(v.verificationNote,/櫻岡口及上坂口封閉/)
+})
+test('Kyushu National Museum late opening only applies to Jan 2', () => {
+  const v = venue('fukuoka','fuk-kyushu-national-museum')
+  assert.equal(v.schedule['2027-01-01'].hours,'09:30–17:00')
+  assert.equal(v.schedule['2027-01-02'].hours,'09:30–19:00')
+  assert.match(v.schedule['2027-01-02'].note,/18:30/)
+  assert.equal(v.schedule['2027-01-04'].status,'closed')
+})
+test('prior Tokyo and Sendai itinerary warnings remain scoped', () => {
+  assert.match(holidayItineraryNotes('tokyo','2026-12-31',['tokyo-example'])[0].text,/尾班車不延後/)
+  assert.match(holidayItineraryNotes('sendai','2027-01-01',['sdj-aoba-castle'])[0].text,/不停⑥仙台城跡/)
+  assert.equal(holidayItineraryNotes('sendai','2027-01-01',['other']).length, 0)
+})

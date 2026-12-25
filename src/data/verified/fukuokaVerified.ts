@@ -326,15 +326,16 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
   'fuk-kyushu-national-museum': {
     verificationNote:
-      '已驗證（kyuhaku.jp 2026–2027 官方開館行事曆）：2026/12/24（四）至 12/31（四）年末休館，2027/01/01（五）元旦即開館 09:30–17:00（1/2 週六無夜間開館），1/4（一）週一休館日，1/5（二）開館',
-    highlightTag: '元旦 1/1 即開館（09:30–17:00）・注意 1/4 週一休館',
+      '已驗證（九州國立博物館特展及太宰府觀光協會 2027 初詣公告）：2026/12/24（四）至 12/31（四）年末休館，1/1 09:30–17:00，1/2（六）09:30–19:00（18:30 停止入館），1/4（一）休館，1/5（二）開館',
+    officialUrl: 'https://www.kyuhaku.jp/exhibition/exhibition_s78.html',
+    highlightTag: '1/1 即開館・1/2 夜間開館至 19:00・1/4 休館',
     insiderTip: '配合太宰府初詣，九州國立博物館 1/1 元旦起即開館並推出「德川美術館所藏 國寶 初音調度」新春特別公開，1/3 有「きゅーはくでお正月 2027」書初體驗（09:30–16:30）；但 1/4 逢平日週一休館。',
     schedule: mkVerified({ status: 'open', hours: '09:30–17:00', note: '最終入館 16:30' }, {
       '2026-12-29': { status: 'closed', hours: '年末休館' },
       '2026-12-30': { status: 'closed', hours: '年末休館' },
       '2026-12-31': { status: 'closed', hours: '年末休館' },
       '2027-01-01': { status: 'special', hours: '09:30–17:00', note: '元旦開館・國寶「初音調度」新春特別公開' },
-      '2027-01-02': { status: 'open', hours: '09:30–17:00', note: '最終入館 16:30（本日無夜間開館）' },
+      '2027-01-02': { status: 'special', hours: '09:30–19:00', note: '週六夜間開館・最終入館 18:30（日本時間）' },
       '2027-01-03': { status: 'special', hours: '09:30–17:00', note: 'きゅーはくでお正月 2027 書初體驗 09:30–16:30' },
       '2027-01-04': { status: 'closed', hours: '週一休館日' },
     }),
