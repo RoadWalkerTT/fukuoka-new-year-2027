@@ -1,4 +1,5 @@
 import type { CityId, DateKey } from '../types/almanac'
+import { FUKUOKA_SUBWAY_NYE, FUKUOKA_SHRINE_BUS, FUKUOKA_CITY_FERRY } from './fukuokaHolidayTransit'
 
 export const TOKYO_NYE_TRANSIT = {
   jr: 'https://www.jreast.co.jp/press/2026/20261022_ho.pdf#page=8',
@@ -60,6 +61,25 @@ export function holidayItineraryNotes(city: CityId, date: DateKey, venueIds: str
       text: SAPPORO_SHRINE_NY.summary,
       sources: [{ label: '札幌觀光協會', url: SAPPORO_SHRINE_NY.tourism }, { label: '神宮公告原圖（待複核）', url: SAPPORO_SHRINE_NY.notice }, { label: '12/14 公告報導', url: SAPPORO_SHRINE_NY.report }, { label: '札幌市年末年始交通', url: SAPPORO_SHRINE_NY.subwayHoliday }, { label: '圓山公園站時刻表', url: SAPPORO_SHRINE_NY.maruyamaStation }],
     }]
+  }
+  if (city === 'fukuoka') {
+    const notes: { text: string; sources: { label: string; url: string }[] }[] = []
+    if (date === '2026-12-31' || date === '2027-01-01') {
+      notes.push({ text: FUKUOKA_SUBWAY_NYE.summary, sources: [{ label: '福岡地鐵完整跨年時刻表', url: FUKUOKA_SUBWAY_NYE.timetable }] })
+    }
+    if (date >= '2027-01-01' && venueIds.includes('hakozakigu')) {
+      notes.push({ text: FUKUOKA_SHRINE_BUS.hakozakiSummary, sources: [{ label: '西鐵筥崎宮巴士改道', url: FUKUOKA_SHRINE_BUS.hakozaki }] })
+    }
+    if (date >= '2026-12-31' && venueIds.includes('fuk-miyajidake-shrine')) {
+      notes.push({ text: FUKUOKA_SHRINE_BUS.miyajidakeSummary, sources: [{ label: '宮地嶽神社交通管制', url: FUKUOKA_SHRINE_BUS.shrine }, { label: '西鐵巴士改道', url: FUKUOKA_SHRINE_BUS.miyajidake }] })
+    }
+    if (date >= '2026-12-31' && date <= '2027-01-03' && venueIds.some(id => id === 'fuk-shikaumi-shrine' || id === 'fuk-nokonoshima-island')) {
+      notes.push({ text: FUKUOKA_CITY_FERRY.summary, sources: [{ label: '福岡市營渡船時刻表', url: FUKUOKA_CITY_FERRY.timetable }] })
+    }
+    if (date <= '2027-01-03' && venueIds.includes('fuk-maizuru-castle')) {
+      notes.push({ text: 'teamLab 福岡城跡光之祭：12/29–31及1/1–3需預約指定時段票，售罄不售現場票；最終入場21:30。', sources: [{ label: '福岡市官方活動資訊', url: 'https://yokanavi.com/events/274536' }] })
+    }
+    return notes
   }
   return []
 }

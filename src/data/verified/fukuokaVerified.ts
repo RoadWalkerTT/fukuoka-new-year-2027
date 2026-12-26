@@ -1,7 +1,7 @@
 import { mkVerified, UV, type VerifiedVenueRecord } from './types'
 
 /**
- * FUKUOKA 2026–2027 VERIFIED REGISTRY (35 / 57 venues verified)
+ * FUKUOKA 2026–2027 VERIFIED REGISTRY (venue-specific confirmed schedules)
  * Weekday reference:
  * 2026-12-29 (Tue) | 2026-12-30 (Wed) | 2026-12-31 (Thu)
  * 2027-01-01 (Fri) | 2027-01-02 (Sat) | 2027-01-03 (Sun) | 2027-01-04 (Mon) | 2027-01-05 (Tue)
@@ -17,7 +17,7 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
       '已驗證（博多運河城 2026/12/16 官方公告）：12/31 商店 10:00–19:00、餐廳 11:00–21:00；1/1 起恢復通常營業。個別店舖另計。',
     highlightTag: '元旦照常營業',
     floorNotes: '12/31 商店 10:00–19:00、餐廳 11:00–21:00；1/1 起商店 10:00–21:00、餐廳 11:00–23:00。個別店舖時段請查官方公告。',
-    insiderTip: '元旦博多與天神多家百貨休館，可改到運河城；商店一般 10:00 開門，餐廳一般 11:00 開門。',
+    insiderTip: '元旦博多與天神多家百貨休館，可改到運河城；1/1–3 11:00–17:00 免費書初體驗及免費新春舞台表演；個別節目時間見活動公告。',
     schedule: mkVerified({ status: 'open', hours: '10:00–21:00', note: '餐廳 11:00–23:00，個別店舖另計' }, {
       '2026-12-31': { status: 'short', hours: '10:00–19:00', note: '餐廳 11:00–21:00，個別店舖另計' },
     }),
@@ -95,13 +95,15 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'one-fukuoka': {
-    verificationNote:
-      '已驗證（akomeya.jp、onefukuoka-conferencehall.jp、yurunago.or.jp 2026–2027 公開資料）：商業區 12/31（四）縮時至 17:00、1/1（五）全館休館、1/2（六）初売り開跑（會議廳 12/30–1/3 休館）',
-    floorNotes: '12/31 多數商業專櫃縮短至 17:00（部分樓層 10:00 或 11:00 開）；1/1 全館休館（飯店與部分路面店除外）；1/2 初売り（多數店鋪 10:00 開門）。',
-    schedule: mkVerified({ status: 'open', hours: '11:00–20:00', note: '依樓層與專櫃略有差異' }, {
-      '2026-12-31': { status: 'short', hours: '11:00–17:00', note: '部分樓層 10:00–17:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '飯店與部分路面店除外' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '初売り開跑（依各店公告）' },
+    officialUrl: 'https://onefukuoka-building.jp/news/116',
+    verificationNote: '已驗證（ONE FUKUOKA BLDG. 12/26 官方公告）：12/31 B2F 10:00–17:00、B1F／1–4F／6F 11:00–17:00；1/1 休館；1/2 B1F 10:00–23:00、B2F／1–4F／6F 10:00–20:00，1/3 通常營業。',
+    floorNotes: '飯店通常營業。1F CHANEL 12/30 12:00–17:00、12/31–1/2 休；5F 天神福食堂 12/28–30 11:00–17:00、12/31–1/3 休；6F Lawson 12/30–1/3 休。1/2 B1F 部分店舖另計。',
+    highlightTag: '1/1 休館・1/2 初売り 10:00 開',
+    schedule: mkVerified({ status: 'open', hours: '11:00–20:00', note: '1–4F 平日；B2F 10:00–20:00、B1F 11:00–23:00' }, {
+      '2026-12-31': { status: 'short', hours: '11:00–17:00', note: 'B2F 10:00 開；天神福食堂休業' },
+      '2027-01-01': { status: 'closed', hours: '商業區休館', note: '飯店通常營業' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: 'B1F 10:00–23:00；部分店舖另計、天神福食堂休業' },
+      '2027-01-03': { status: 'open', hours: '10:00–20:00', note: '1–4F 週日通常；天神福食堂、Lawson 休業' },
     }),
   },
   'fukuoka-parco': {
@@ -117,13 +119,17 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'solaria-plaza': {
-    verificationNote:
-      '已驗證（solariaplaza.com 2026–2027 官方公告）：明確公告 2027/01/01（五）為全館店休日（飯店與影城除外）；12/31 與 1/2–1/3 確切縮時／初売り時刻待官網最終公告',
-    schedule: mkVerified({ status: 'open', hours: '11:00–20:00', note: '平日物販；餐飲 11:00–22:00' }, {
-      '2026-12-31': UV('大晦日確切縮短時刻尚未公布，請核對官網'),
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '飯店與 TOHO 影城等除外' },
-      '2027-01-02': UV('初売り確切時刻尚未公布，請核對官網'),
-      '2027-01-03': UV('當日確切時刻尚未公布，請核對官網'),
+    officialUrl: 'https://solariaplaza.com/news/solarianews_detail_33404.html',
+    verificationNote: '已驗證（SOLARIA PLAZA 12/25 官方公告）：12/26–30 B2F 10–22、B1–5F 10–20、6–7F 11–22；12/31 全樓層至17:00；1/1 休館；1/2 B2F 09–22、B1–5F 10–20、6–7F 11–22；1/3 同 12/26–30。個別店舖另計。',
+    highlightTag: '12/31 17:00 關・1/1 休・1/2 B2F 09:00 初売り',
+    floorNotes: '1/2 視混雜情況可能提早開門；飯店、影城等另查。',
+    schedule: mkVerified({ status: 'open', hours: '11:00–20:00', note: '平日 B1–5F；6–7F 餐廳 11:00–22:00' }, {
+      '2026-12-29': { status: 'open', hours: '10:00–20:00', note: 'B2F 10:00–22:00；6–7F 11:00–22:00' },
+      '2026-12-30': { status: 'open', hours: '10:00–20:00', note: 'B2F 10:00–22:00；6–7F 11:00–22:00' },
+      '2026-12-31': { status: 'short', hours: '10:00–17:00', note: '6–7F 11:00–17:00' },
+      '2027-01-01': { status: 'closed', hours: '休館', note: '飯店與影城另查' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: 'B2F 09:00–22:00；6–7F 11:00–22:00' },
+      '2027-01-03': { status: 'open', hours: '10:00–20:00', note: 'B2F 10:00–22:00；6–7F 11:00–22:00' },
     }),
   },
   'tenjin-chikagai': {
@@ -250,14 +256,17 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   hakozakigu: {
-    verificationNote:
-      '已驗證（hakozakigu.or.jp、crossroadfukuoka.jp 2027 年令和 9 年官方資訊）：1/1（五）00:00 樓門開門與歲旦祭、1/3（日）13:00–14:30 舉辦玉せせり（玉取祭）；平常參拜 06:00–19:00，12/31 跨夜與 1/2 確切閉門／授與所時刻待官網公布',
-    highlightTag: '1/1 00:00 開門・1/3 13:00 玉せせり（九州三大祭）',
-    schedule: mkVerified({ status: 'open', hours: '06:00–19:00', note: '通常參拜時間（授與所 08:30–17:30）' }, {
-      '2026-12-31': UV('大晦日跨夜開門與授與所時刻尚未公布，請核對官網'),
-      '2027-01-01': { status: 'special', hours: '00:00 起開門', note: '歲旦祭・確切閉門與授與所時刻依官網現場公告' },
-      '2027-01-02': UV('1/2 閉門與授與所確切時刻尚未公布，請核對官網'),
-      '2027-01-03': { status: 'special', hours: '玉せせり 13:00–14:30', note: '13:00 洗玉式起；當日閉門時刻請核對官網' },
+    officialUrl: 'https://hakozakigu.or.jp/2026/11/24/1126/',
+    verificationNote: '已驗證（筥崎宮令和9年初詣公告）：1/1 00:00 至 1/2 21:00 連續開門，1/3 06:00–21:00，1/4 起 06:00–19:00；1/3 13:00 玉取祭。授與所 12/31 08:30–17:00，1/1 00:00 至 1/2 20:30 連續開放。',
+    highlightTag: '1/1–2 連續開門・1/3 玉取祭',
+    insiderTip: '1/1–6 西鐵部分巴士改道或區間停駛，建議地下鐵箱崎宮前站；1/1 凌晨回中洲川端末班 02:31，轉乘另查。',
+    schedule: mkVerified({ status: 'open', hours: '06:00–19:00', note: '授與所 08:30–17:30' }, {
+      '2026-12-29': UV('當年特殊參拜時間未確認'),
+      '2026-12-30': UV('當年特殊參拜時間未確認'),
+      '2026-12-31': { status: 'special', hours: '授與所 08:30–17:00', note: '除夕參拜開閉門未確認；元旦 00:00 開門' },
+      '2027-01-01': { status: 'special', hours: '00:00 起連續開放', note: '至 1/2 21:00；授與所至 1/2 20:30' },
+      '2027-01-02': { status: 'special', hours: '延續通宵至 21:00', note: '授與所至 20:30' },
+      '2027-01-03': { status: 'special', hours: '06:00–21:00', note: '玉取祭 13:00 起；授與所 08:30–20:30' },
     }),
   },
   'fuk-deitos-ramen': {
@@ -305,15 +314,19 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'fuk-maizuru-castle': {
-    verificationNote:
-      '已驗證（midorimachi.jp、fukuokajyo.com、gofukuoka.jp 2026–2027 官方公告）：戶外城跡與步道 24 小時免費開放；管理設施與福岡城むかし探訪館 12/29（二）至 1/3（日）休館、1/4（一）09:00–17:00 開館；夜間 teamLab 光之祭 12/31 18:15–22:00、1/1 18:30–22:00',
-    highlightTag: '戶外 24 小時開放・探訪館 12/29–1/3 休・夜間 teamLab 光之祭',
-    floorNotes: '公園戶外步道全年開放；福岡城むかし探訪館 12/29–1/3 休館（百名城印章通常設於戶外入口處）、1/4 起 09:00–17:00 開館；付費夜間展《teamLab 福岡城跡 光之祭 2026–2027》展至 2027/01/11（最終入場 21:30）。',
-    schedule: mkVerified({ status: 'special', hours: '戶外 24 小時（探訪館休）', note: '管理設施與探訪館 12/29–1/3 休館' }, {
-      '2026-12-31': { status: 'special', hours: '戶外 24 小時（光之祭 18:15–22:00）', note: '探訪館休館；teamLab 最終入場 21:30' },
-      '2027-01-01': { status: 'special', hours: '戶外 24 小時（光之祭 18:30–22:00）', note: '探訪館休館；teamLab 最終入場 21:30' },
-      '2027-01-04': { status: 'open', hours: '戶外 24 小時（探訪館 09:00–17:00）', note: '探訪館新年開館首日' },
-      '2027-01-05': { status: 'open', hours: '戶外 24 小時（探訪館 09:00–17:00）' },
+    officialUrl: 'https://yokanavi.com/events/274536',
+    verificationNote: '已驗證（福岡市官方觀光資訊）：戶外城跡步道開放，探訪館 12/29–1/3 休；付費 teamLab 福岡城跡光之祭 12/29–31 18:15–22:00、1/1–5 18:30–22:00（21:30 最終入場）。12/29–31、1/1–3 須預約指定時段票，售罄不售現場票。',
+    highlightTag: '戶外步道與付費夜展分開・12/29–1/3 夜展需指定時段票',
+    floorNotes: '福岡城むかし探訪館 12/29–1/3 休、1/4 起 09:00–17:00。夜間展覽區另計；天氣可能影響作品展示。',
+    schedule: mkVerified({ status: 'special', hours: '戶外步道開放', note: '探訪館休館' }, {
+      '2026-12-29': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2026-12-30': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2026-12-31': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2027-01-01': { status: 'special', hours: '光之祭 18:30–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2027-01-02': { status: 'special', hours: '光之祭 18:30–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2027-01-03': { status: 'special', hours: '光之祭 18:30–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2027-01-04': { status: 'open', hours: '探訪館 09:00–17:00', note: '光之祭 18:30–22:00，平日毋須預約時段但要購票' },
+      '2027-01-05': { status: 'open', hours: '探訪館 09:00–17:00', note: '光之祭 18:30–22:00，平日毋須預約時段但要購票' },
     }),
   },
   'fuk-city-museum': {
@@ -378,6 +391,74 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '物販基準；餐飲 11:00–20:00/22:00（依各店）' }, {
       '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '大晦日縮短營業' },
       '2027-01-01': { status: 'special', hours: '元旦無休（依各店）', note: '全館不休館，各專櫃與餐廳時刻略有調整' },
+    }),
+  },
+  'fuk-solaria-stage': {
+    officialUrl: 'https://www.solariastage.com/topics/solaria_stage/12327/',
+    verificationNote: '已驗證（西鐵 12/25 商業設施公告）：12/31 物販10–18、飲食11–18、Reganet 08–20；1/1 休館；1/2 物販10–20、飲食11–20、Reganet10–20；1/3 通常營業。個別店舖另計。',
+    highlightTag: '元旦休館・1/2 10:00 初売り',
+    schedule: mkVerified({ status: 'open', hours: '10:00–20:30', note: '通常物販，餐飲11:00–22:00，各店另計' }, {
+      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '飲食11:00–18:00；Reganet 08:00–20:00' },
+      '2027-01-01': { status: 'closed', hours: '休館' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '飲食11:00–20:00；Reganet 10:00–20:00' },
+    }),
+  },
+  'fuk-mina-tenjin': {
+    officialUrl: 'https://www.mina-tenjin.com/newyear/',
+    verificationNote: '已驗證（mina 天神 2026–2027 官方年末年始表）：12/31 1–8F 10–18、B1F 07–18；元旦全館休業；1/2 初売り通常營業（B1F 10–22）。個別店舖另有休業。',
+    highlightTag: '元旦全館休業・1/2 初売り',
+    floorNotes: '1/2 8F Zero-Ten Park、黑澤樂器、足球場休；部分專櫃另計。勿把品牌元旦網上促銷當作商場開門。',
+    schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '1–6F；B1F 07:00–22:00，7F至21:00、8F/RF至22:00；各店另計' }, {
+      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: 'B1F 07:00–18:00' },
+      '2027-01-01': { status: 'closed', hours: '全館休業' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: 'B1F 10:00–22:00；個別8F設施休' },
+    }),
+  },
+  'fuk-tenjin-loft': {
+    officialUrl: 'https://www.loft.co.jp/shop_list/detail.php?shop_id=29+',
+    verificationNote: '已驗證（天神 LOFT 官方店舖公告）：12/30 前通常營業、12/31 10:00–18:00、1/1 休業、1/2 通常營業。',
+    highlightTag: 'mina 4F・元旦休業',
+    schedule: mkVerified({ status: 'open', hours: '10:00–20:00' }, {
+      '2026-12-31': { status: 'short', hours: '10:00–18:00' },
+      '2027-01-01': { status: 'closed', hours: '休業' },
+      '2027-01-02': { status: 'open', hours: '10:00–20:00' },
+    }),
+  },
+  'fuk-hakata-riverain': {
+    officialUrl: 'https://hakata-riverainmall.jp/riverainnews/565.html',
+    verificationNote: '已驗證（Riverain Mall 官方 2026–2027 公告）：12/31 及 1/1 休館；1F Starbucks、B1F 9h 住宿照常；12/31 Gold’s Gym 特別營業 12–18，其他各店另計。',
+    highlightTag: '12/31–1/1 連休兩日',
+    floorNotes: '個別商戶及兒童博物館另查；多間商舖有不同休業日期。',
+    schedule: mkVerified({ status: 'open', hours: '10:00–19:00', note: '商場一般時刻，個別店異動' }, {
+      '2026-12-31': { status: 'closed', hours: '商場休館', note: 'Starbucks、9h 及 Gold’s Gym 等特定例外' },
+      '2027-01-01': { status: 'closed', hours: '商場休館', note: 'Starbucks、9h 住宿例外' },
+    }),
+  },
+  'fuk-sumiyoshi-shrine': {
+    officialUrl: 'https://www.nihondaiichisumiyoshigu.jp/news/3273/',
+    verificationNote: '已驗證（博多住吉神社 12/25 令和9年公告）：1/1、1/2 全天開門；1/3 至22:00；1/4–6 06:00–19:00。1/3 09:00 三日惠比須神社例祭。',
+    highlightTag: '元旦及 1/2 全天開門・1/3 09:00 祭典',
+    floorNotes: '授與所12/31 23:00 起至1/1 22:00；1/2–3 08:00–22:00、1/4 07:00–18:30、1/5–6 08:00–18:30。御朱印1/1 00:00–17:00（首1小時紙本），1/2起09:00–17:00。',
+    schedule: mkVerified(UV(), {
+      '2026-12-31': { status: 'special', hours: '授與所 23:00 起', note: '除夕大門時段未確認' },
+      '2027-01-01': { status: 'special', hours: '全天開門', note: '歲旦祭 00:00；授與所至22:00' },
+      '2027-01-02': { status: 'special', hours: '全天開門', note: '授與所08:00–22:00' },
+      '2027-01-03': { status: 'special', hours: '延續至22:00', note: '09:00 三日惠比須神社例祭；授與所08:00–22:00' },
+      '2027-01-04': { status: 'open', hours: '06:00–19:00', note: '授與所07:00–18:30' },
+      '2027-01-05': { status: 'open', hours: '06:00–19:00', note: '授與所08:00–18:30' },
+    }),
+  },
+  'fuk-kamado-shrine': {
+    officialUrl: 'https://kamadojinja.or.jp/information/1164/',
+    verificationNote: '已驗證授與所（竈門神社 12/22 公告）：1/1 延續除夕開放至23:00；1/2 07:00–22:00；1/3 07:00–21:00；1/4 起通常08:30–18:00（因應人流調整）。不代表境內開閉門時段。',
+    highlightTag: '授與所特別延長開放・參拜時間另查',
+    schedule: mkVerified(UV('參拜、授與所當日確切時間未確認'), {
+      '2026-12-31': UV('授與所延續除夕至元旦，除夕開所時間未公布'),
+      '2027-01-01': { status: 'special', hours: '授與所 00:00–23:00', note: '由大晦日延續開放，參拜時間另查' },
+      '2027-01-02': { status: 'special', hours: '授與所 07:00–22:00', note: '時間預定，可能調整' },
+      '2027-01-03': { status: 'special', hours: '授與所 07:00–21:00', note: '時間預定，可能調整' },
+      '2027-01-04': { status: 'special', hours: '授與所 08:30–18:00', note: '基本通常時間，視現場調整' },
+      '2027-01-05': { status: 'special', hours: '授與所 08:30–18:00', note: '基本通常時間，視現場調整' },
     }),
   },
 }

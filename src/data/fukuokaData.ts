@@ -1,4 +1,4 @@
-import { DAZAIFU_BUS_NEW_YEAR, FUKUOKA_SUBWAY_NYE } from './fukuokaHolidayTransit'
+import { DAZAIFU_BUS_NEW_YEAR, FUKUOKA_SUBWAY_NYE, FUKUOKA_SHRINE_BUS, FUKUOKA_CITY_FERRY } from './fukuokaHolidayTransit'
 export type DateKey =
   | '2026-12-29'
   | '2026-12-30'
@@ -968,6 +968,21 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     officialUrl: 'https://www.fukuokatower.co.jp/event/archives/286',
   },
   {
+    id: 'canal-new-year-2027',
+    title: '博多運河城新春免費活動',
+    jpTitle: 'キャナル初め・新春キャナルフェス',
+    period: '2027/01/01–01/03（部分節目延至 1/6、1/11）',
+    area: '博多',
+    category: '冬季體驗',
+    timeText: '書初體驗每日11:00–17:00；元旦陀螺12:00、15:00；15:30獅子舞',
+    location: '博多運河城 B1F Moon Walk／Sun Plaza Stage',
+    summary: '元旦至1/3免費書初工作坊及新春舞台表演；1/1筑前博多陀螺、喜劇及獅子舞，1/2–3另有搞笑舞台與巡遊。',
+    highlights: ['書初工作坊免費、適合親子', '部分舞台席位有整理券或現場規則，依各節目公告', '1/4–6 13:00、15:00、17:00仍有獅子舞巡遊'],
+    tip: '節目可變更或取消；若只想參加特定活動，先看官方時間及入場要求。',
+    activeDates: ['2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05'],
+    officialUrl: 'https://canalcity.co.jp/event/detail/246',
+  },
+  {
     id: 'hatsuuri-wave',
     title: '福岡雙波段初売り＆福袋攻略',
     jpTitle: '福岡初売り＆バーゲン 2027',
@@ -981,7 +996,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     highlights: [
       '第一波（1/1）：鳥栖 Outlets（09:00 開）、博多運河城、LaLaport 福岡、MARK IS',
       '第二波（1/2）：博多阪急、AMU PLAZA、KITTE、岩田屋、三越、PARCO、SOLARIA、天神地下街、ONE FUKUOKA',
-      '第三波（1/3）：大丸福岡天神店（依往年慣例，請出發前再確認官網公告）',
+      '第三波（1/3）：大丸福岡天神店 09:00 初売り（1/1–2 休業）',
     ],
     tip: '近年熱門日本服飾與美妝福袋多轉為 12 月中旬前線上預購或抽選，現場搶購請鎖定食品、伴手禮與冬季服飾 3 至 5 折現貨折扣。',
     activeDates: ['2027-01-01', '2027-01-02', '2027-01-03'],
@@ -1000,7 +1015,8 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
     warning: '不要假設有凌晨轉乘或機場接駁；出發前請查所乘路線、車站及方向的末班車。',
     sources: [
       { label: '福岡市年末年始交通公告', url: 'https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa8_dayori/1215/0701.html' },
-      { label: '福岡市地鐵加班車公告及時刻表', url: FUKUOKA_SUBWAY_NYE.url },
+      { label: '福岡市地鐵加班車公告', url: FUKUOKA_SUBWAY_NYE.url },
+      { label: '跨年末班車完整時刻表', url: FUKUOKA_SUBWAY_NYE.timetable },
     ],
   },
   {
@@ -1027,6 +1043,26 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
     details: '下船步行約 1 分鐘到海洋世界。這條直達線並非市營渡輪；另可搭 JR 香椎線到海ノ中道站。',
     warning: '班次可能因天氣調整，出發前查官方營運狀況。',
     sources: [{ label: '安田產業汽船官方班表', url: 'https://yasuda-gp.net/hakata/uminaka-3' }],
+  },
+  {
+    id: 'fukuoka-shrine-bus',
+    operator: '西鐵巴士・宮地嶽神社',
+    route: '筥崎宮、宮地嶽神社初詣改道',
+    period: '1/1–6（筥崎宮）；12/31–1/5（宮地嶽周邊）',
+    frequency: '宮地嶽免費接駁1/1–3 10:00–16:00',
+    details: FUKUOKA_SHRINE_BUS.hakozakiSummary + ' ' + FUKUOKA_SHRINE_BUS.miyajidakeSummary,
+    warning: '筥崎宮優先搭地鐵；宮地嶽請確認接駁及臨時下車點，勿依賴通常巴士站。',
+    sources: [{ label: '筥崎宮巴士改道', url: FUKUOKA_SHRINE_BUS.hakozaki }, { label: '宮地嶽交通管制', url: FUKUOKA_SHRINE_BUS.shrine }, { label: '宮地嶽 1/4 巴士迂迴', url: FUKUOKA_SHRINE_BUS.miyajidake }],
+  },
+  {
+    id: 'fukuoka-city-ferry-ny',
+    operator: '福岡市營渡船',
+    route: '博多↔志賀島／姪浜↔能古島',
+    period: '志賀島12/31–1/3、能古島1/1–3',
+    frequency: '年末年始特別班表',
+    details: FUKUOKA_CITY_FERRY.summary,
+    warning: '市營渡船實時運行資訊網站暫停；依市營渡船官方公告／狀況確認，與海之中道直達船分開。',
+    sources: [{ label: '福岡市營渡船公告', url: FUKUOKA_CITY_FERRY.url }, { label: '2026–2027 年末年始船期', url: FUKUOKA_CITY_FERRY.timetable }],
   },
   {
     id: 'yatai-dining',

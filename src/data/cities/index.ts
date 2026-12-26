@@ -70,6 +70,19 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  'fuk-miyajidake-shrine': {
+    url: 'https://www.miyajidake.or.jp/news/topics/%E5%88%9D%E8%A9%A3%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-2',
+    summary: '交通管制已公布；參拜時間未確認。1/1–3 10:00–16:00 JR福間站↔消防會館免費送迎；1/4 08:30–19:00 西鐵1-1改道不停宮地嶽神社前，改消防會館前下車。',
+  },
+  'fuk-shikaumi-shrine': {
+    url: 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html',
+    summary: '參拜時間尚未確認；市營渡船志賀島航路12/31–1/3特別班表，返博多末班19:50，天氣或影響航班。',
+  },
+  'fuk-nokonoshima-island': {
+    url: 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html',
+    summary: '公園正月特殊時段尚未確認；能古島往姪浜1/1–3市營渡船特別班表：1/1–2末班20:45、1/3末班21:45；公園本身時段另查。',
+  },
+
   "oit-amu-plaza-oita": {
     "url": "https://www.jroitacity.jp/newsevent/detail/index261208.html",
     "summary": "AMU 主館 1/1 休館；附近市場、交通設施另計。",
