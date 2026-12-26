@@ -52,3 +52,21 @@ test('prior Tokyo and Sendai itinerary warnings remain scoped', () => {
   assert.match(holidayItineraryNotes('sendai','2027-01-01',['sdj-aoba-castle'])[0].text,/不停⑥仙台城跡/)
   assert.equal(holidayItineraryNotes('sendai','2027-01-01',['other']).length, 0)
 })
+
+test('Hokkaido Shrine closes earlier on New Year dates and itinerary warns', () => {
+  const v = venue('sapporo', 'sapporo-hokkaido-jingu')
+  assert.equal(v.schedule['2026-12-31'].hours, '07:00–17:00')
+  assert.equal(v.schedule['2027-01-01'].hours, '00:00–18:00')
+  assert.equal(v.schedule['2027-01-02'].hours, '06:00–18:00')
+  assert.match(v.verificationNote, /原公告暫未能直接讀取/)
+  for (const d of ['2026-12-31', '2027-01-01']) {
+    const n = holidayItineraryNotes('sapporo', d, [v.id])
+    assert.equal(n.length, 1)
+    assert.match(n[0].text, /17:00 閉門/)
+    assert.ok(n[0].sources.some(s => s.label === '札幌觀光協會'))
+    assert.match(n[0].text, /00:10/)
+    assert.ok(n[0].sources.some(s => s.label === '圓山公園站時刻表'))
+  }
+  assert.equal(holidayItineraryNotes('sapporo', '2027-01-01', ['other']).length, 0)
+  assert.equal(holidayItineraryNotes('sapporo', '2027-01-02', [v.id]).length, 0)
+})

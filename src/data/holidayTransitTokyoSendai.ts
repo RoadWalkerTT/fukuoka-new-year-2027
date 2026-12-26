@@ -23,6 +23,15 @@ export const OSAKA_NYE_TRANSIT = {
   summary: '12/31 除夕至 1/1 清晨：南海電鐵不設通宵或延長運行；Osaka Metro／New Tram 不通宵。住吉大社 22:00 再開門不代表有通宵列車，請先確認去程及返程尾班車，或改 1/1 日間初詣。1/1–1/3 指定空港急行臨時停住吉大社站，不代表加開深夜列車。',
 }
 
+export const SAPPORO_SHRINE_NY = {
+  tourism: 'https://www.sapporo.travel/spot/facility/hokkaido_shrine/',
+  notice: 'https://www.hokkaidojingu.or.jp/news/pdf/R081214_heimon.jpg',
+  report: 'https://www.sapporooh.com/life/hokkaido-jingu-new-year-2027-notice/',
+  subwayHoliday: 'https://www.city.sapporo.jp/s014/242541.html',
+  maruyamaStation: 'https://www.city.sapporo.jp/st/s110/94273.html',
+  summary: '北海道神宮 12/31 預定 17:00 閉門，1/1 00:00 重開至 18:00；並非通宵開放。札幌觀光協會與 2026/12/14 公告報導一致，神宮原圖暫未能直接讀取，出發前請複核。札幌市公布假日地鐵班表；圓山公園站往大通／新札幌常規尾班 00:10，步行約 15 分鐘，午夜參拜勿依賴常規尾班，建議元旦日間前往或預先安排返程。尚未查獲當年延長運行公告。時間為日本當地時間。',
+}
+
 export function holidayItineraryNotes(city: CityId, date: DateKey, venueIds: string[]) {
   if (!venueIds.length) return []
   if (city === 'tokyo' && (date === '2026-12-31' || date === '2027-01-01')) {
@@ -43,6 +52,13 @@ export function holidayItineraryNotes(city: CityId, date: DateKey, venueIds: str
     return [{
       text: OSAKA_NYE_TRANSIT.summary,
       sources: [{ label: '南海電鐵', url: OSAKA_NYE_TRANSIT.nankai }, { label: 'Osaka Metro', url: OSAKA_NYE_TRANSIT.metro }, { label: '住吉大社', url: OSAKA_NYE_TRANSIT.shrine }],
+    }]
+  }
+  if (city === 'sapporo' && (date === '2026-12-31' || date === '2027-01-01') &&
+      venueIds.includes('sapporo-hokkaido-jingu')) {
+    return [{
+      text: SAPPORO_SHRINE_NY.summary,
+      sources: [{ label: '札幌觀光協會', url: SAPPORO_SHRINE_NY.tourism }, { label: '神宮公告原圖（待複核）', url: SAPPORO_SHRINE_NY.notice }, { label: '12/14 公告報導', url: SAPPORO_SHRINE_NY.report }, { label: '札幌市年末年始交通', url: SAPPORO_SHRINE_NY.subwayHoliday }, { label: '圓山公園站時刻表', url: SAPPORO_SHRINE_NY.maruyamaStation }],
     }]
   }
   return []

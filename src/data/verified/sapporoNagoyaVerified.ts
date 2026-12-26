@@ -70,10 +70,11 @@ export const SAPPORO_NAGOYA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
   'sapporo-hokkaido-jingu': {
     verificationNote:
-      '已驗證（hokkaidojingu.or.jp 暨 marutto-maruyama.jp 令和 9 年 2027 初詣公告）：12/31 07:00–18:00、1/1 00:00–19:00、1/2–1/3 06:00–18:00、1/4–1/7 06:00–16:00',
+      '札幌觀光協會及 2026/12/14 報導交叉核對：12/31 07:00–17:00、1/1 00:00–18:00、1/2–1/3 06:00–18:00、1/4–1/7 06:00–16:00（當年報導；觀光協會常設頁列 07:00 開）。神宮原公告暫未能直接讀取，時間屬預定，出發前複核。',
+    officialUrl: 'https://www.sapporo.travel/spot/facility/hokkaido_shrine/',
     highlightTag: '元旦 00:00 開門初詣・12/31 傍晚暫閉準備',
     insiderTip:
-      '12/31 18:00 閉門後整備至元旦 00:00 開放；1/2–1/3 授與所 06:30 起、1/4 起 07:00 起。正月期間御朱印改發紙本，建議搭地下鐵東西線至圓山公園站步行前往。',
+      '12/31 17:00 閉門後整備至元旦 00:00 開放；1/2–1/3 授與所 06:30 起、1/4 起 07:00 起。1/1–1/25 據當年公告報導御朱印改發紙本，建議搭地下鐵東西線至圓山公園站步行前往。',
     schedule: mkVerified(
       { status: 'open', hours: '06:00–16:00', note: '授與所 07:00 起' },
       {
@@ -81,13 +82,13 @@ export const SAPPORO_NAGOYA_VERIFIED: Record<string, VerifiedVenueRecord> = {
         '2026-12-30': UV('當日確切開閉門時刻尚未公布，請核對官網'),
         '2026-12-31': {
           status: 'special',
-          hours: '07:00–18:00',
-          note: '授與所 09:00–18:00；傍晚閉門整備待元旦 00:00 重開',
+          hours: '07:00–17:00',
+          note: '授與所 09:00–17:00；傍晚閉門整備待元旦 00:00 重開',
         },
         '2027-01-01': {
           status: 'special',
-          hours: '00:00–19:00',
-          note: '元旦初詣高峰・授與所 00:00–19:00',
+          hours: '00:00–18:00',
+          note: '元旦初詣高峰・授與所 00:00–18:00',
         },
         '2027-01-02': {
           status: 'special',
@@ -99,8 +100,8 @@ export const SAPPORO_NAGOYA_VERIFIED: Record<string, VerifiedVenueRecord> = {
           hours: '06:00–18:00',
           note: '授與所 06:30–18:00',
         },
-        '2027-01-04': { status: 'open', hours: '06:00–16:00', note: '1/4–1/7 授與所 07:00 起' },
-        '2027-01-05': { status: 'open', hours: '06:00–16:00', note: '1/4–1/7 授與所 07:00 起' },
+        '2027-01-04': { status: 'open', hours: '06:00–16:00', note: '當年報導 06:00 開門；觀光協會列 07:00，建議 07:00 後到訪；授與所 07:00 起' },
+        '2027-01-05': { status: 'open', hours: '06:00–16:00', note: '當年報導 06:00 開門；觀光協會列 07:00，建議 07:00 後到訪；授與所 07:00 起' },
       },
     ),
   },
