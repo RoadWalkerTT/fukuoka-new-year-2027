@@ -4,6 +4,202 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+
+  {
+    "city": "osaka",
+    "id": "osa-nye-selected-lines",
+    "operator": "JR西日本・京阪・近鐵",
+    "route": "指定跨年鐵道",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "note": {
+      "text": "Osaka Metro、New Tram及南海不設通宵；JR大阪環狀線約00–03，夢咲線櫻島–西九條約23:30–03加開。京阪與近鐵僅指定區間通宵，勿推定JR奈良線全夜開車；先查目的站返程。",
+      "sources": [
+        {
+          "label": "JR西日本",
+          "url": "https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf"
+        },
+        {
+          "label": "大阪地鐵",
+          "url": "https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php"
+        },
+        {
+          "label": "京阪",
+          "url": "https://www.keihan.co.jp/traffic/news/2026/detail/geishun.html"
+        },
+        {
+          "label": "近鐵",
+          "url": "https://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-fushimi-parking",
+    "operator": "伏見稻荷大社",
+    "route": "初詣交通・授與所",
+    "from": "2026-12-30",
+    "to": "2027-01-05",
+    "ids": [
+      "osa-kyoto-fushimi-inari"
+    ],
+    "note": {
+      "text": "伏見稻荷境內停車場12/30–1/6關閉；12/31至1/1 02:00無攤販，其後至1/5。授與所、祈禱、御朱印不同時間，勿當24小時。",
+      "sources": [
+        {
+          "label": "伏見稻荷年度公告",
+          "url": "https://inari.jp/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-kasuga-traffic",
+    "operator": "春日大社",
+    "route": "初詣交通・特別參拜",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "osa-nara-kasuga"
+    ],
+    "note": {
+      "text": "12/31 22:00–1/1 17:00及1/2–3 09:00–17:00交通管制；1/1–11僅紙本御朱印、五大龍神及水谷九社巡遊受付休；回廊特別參拜至1/7暫停。",
+      "sources": [
+        {
+          "label": "春日大社12/26公告",
+          "url": "https://www.kasugataisha.or.jp/news/2026/17110/"
+        },
+        {
+          "label": "交通管制",
+          "url": "https://www.kasugataisha.or.jp/news/2026/9854/"
+        },
+        {
+          "label": "奈良縣元旦00初詣",
+          "url": "https://yamatoji.nara-kankou.or.jp/01shaji/01jinja/01north_area/kasugataisha/event/z03r30hn2h/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-parks-qs",
+    "operator": "難波 Parks・阿倍野 Q’s Mall",
+    "route": "兩館不同年末年始時段",
+    "from": "2026-12-31",
+    "to": "2027-01-02",
+    "ids": [
+      "osaka-namba-parks"
+    ],
+    "note": {
+      "text": "12/31 Parks休（影城例外），Q’s Mall至20:00；1/1兩館商場休，1/2 Parks物販10–21、餐飲11–22；Qs各店見官網。",
+      "sources": [
+        {
+          "label": "Parks官方",
+          "url": "https://nambaparks.com/new/493"
+        },
+        {
+          "label": "Q’s Mall官方",
+          "url": "https://qs-mall.jp/abeno/information/detail/157"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-expo-nifrel",
+    "operator": "EXPOCITY・NIFREL",
+    "route": "商場與活生生博物館",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "osa-expocity-nifrel"
+    ],
+    "note": {
+      "text": "兩館時間不同，NIFREL最後入館早1小時；商場12/31至18、1/1至19，NIFREL兩日10–18。",
+      "sources": [
+        {
+          "label": "EXPOCITY年末年始",
+          "url": "https://mitsui-shopping-park.com/lalaport/expocity/info/3690880.html"
+        },
+        {
+          "label": "NIFREL官方日曆",
+          "url": "https://www.nifrel.jp/guide/open.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-kizu-calendar",
+    "operator": "大阪木津卸賣市場",
+    "route": "年末年始休市",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "osa-kizu-market"
+    ],
+    "note": {
+      "text": "批發市場12/29–31營業、1/1–4休市、1/5首市；相鄰餐廳、超市及溫泉獨立。",
+      "sources": [
+        {
+          "label": "2026市場日曆",
+          "url": "https://kizu-ichiba.com/wp/wp-content/themes/theme-kizu/img/calendar/kizu-ichiba-2026.pdf"
+        },
+        {
+          "label": "2027市場日曆",
+          "url": "https://kizu-ichiba.com/wp/wp-content/themes/theme-kizu/img/calendar/kizu-ichiba-2027.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-yodobashi-links",
+    "operator": "Yodobashi・LINKS UMEDA",
+    "route": "相機店和商場",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "osa-yodobashi-umeda"
+    ],
+    "note": {
+      "text": "Yodobashi相機12/31 09:30–21、元旦08–21、1/2–3 09:30–21；LINKS各商店另查，不代表全商場。",
+      "sources": [
+        {
+          "label": "Yodobashi年度表",
+          "url": "https://www.yodobashi.com/ec/support/news/2612040033654/index.html"
+        },
+        {
+          "label": "LINKS官方",
+          "url": "https://links-umeda.jp/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "osaka",
+    "id": "osa-usj-night",
+    "operator": "USJ",
+    "route": "跨年專票・設施維護",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "ids": [
+      "osaka-usj"
+    ],
+    "note": {
+      "text": "12/31 17–19園區清場，19起跨年專票；1/1一般票02起，Super Nintendo World 02–06:30保養關閉，實際營運另查。",
+      "sources": [
+        {
+          "label": "USJ當日行程",
+          "url": "https://www.usj.co.jp/web/zh/tw/events/countdown-2027/no-limit-countdown-2027/schedule"
+        }
+      ]
+    }
+  }
+,
+
   { city: 'tokyo', id: 'tyo-sky-shorten', operator: 'SHIBUYA SKY', route: '展望台縮時', from: '2027-01-02', to: '2027-01-03', ids: ['tokyo-shibuya-sky'], note: {
     text: '1/2–3 SHIBUYA SKY官網宣布縮時，東急票商列10:00–11:20不可入；請以實際預約票面時刻與官網為準。',
     sources: [source('SHIBUYA SKY票務','https://www.shibuya-scramble-square.com/sky/ticket/'), source('東急交通票券','https://www.q-skip.tokyu.co.jp/tickets/73')],

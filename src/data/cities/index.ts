@@ -71,6 +71,617 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Osaka, Kyoto, Nara and Kobe: 2026-12-27 individual operator checks.
+
+  "osaka-takashimaya": {
+    "url": "https://www.takashimaya.co.jp/osaka/info/10_1_20251211130624/",
+    "summary": "大阪高島屋及餐飲樓1/1–2休館；1/3官方09:30開店、閉店時刻未獨立確認。12/31全館時刻未確認（個別店縮時）。不要套用京都店或日本橋店。",
+    "dates": {
+      "2027-01-03": {
+        "hours": "09:30開店（閉店未確認）",
+        "status": "special",
+        "note": "1/3初売り，6個入口限制；依官網"
+      }
+    }
+  },
+  "osaka-namba-parks": {
+    "url": "https://nambaparks.com/new/493",
+    "summary": "難波 Parks 12/31–1/1休館（影城及少數店例外）；阿倍野 Q’s Mall 12/31 縮時至20:00、1/1休；1/2兩館重開。Parks通常物販11–21、1/2 10–21，餐飲11–22；Q’s Mall通常物販10–21。",
+    "base": {
+      "hours": "Parks 11:00–21:00／Q’s Mall 10:00–21:00",
+      "status": "open",
+      "note": "餐飲各店另計"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "Parks休／Q’s Mall 10:00–20:00",
+        "status": "special",
+        "note": "Parks影城例外；Q’s Mall餐飲各店另計"
+      },
+      "2027-01-01": {
+        "hours": "兩館商場休館",
+        "status": "closed",
+        "note": "Parks影城依場次；Q’s Mall停車及個別設施例外"
+      },
+      "2027-01-02": {
+        "hours": "Parks／Q’s Mall 10:00–21:00",
+        "status": "special",
+        "note": "Parks餐飲11:00–22:00；Q’s Mall可能提前開"
+      }
+    }
+  },
+  "osaka-rinku-outlets": {
+    "url": "https://www.premiumoutlets.co.jp/rinku/information/info216.html",
+    "summary": "12/30 10:00–19:00、12/31 10:00–18:00、1/1–3 09:00–20:00、1/4通常10:00–20:00，個別餐飲另計。元旦08:00進場不等同店舖開門。",
+    "dates": {
+      "2026-12-30": {
+        "hours": "10:00–19:00",
+        "status": "short",
+        "note": "12/30縮時；泉佐野市官方觀光公告"
+      }
+    }
+  },
+  "osaka-kaiyukan": {
+    "url": "https://www.kaiyukan.com/info/hours/",
+    "summary": "官方日曆及12/23公告：12/29–31 08:30–20:30；1/1、4–5 09:00–20:00；1/2–3 08:30–20:00。最終入館早1小時；指定時段票，不可再入館，大件行李限制。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "08:30–20:30",
+        "status": "special",
+        "note": "最終19:30；指定時段票"
+      },
+      "2026-12-30": {
+        "hours": "08:30–20:30",
+        "status": "special",
+        "note": "最終19:30；指定時段票"
+      },
+      "2026-12-31": {
+        "hours": "08:30–20:30",
+        "status": "special",
+        "note": "最終19:30；指定時段票"
+      },
+      "2027-01-01": {
+        "hours": "09:00–20:00",
+        "status": "special",
+        "note": "最終19:00；指定時段票"
+      },
+      "2027-01-02": {
+        "hours": "08:30–20:00",
+        "status": "special",
+        "note": "最終19:00；指定時段票"
+      },
+      "2027-01-03": {
+        "hours": "08:30–20:00",
+        "status": "special",
+        "note": "最終19:00；指定時段票"
+      },
+      "2027-01-04": {
+        "hours": "09:00–20:00",
+        "status": "special",
+        "note": "最終19:00；指定時段票"
+      },
+      "2027-01-05": {
+        "hours": "09:00–20:00",
+        "status": "special",
+        "note": "最終19:00；指定時段票"
+      }
+    }
+  },
+  "osa-daimaru-umeda": {
+    "url": "https://www.daimaru.co.jp/umedamise/news/15499.html",
+    "summary": "官方圖：12/31 1–3F、6–8F 10:00–18:00、B1 09:30–18:00、B2 Yamada 09:00–20:00。1/1–2全館休；1/3 B1–3F、6–8F 09:30–19:00、B2 10:00–19:00。1/4正常；其他樓層及 LUCUA South 另查。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–18:00",
+        "status": "short",
+        "note": "B1 09:30–18:00、B2 Yamada 09:00–20:00；1–3F及6–8F"
+      },
+      "2027-01-03": {
+        "hours": "09:30–19:00",
+        "status": "special",
+        "note": "B1–3F、6–8F；B2 Yamada 10:00–19:00"
+      }
+    }
+  },
+  "osa-lucua-osaka": {
+    "url": "https://www.lucua.jp/topics/topic_15.html",
+    "summary": "12/31主館至18:00，1/1主館及South休，LUCUA 1100 1F FamilyMart 24小時例外；1/2 LUCUA及1100普通營業（South休）、開店入口限5F/B1；1/3全館正常。",
+    "dates": {
+      "2027-01-01": {
+        "hours": "主館及South休館",
+        "status": "closed",
+        "note": "LUCUA 1100 1F FamilyMart 24小時例外"
+      },
+      "2027-01-02": {
+        "hours": "10:30–20:30",
+        "status": "special",
+        "note": "LUCUA及1100重開；South休館；開店入口限5F/B1"
+      }
+    }
+  },
+  "osa-hep-five": {
+    "url": "https://www.hepfive.jp/access",
+    "summary": "全館及摩天輪2026–27專表未能獨立確認；不要沿用2025表。通常物販11:00–21:00、摩天輪末搭22:45。Disney Store官方12/31及1/1休、1/2 10:00–20:00；只代表該店，其他各店／摩天輪另查。",
+    "base": {
+      "hours": "未能驗證",
+      "status": "unverified",
+      "note": "特別時刻未確認；請核對官方公告"
+    }
+  },
+  "osa-yodobashi-umeda": {
+    "url": "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+    "summary": "Yodobashi相機：12/31 09:30–21:00、1/1 08:00–21:00、1/2–3 09:30–21:00、1/4正常09:30–22:00；LINKS UMEDA各店時段另查，相機時刻不等同整個商場。",
+    "base": {
+      "hours": "相機 09:30–22:00",
+      "status": "open",
+      "note": "LINKS各店未確認（通常日）"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "相機 09:30–21:00",
+        "status": "short",
+        "note": "LINKS各店另查"
+      },
+      "2027-01-01": {
+        "hours": "相機 08:00–21:00",
+        "status": "special",
+        "note": "LINKS各店另查"
+      },
+      "2027-01-02": {
+        "hours": "相機 09:30–21:00",
+        "status": "short",
+        "note": "LINKS各店另查"
+      },
+      "2027-01-03": {
+        "hours": "相機 09:30–21:00",
+        "status": "short",
+        "note": "LINKS各店另查"
+      }
+    }
+  },
+  "osa-namba-walk": {
+    "url": "https://walk.osaka-chikagai.jp/index.php/important",
+    "summary": "12/30通常、12/31 10:00–17:00、1/1休、1/2 11:00–20:00、1/3通常；各商店及餐廳例外。",
+    "base": {
+      "hours": "通常（各店時刻另查）",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–17:00",
+        "status": "short",
+        "note": "個別店例外"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "status": "closed",
+        "note": "個別設施例外"
+      },
+      "2027-01-02": {
+        "hours": "11:00–20:00",
+        "status": "special",
+        "note": "個別店例外"
+      }
+    }
+  },
+  "osa-bic-camera-namba": {
+    "url": "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/",
+    "summary": "難波 Bic 12/29–30 10:00–22:00、12/31及1/1 10:00–19:00、1/2–3 10:00–21:00；1/4起通常。",
+    "base": {
+      "hours": "10:00–22:00",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–19:00",
+        "status": "short",
+        "note": "除夕縮時"
+      },
+      "2027-01-01": {
+        "hours": "10:00–19:00",
+        "status": "short",
+        "note": "元旦有營業"
+      },
+      "2027-01-02": {
+        "hours": "10:00–21:00",
+        "status": "short",
+        "note": "新年縮時"
+      },
+      "2027-01-03": {
+        "hours": "10:00–21:00",
+        "status": "short",
+        "note": "新年縮時"
+      }
+    }
+  },
+  "osa-kizu-market": {
+    "url": "https://kizu-ichiba.com/calendar/",
+    "summary": "木津卸賣市場年度日曆：12/29–31營業、1/1–4休、1/5新年首市。批發市場各攤一般朝早6–11，12/28–30活動09–12；餐廳、超市、溫泉各自另查。",
+    "base": {
+      "hours": "市場營業（各攤時刻另查）",
+      "status": "open",
+      "note": "一般早上6–11；非全區餐飲時間"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "市場休市",
+        "status": "closed",
+        "note": "餐廳、超市、溫泉另查"
+      },
+      "2027-01-02": {
+        "hours": "市場休市",
+        "status": "closed",
+        "note": "餐廳、超市、溫泉另查"
+      },
+      "2027-01-03": {
+        "hours": "市場休市",
+        "status": "closed",
+        "note": "餐廳、超市、溫泉另查"
+      },
+      "2027-01-04": {
+        "hours": "市場休市",
+        "status": "closed",
+        "note": "餐廳、超市、溫泉另查"
+      },
+      "2027-01-05": {
+        "hours": "市場首市（各攤時刻另查）",
+        "status": "special",
+        "note": "早上前往；餐廳及其他設施另查"
+      }
+    }
+  },
+  "osa-abeno-harukas": {
+    "url": "https://abenoharukas.d-kintetsu.co.jp/business-hours/",
+    "summary": "近鐵本店食品12/29 09:30–20、12/30 09:15–20、12/31 09:15–19、1–11F 10–18；1/1百貨休、1/2 09:30–19。展望台一般09–22、元旦另售初日出專票，元旦一般入場特殊時間本次未確認，勿預設08:30。",
+    "base": {
+      "hours": "百貨10:00–20:00／展望台通常09:00–22:00",
+      "status": "open",
+      "note": "餐廳獨立"
+    },
+    "dates": {
+      "2026-12-29": {
+        "hours": "百貨10:00–20:00",
+        "status": "open",
+        "note": "地階09:30–20:00、展望台通常09–22"
+      },
+      "2026-12-30": {
+        "hours": "百貨10:00–20:00",
+        "status": "open",
+        "note": "地階09:15–20:00、展望台通常09–22"
+      },
+      "2026-12-31": {
+        "hours": "百貨10:00–18:00",
+        "status": "short",
+        "note": "地階09:15–19:00；展望台通常09–22"
+      },
+      "2027-01-01": {
+        "hours": "百貨休／展望台初日出專票",
+        "status": "special",
+        "note": "一般展望台開門特別時刻未確認，按票面；一般時刻09–22"
+      },
+      "2027-01-02": {
+        "hours": "百貨09:30–19:00",
+        "status": "special",
+        "note": "餐廳11–21；展望台通常09–22"
+      }
+    }
+  },
+  "osa-tsutenkaku-shinsekai": {
+    "url": "https://www.tsutenkaku.co.jp/annai/",
+    "summary": "通天閣一般及特別露台09:00–21:45、一般末入21:15（露台21:35）；12/31 09:00–19:00（一般末入18:30），1/1 10:00–20:00（一般末入19:30）。新世界街區、店舖獨立。",
+    "base": {
+      "hours": "09:00–21:45",
+      "status": "open",
+      "note": "一般末入21:15、露台21:35；街區各店另查"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "09:00–19:00",
+        "status": "short",
+        "note": "一般末入18:30、露台18:50"
+      },
+      "2027-01-01": {
+        "hours": "10:00–20:00",
+        "status": "short",
+        "note": "一般末入19:30、露台19:50"
+      }
+    }
+  },
+  "osa-nakanoshima-museum": {
+    "url": "https://nakka-art.jp/news/2026-2027/",
+    "summary": "12/31–1/1休館；主要展覽及博物館商店1/2正常，HAY OSAKA 1/2仍休、1/3恢復；檔案資訊室12/22–1/16休室，非展覽閉館。1/4通常週一休館；各展覽詳情另查。",
+    "dates": {
+      "2027-01-02": {
+        "hours": "10:00–17:00",
+        "status": "open",
+        "note": "主要展覽重開；HAY OSAKA仍休"
+      }
+    }
+  },
+  "osa-tempozan-wheel": {
+    "url": "https://www.kaiyukan.com/thv/marketplace/info.html",
+    "summary": "天保山 Marketplace 12/29–31及1/2–3 09:30–22:00、1/1 10:00–22:00，店舖各異；摩天輪一般平日10–21、週末節日10–22（最終早15分鐘），未確認本年特殊延長，勿將商場時段當成輪營運。",
+    "base": {
+      "hours": "商場詳官網／摩天輪未能驗證",
+      "status": "special",
+      "note": "一般平日10–21；週末節日至22"
+    },
+    "dates": {
+      "2026-12-29": {
+        "hours": "商場09:30–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      },
+      "2026-12-30": {
+        "hours": "商場09:30–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      },
+      "2026-12-31": {
+        "hours": "商場09:30–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      },
+      "2027-01-01": {
+        "hours": "商場10:00–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      },
+      "2027-01-02": {
+        "hours": "商場09:30–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      },
+      "2027-01-03": {
+        "hours": "商場09:30–22:00／輪未確認",
+        "status": "special",
+        "note": "摩天輪特殊日程未確認"
+      }
+    }
+  },
+  "osa-expocity-nifrel": {
+    "url": "https://mitsui-shopping-park.com/lalaport/expocity/info/3690880.html",
+    "summary": "EXPOCITY商店12/29–30及1/2–3 10–21，12/31 10–18、1/1 10–19、1/4–5 10–20；NIFREL官方日曆12/31及1/1 10–18，其餘09:30–19，末入早1小時。餐廳另表。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "商場 10:00–21:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2026-12-30": {
+        "hours": "商場 10:00–21:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2026-12-31": {
+        "hours": "商場 10:00–18:00／NIFREL 10:00–18:00",
+        "status": "short",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2027-01-01": {
+        "hours": "商場 10:00–19:00／NIFREL 10:00–18:00",
+        "status": "short",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2027-01-02": {
+        "hours": "商場 10:00–21:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2027-01-03": {
+        "hours": "商場 10:00–21:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2027-01-04": {
+        "hours": "商場 10:00–20:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      },
+      "2027-01-05": {
+        "hours": "商場 10:00–20:00／NIFREL 09:30–19:00",
+        "status": "open",
+        "note": "NIFREL末入早1小時；餐廳另計"
+      }
+    }
+  },
+  "osa-kyoto-fushimi-inari": {
+    "url": "https://inari.jp/",
+    "summary": "境內24小時，停車場12/30–1/6閉。12/31–1/1 02:00無攤，之後至1/5；御朱印紙本。授與所：12/31 08起至1/1 21，1/2–3 06:30–21、1/4–5 07:30–19:30；御朱印12/31 08–16:30，1/1 07–18、1/2–3 08–17:30、1/4–5 08:30–17。祈禱及祭典中止另表，勿當參拜門時間。",
+    "base": {
+      "hours": "24 小時開放",
+      "status": "open",
+      "note": "境內，授與所另查"
+    },
+    "dates": {
+      "2026-12-30": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "停車場12/30–1/6封閉"
+      },
+      "2026-12-31": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所08起；御朱印08–16:30；至1/1 02無攤"
+      },
+      "2027-01-01": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所至21；御朱印07–18；02後攤販"
+      },
+      "2027-01-02": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所06:30–21；御朱印08–17:30"
+      },
+      "2027-01-03": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所06:30–21；御朱印08–17:30"
+      },
+      "2027-01-04": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所07:30–19:30；御朱印08:30–17"
+      },
+      "2027-01-05": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所07:30–19:30；御朱印08:30–17"
+      }
+    }
+  },
+  "osa-kyoto-yasaka": {
+    "url": "https://www.yasaka-jinja.or.jp/news/%E3%80%90%E4%BB%A4%E5%92%8C9%E5%B9%B4%E5%BA%A6%E3%80%91%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+    "summary": "境內24小時；授與所12/29–30 約09–17、12/31 09–22:30後閉、1/1 00–19:30、1/2–3 08–18:30、1/4–5 09–17:30。1/1–15紙本御朱印，12/27–1/15只收現金；祈禱時段獨立。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 約09:00–17:00；只收現金；御朱印另表"
+      },
+      "2026-12-30": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 約09:00–17:00；只收現金；御朱印另表"
+      },
+      "2026-12-31": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 09:00–22:30後閉；只收現金；御朱印另表"
+      },
+      "2027-01-01": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 00:00–19:30；只收現金；御朱印另表"
+      },
+      "2027-01-02": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 08:00–18:30；只收現金；御朱印另表"
+      },
+      "2027-01-03": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 08:00–18:30；只收現金；御朱印另表"
+      },
+      "2027-01-04": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 09:00–17:30；只收現金；御朱印另表"
+      },
+      "2027-01-05": {
+        "hours": "24 小時開放",
+        "status": "special",
+        "note": "授與所 09:00–17:30；只收現金；御朱印另表"
+      }
+    }
+  },
+  "osa-kyoto-arashiyama": {
+    "url": "https://www.tenryuji.com/info/2026/12/2026.html",
+    "summary": "渡月橋及竹林戶外景區一般24小時，天龍寺庭園通常08:30–17:00末受理16:50。12/31除夜鐘23:30發券，約23:45開始，先到108組；夜間停車不開。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "景區24小時／23:30 天龍寺除夜鐘發券",
+        "status": "special",
+        "note": "先到108組，約23:45敲鐘，夜間停車不開"
+      }
+    }
+  },
+  "osa-nara-kasuga": {
+    "url": "https://www.kasugataisha.or.jp/news/2026/17110/",
+    "summary": "奈良縣官網2027/1/1 00:00初詣開始；一般冬季07–17，本年度其他特別開閉門時刻未獨立確認。12/20–1/7回廊特別參拜停；1/1–11僅紙本御朱印、五大龍神及水谷九社巡遊受付停；12/31 22–1/1 17及1/2–3 09–17道路管制。",
+    "base": {
+      "hours": "未能驗證",
+      "status": "unverified",
+      "note": "一般冬季07–17，年末年始開閉門未獨立確認；回廊特別參拜暫停"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "00:00初詣開始（閉門未確認）",
+        "status": "special",
+        "note": "縣官方觀光；紙本御朱印及巡遊受付停"
+      }
+    }
+  },
+  "osa-kobe-ikuta": {
+    "url": "https://ikutajinja.or.jp/newyear",
+    "summary": "1/1 00–21末入20:20，1/2 07–20末入19:20，1/3 07–19末入18:20；神社停車12/30–1/5關閉；露店僅街上12/31 23–1/1 19、1/2–3 10–19。其餘開閉門未核實。",
+    "base": {
+      "hours": "未能驗證",
+      "status": "unverified",
+      "note": "特別時刻未確認；請核對官方公告"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "00:00–21:00",
+        "status": "special",
+        "note": "最後20:20"
+      },
+      "2027-01-02": {
+        "hours": "07:00–20:00",
+        "status": "special",
+        "note": "最後19:20"
+      },
+      "2027-01-03": {
+        "hours": "07:00–19:00",
+        "status": "special",
+        "note": "最後18:20"
+      }
+    }
+  },
+  "osa-shinsaibashi-suji": {
+    "url": "https://www.shinsaibashi.or.jp/",
+    "summary": "商店街各店獨立營業；沒有全街統一2026–27時刻。"
+  },
+  "osa-dotonbori-donki": {
+    "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=110",
+    "summary": "道頓堀店官方一般24小時；未確認假期特別時刻。摩天輪及街區不同，請查看當日運行。"
+  },
+  "osa-kuromon-market": {
+    "url": "https://kuromon.com/zh/mitoya/",
+    "summary": "各店獨立；官方店舖例子三都屋1/1–4休、石丸12/30–1/4休，非全市場。全街假日時刻未確認。"
+  },
+  "osa-nipponbashi-denden": {
+    "url": "https://www.the-kansai-guide.com/ja/directory/item/11961/",
+    "summary": "電器街及オタロード各店不同；綜合案內所通常11–19，年末年始休；非全街時刻。"
+  },
+  "osa-tenjinbashisuji": {
+    "url": "https://www.keihan.co.jp/hatsumoude/spot/osakatenmangu.html",
+    "summary": "附近初詣屋台不等於全商店街營業，各店時間未確認。"
+  },
+  "osa-osaka-tenmangu": {
+    "url": "https://www.keihan.co.jp/hatsumoude/spot/osakatenmangu.html",
+    "summary": "2027京阪官方初詣資訊：1/1 00開門，初神樂受付1/1–3 00–03及09–18，不代表閉門時刻；其他時段未確認。",
+    "dates": {
+      "2027-01-01": {
+        "hours": "00:00開門（閉門未確認）",
+        "status": "special",
+        "note": "初神樂受付00–03及09–18；非閉門時間"
+      }
+    }
+  },
+  "osa-ikukunitama": {
+    "url": "https://www.japan47go.travel/ja/detail/b9e6a43f-f5f2-4f4f-97ac-8413ae003e56",
+    "summary": "官方觀光確認12/31–1/3初詣祭典；當年度開閉門時刻未能驗證。"
+  },
+  "osa-kyoto-nishiki": {
+    "url": "https://www.kyoto-nishiki.or.jp/contact/",
+    "summary": "商店街協會辦公室12/30–1/4休，不等於整條商店街關閉；各店另查。"
+  },
+  "osa-arima-kinnoyu": {
+    "url": "https://www.arimaspa-kingin.jp/261206.pdf",
+    "summary": "12/28–31開館、1/1閉館、1/2約11時開館（入初式後）、1/3恢復普通08–22；最終21:30。1/5第1週二金湯通常開、銀湯休。",
+    "dates": {
+      "2027-01-02": {
+        "hours": "約11:00–22:00",
+        "status": "special",
+        "note": "入初式後，開門時刻可能前後；末入21:30"
+      }
+    }
+  }
+,
+
   'tyo-donki-shibuya': {
     url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=442',
     summary: '分店官頁通常24小時營業；未查獲本年度假日專表，不保證節日每個服務櫃檯都開。澀谷跨年倒數取消並有交通管制。',

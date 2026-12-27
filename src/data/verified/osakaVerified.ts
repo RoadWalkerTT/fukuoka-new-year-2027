@@ -8,6 +8,7 @@ import { mkVerified, UV, type VerifiedVenueRecord } from './types'
 export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   // ======================== 大阪百貨＆商業設施 OSAKA MALLS ========================
   'osaka-hankyu-umeda': {
+    officialUrl: "https://www.hankyu-dept.co.jp/honten/map/index.html",
     verificationNote: '已驗證（hankyu-dept.co.jp、ktv.jp 2026–2027 官方公告）：12/31 全館 18:00 閉館（B2–B1 食品 09:30 開），1/1 與 1/2 連休兩日，1/3 初売り（B2–B1 09:30 開、1–11F 10:00–19:00）',
     highlightTag: '1/1 與 1/2 全館休館・1/3 提早初売り',
     floorNotes: '12/31 B2–B1 食品 09:30–18:00、1–11F 10:00–18:00、12–13F 餐廳 11:00–18:00；1/3 B2–B1 09:30–19:00、1–11F 10:00–19:00、12–13F 餐廳 10:30–20:00。',
@@ -19,6 +20,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-hanshin-umeda': {
+    officialUrl: "https://www.hanshin-dept.jp/hshonten/map/index.html",
     verificationNote: '已驗證（hanshin-dept.jp、prtimes.jp、H2O Retailing 2026–2027 官方公告）：12/31 全館 18:00 閉館，1/1 與 1/2 全館休館，1/3 09:30 開門初売り',
     highlightTag: '1/1 與 1/2 全館休館・1/3 09:30 初売り',
     floorNotes: '12/30 B1・1F 09:30–20:00；12/31 B1・1F 09:30–18:00、2–8F 10:00–18:00、B2・9F 餐廳 11:00–18:00；1/3 B1 及 1–8F 09:30–19:00（B1 Snack Park 與 1F Shake Shack 至 20:00）、B2・9F 餐廳 10:30–20:00。',
@@ -52,6 +54,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-grand-front': {
+    officialUrl: "https://www.gfo-sc.jp/eigyojikan2026-2027/",
     verificationNote: '已驗證（gfo-sc.jp 及館內品牌 quil-fait-bon.com、katoji.co.jp、rdcgroup.co.jp 2026–2027 公告）：12/31 11:00–18:00 縮短營業，1/1 全館休館，1/2 起恢復通常營業',
     highlightTag: '12/31 18:00 閉館・1/1 全館休・1/2 恢復營業',
     floorNotes: '平時商店 11:00–21:00、餐廳 11:00–23:00；12/31 多數店鋪與餐廳 11:00–18:00；1/1 全館休館；部分餐廳與飯店設施依各店公告。',
@@ -62,6 +65,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kitte-osaka': {
+    officialUrl: "https://osaka.jp-kitte.jp/gb/item_eventnews.jsp?id=47",
     verificationNote: '已驗證（osaka.jp-kitte.jp、japanpost.jp 2026–2027 官方公告）：12/31 18:00 閉館，1/1 全館休館（僅 B1F 全家便利商店與 6F 劇場營業），1/2 恢復通常營業＆初売り',
     highlightTag: '12/31 18:00 閉館・1/1 休館・1/2 初売り',
     floorNotes: '平時商店 11:00–20:00、餐飲 11:00–23:00；1/1 除 B1F 全家便利商店與 6F Sky Theater MBS 外全館休館，館內 2F 與 6F 寄物櫃於休館日與閉館後無法使用。',
@@ -93,6 +97,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-daimaru-shinsaibashi': {
+    officialUrl: "https://www.daimaru.co.jp/shinsaibashi/hours.html",
     verificationNote: '已驗證（daimaru.co.jp、daimaru-matsuzakaya.com、familiar.co.jp、lmaga.jp 2026–2027 公告）：12/31 10:00–18:00，1/1 與 1/2 全館休館，1/3 10:00–20:00 初売り',
     highlightTag: '12/31 至 18:00・1/1 與 1/2 全館休館・1/3 初売り',
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00' }, {
@@ -103,6 +108,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-shinsaibashi-parco': {
+    officialUrl: "https://shinsaibashi.parco.jp/pnews/detail/?id=35200",
     verificationNote: '已驗證（prtimes.jp、lmaga.jp、parcocity.jp 2026–2027 公告）：12/31 18:00 閉館，1/1 與 1/2 全館休館（僅 12F 影城營業），1/3 10:00 起初売り與 PARCO GRAND BAZAR',
     highlightTag: '重大注意：1/1 與 1/2 連休兩日・1/3 10:00 初売り',
     floorNotes: '12/31 全館與餐飲樓層營業至 18:00；1/1 與 1/2 配合毗鄰大丸心齋橋連休兩日，僅 12F シアタス心齋橋影城依放映場次開放；1/3 10:00 起展開初売り與冬季大型特賣。',
@@ -127,6 +133,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-namba-city': {
+    officialUrl: "https://nambacity.com/new/494",
     verificationNote: '已驗證（nambacity.com、godotonbori.com、locapop.jp 2026–2027 公告）：12/31 與 1/1 連續兩日休館，1/2 物販 10:00–21:00 提早開門初売り，1/3 起恢復通常營業',
     highlightTag: '避雷警報：12/31 與 1/1 連休兩日・1/2 10:00 初売り',
     floorNotes: '與難波 Parks 採相同連休日程：12/31 與 1/1 全館休館（部分外部與個別店鋪除外）；1/2 物販 10:00–21:00、餐飲 11:00–22:00；1/3 起恢復通常時段。',
@@ -148,6 +155,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-tennoji-mio': {
+    officialUrl: "https://www.tennoji-mio.co.jp/index.php/access",
     verificationNote: '已驗證（westjr.co.jp、tennoji-mio.co.jp 2026–2027 官方公告）：12/31 與 1/1 本館及 Plaza 館休館（僅少數店鋪例外），1/2 10:30 起通常營業與初売り福袋',
     highlightTag: '避雷警報：12/31 與 1/1 本館＆Plaza 館連休兩日',
     floorNotes: '12/31 與 1/1 原則全館休館，僅部分咖啡廳及車站連通店鋪例外營業；1/2 10:30 起恢復通常營業並開賣新春福袋。',
@@ -169,6 +177,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-mitsui-kadoma': {
+    officialUrl: "https://mitsui-shopping-park.com/lalaport/kadoma/hour/",
     verificationNote: '已驗證（mitsui-shopping-park.com 2026–2027 官方公告）：12/31 10:00–18:00，1/1 09:30–19:00，1/2–1/3 09:30–21:00，元旦無休營業',
     highlightTag: '元旦無休 09:30 提早開門・Outlet＋LaLaport 複合逛',
     floorNotes: '12/31 商店與美食街 10:00–18:00（美食街 L.O. 17:30）、餐廳 11:00–18:00；1/1 商店 09:30–19:00、餐廳 10:30–20:00、美食街 10:00–19:00（L.O. 18:30）；1/2–1/3 商店 09:30–21:00、餐廳 10:30–22:00、美食街 10:00–21:00。',
@@ -182,6 +191,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 大阪景點＆博物館＆神社 OSAKA ATTRACTIONS ========================
   'osaka-usj': {
+    officialUrl: "https://www.usj.co.jp/web/ja/jp/events/countdown-2027/no-limit-countdown-2027",
     verificationNote: '已驗證（usj.co.jp、l-tike.com、prtimes.jp 2026–2027 官方公告）：NO LIMIT! カウントダウン 2027 於 12/31 19:00 至 1/1 21:00 舉行（26 小時派對專票）；12/31 一般營業至 17:00，1/1 一般票 02:00 起入場',
     highlightTag: '12/31 一般 17:00 結束・19:00 跨年專場（須專票）',
     floorNotes: '12/31 17:00–19:00 園區清場暫閉；持 2027/01/01 一般 1 日券或適用年票者，可於 1/1 凌晨 02:00 起提早入園至 21:00。',
@@ -214,6 +224,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-umeda-sky': {
+    officialUrl: "https://www.skybldg.co.jp/new/2494.html",
     verificationNote: '已驗證（skybldg.co.jp、kobebrighten.com 2026–2027 官方公告）：通常營業 09:30–22:30（最終入場 22:00），2027/01/01 06:00–08:00 舉辦初日出特別營業（WEB 預購限量 250 名）；12/31 夜間延長與否請核對官網',
     highlightTag: '元旦 06:00–08:00 初日出 WEB 限定 250 名專票',
     floorNotes: '2027/01/01 清晨 06:00–08:00 初日出特別場僅限網路預購 250 名（附限定檜木升、御朱印與蕨餅兌換券），一般門票須待白天通常時段 09:30 起入場；B1F 滝見小路各店休假日不同。',
@@ -236,6 +247,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-osaka-castle': {
+    officialUrl: "https://osakacastle.net/",
     verificationNote: '已驗證（osakacastle.net、osakacastlepark.jp 2026–2027 官方公告）：天守閣與豐臣石垣館 12/28–1/1 休館，1/2 起 09:00–18:00 開館（最終入館 17:30，成人 1,200 日圓）；大阪城御座船 12/28–1/3 停航',
     highlightTag: '天守閣 12/28–1/1 休館・1/2 09:00–18:00 重開',
     floorNotes: '大阪城公園與外圍廣場全年 24 小時免費開放（西之丸庭園大阪城 Illuminage 年末年始無休）；大阪城御座船 12/28–1/3 停航，1/4 復航。',
@@ -250,6 +262,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-history-museum': {
+    officialUrl: "https://www.osakamushis.jp/about/faq.html",
     verificationNote: '已驗證（osakamushis.jp 2026–2027 官方公告）：2026/12/28（一）至 2027/01/04（一）年末年始休館，且 2027/01/05（二）逢每週二常規公休日，跨年 8 日全數休館至 1/6（三）重開',
     highlightTag: '重大地雷：12/28–1/5 連休 9 日（1/6 才開館）',
     insiderTip: '2027/01/05 適逢每週二公休日，接續 12/28–1/4 年末年始休館，整個跨年檔期 8 天全數閉館，務必改排 1/6 以後。',
@@ -279,6 +292,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-solaniwa-onsen': {
+    officialUrl: "https://solaniwa.com/news/fukufuku_matsuri_27/",
     verificationNote: '已驗證（solaniwa.com、baytower.jp 2026–2027 官方資訊）：年末年始照常無休 11:00–23:00（最終入館 22:00、大浴場至 22:30），4F 天空庭園「光の庭園」點燈至 2027/03/09（17:00–22:30）',
     highlightTag: '跨年元旦無休 11:00–23:00・冬季光之庭園點燈',
     floorNotes: '不可跨夜住宿，23:00 準時閉館；年末年始適用特別浮動票價（另加泡湯稅 150 日圓）；館內部分美容沙龍（如 fufu）於 12/31–1/2 休息，溫泉與餐飲照常營業。',
@@ -289,7 +303,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
   'osaka-sumiyoshi': {
     verificationNote: '已驗證（住吉大社令和 9 年初詣公告）：12/31 22:00 再開門至 1/1 20:00，1/2–1/3 06:00–19:00，1/4–1/5 06:00–18:00；12/31–1/5 無露店，12/31–1/3 五大力石及神社停車場關閉',
-    officialUrl: 'https://sumiyoshitaisha.net/newyear/',
+    officialUrl: "https://sumiyoshitaisha.net/newyear/",
     highlightTag: '12/31 22:00 通宵開門・五大力石 12/31–1/3 閉鎖',
     floorNotes: '12/31 傍晚常規閉門後於 22:00 重新開門至 1/1 20:00；1/1 05:00 若水之儀、06:00 歲旦祭；1/4 13:00 踏歌神事。12/31–1/5 不設露店、12/31–1/3 神社停車場關閉。',
     insiderTip: '想撿「五・大・力」許願石請改排 1/4 以後（12/31–1/3 五所御前閉鎖）；南海除夕不通宵或延長運行，建議 1/1 日間初詣。',
@@ -303,6 +317,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-shitennoji': {
+    officialUrl: "https://www.shitennoji.or.jp/%E9%99%A4%E5%A4%9C%E3%81%AE%E9%90%98-%E6%8B%9B%E7%A6%8F%E3%81%AE%E9%90%98-%E9%96%8B%E9%81%8B%E3%81%AE%E9%90%98/",
     verificationNote: '已驗證（shitennoji.or.jp 2026–2027 官方公告）：2026/12/31 23:00 發放除夜之鐘整理券（北鐘堂・鼓樓・南鐘堂各限量 108 名，23:30 開始），1/1–1/14 修正會（殿堂 08:30 開堂），令和 8/12/31–令和 9/1/3 納骨受理休止',
     highlightTag: '12/31 23:00 除夜鐘發券（共 324 名）・1/1 修正會',
     floorNotes: '境內全年 24 小時可通行（跨年夜禁止大聲喧嘩倒數），中心伽藍與各堂冬季開放 08:30–16:00；12/31 除夜之鐘 108 響結束後，00:00–03:00 北鐘堂「開運之鐘」與鼓樓「招福之鐘」開放自由撞鐘。無免費甘酒或跨年蕎麥麵提供。',
@@ -316,6 +331,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 京都 KYOTO ========================
   'osa-kyoto-isetan': {
+    officialUrl: "https://www.mistore.jp/store/kyoto/news_list/news_detail0123.html",
     verificationNote: '已驗證（mistore.jp、pierreherme.co.jp 2026–2027 官方公告）：12/31 10:00–18:00（地下食品部分 09:30 開），1/1 全館休館，1/2 初売り與 1/3 皆縮短營業至 18:00，1/4 恢復 10:00–20:00',
     highlightTag: '1/1 休館・1/2 與 1/3 均縮短至 18:00 閉館',
     floorNotes: '12/31 地下食品部分專櫃 09:30–18:00，全館 10:00–18:00；1/2 初売り與 1/3 皆營業至 18:00（較平常早 2 小時打烊）；餐廳與咖啡廳個別時段請見官網。',
@@ -327,6 +343,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kyoto-takashimaya': {
+    officialUrl: "https://www.takashimaya.co.jp/kyoto/departmentstore/info/13_1_20251225162204/",
     verificationNote: '已驗證（takashimaya.co.jp 2026–2027 官方公告）：通常 10:30–20:00，12/31 10:30–18:00，1/1 與 1/2 全館休館（含 T8 專門店與京回廊餐廳），1/3 10:30–20:00 初売り',
     highlightTag: '1/1 與 1/2 連休兩日（含 T8）・1/3 10:30 初売り',
     floorNotes: '平時 10:30 開館（非 10:00）；12/31 含 T8 專門店統一 10:30–18:00（3F 鼎泰豐與無碍山房 L.O. 17:00）；1/3 起 T8 成城石井與 EAT8 營業至 22:00、6F 京都蔦屋書店 10:30–20:00。',
@@ -338,6 +355,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kyoto-opa': {
+    officialUrl: "https://www.opa-club.com/kawaramachi/news-event/contents/243033",
     verificationNote: '已驗證（opa-club.com 2026–2027 官方公告）：年末年始無休，12/31 與 1/1 縮短營業 11:00–19:00，1/2 起恢復通常營業 11:00–21:00',
     highlightTag: '京都河原町少數元旦照常營業商場（11:00–19:00）',
     floorNotes: 'B1F 星巴克、甜點吃到飽與 8F BOOKOFF PLUS 等個別租戶時段可能異於全館標準，出發前請核對官網。',
@@ -348,6 +366,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kyoto-kiyomizu': {
+    officialUrl: "https://www.kiyomizudera.or.jp/access/",
     verificationNote: '已驗證（kiyomizudera.or.jp、kyototravel.info 2026–2027 資訊）：開門 06:00–18:00（授與所 08:00 起），12/31 無跨年夜終夜參拜，1/1–1/7 舉行修正會',
     highlightTag: '12/31 18:00 閉門無跨年通宵・元旦 06:00 起初詣',
     insiderTip: '清水寺跨年夜不通宵開放，跨年參拜請改往步行約 15–20 分鐘的八坂神社，清水寺建議排在白天 06:00 後前往。',
@@ -371,6 +390,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kyoto-kinkakuji': {
+    officialUrl: "https://www.shokoku-ji.jp/kinkakuji/access/",
     verificationNote: '已驗證（shokoku-ji.jp、kyoto.travel 官方資訊）：全年無休 09:00–17:00（無跨年夜間特別參拜），成人參拜費 500 日圓',
     highlightTag: '全年無休 09:00–17:00・無夜間參拜',
     schedule: mkVerified({ status: 'open', hours: '09:00–17:00', note: '全年無休・建議 16:30 前入場' }, {
@@ -399,6 +419,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 奈良＆神戶 NARA & KOBE ========================
   'osa-nara-todaiji': {
+    officialUrl: "https://www.todaiji.or.jp/ritual-261204/",
     verificationNote: '已驗證（todaiji.or.jp、narashikanko.or.jp、nara-kankou.or.jp 2026–2027 官方公告）：大佛殿冬期通常 08:00–17:00，2027/01/01 00:00–08:00 中門免費參拜並開啟正面「觀相窗（桟唐戶）」，12/31 22:30 發放除夜之鐘整理券',
     highlightTag: '元旦 00:00–08:00 免費參拜＋年僅兩次大佛觀相窗開放',
     floorNotes: '奈良公園終日開放；東大寺除夜之鐘 12/31 22:30 起發放約 800 名整理券（8 人一組撞 108 響）；1/1 08:00 後恢復付費入堂至 17:00。',
@@ -421,6 +442,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kobe-port-tower': {
+    officialUrl: "https://umie.jp/news/detail/15303",
     verificationNote: '已驗證（kobe-port-tower.com、umie.jp、oricon.co.jp 2026–2027 官方公告）：神戶港塔無休 09:00–23:00（最終入場 22:30）；umie 與 MOSAIC 12/31 縮短至 19:00、1/1 恢復通常營業；MOSAIC 將於 2027/01/31 因建物改裝暫時閉館',
     highlightTag: '兩區元旦無休・MOSAIC 2027/01/31 改裝前最後跨年',
     floorNotes: '神戶港塔展望區須買日時指定門票。umie 12/31 North/South Mall 與 MOSAIC 物販 10:00–19:00、MOSAIC 餐飲 11:00–19:00、AEON Style 09:30–21:30；1/1 起恢復通常（商場 10:00–20:00、MOSAIC 餐飲至 22:00、摩天輪 10:00–22:00）；12/26–1/3 停車場採假日費率。',
@@ -431,6 +453,7 @@ export const OSAKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'osa-kobe-marine-pia': {
+    officialUrl: "https://mitsui-shopping-park.com/mop/kobe/hour/",
     verificationNote: '已驗證（mitsui-shopping-park.com、prtimes.jp、akashi-journal.com 2026–2027 官方公告）：12/31 全館 10:00–18:00，1/1–1/3 商店提早至 09:30–20:00，1/4 恢復 10:00–20:00；SUPER OUTLET SALE 自 12/26 至 1/17',
     highlightTag: '元旦無休 09:30 提早開門・SUPER OUTLET SALE',
     floorNotes: '12/28–1/3 停車場全面適用假日費率；館內兒童設施（Bornelund Kid-O-Kid）12/31 至 17:00（最終受理 16:30）、1/1–1/3 至 19:00（最終受理 18:30）。個別餐廳依官網公告。',
