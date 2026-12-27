@@ -71,6 +71,917 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Kagoshima individual venue audit, 2026-12-27 JST.
+    "kagoshima-amu": {
+      "url": "https://www.jrkagoshimacity.com/newsevent/detail/?cd=002442",
+      "summary": "12/31 10–18、1/1主館及Premium一般休館，電影常態、Premium Starbucks08–18/KFC10–20/Subway10–19/FamilyMart常態；摩天輪休。1/2恢復普通10–20。",
+      "base": {
+        "hours": "10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "主館及Premium一般休館",
+          "status": "closed",
+          "note": "電影、Premium Starbucks08–18/KFC10–20/Subway10–19/FamilyMart例外；摩天輪休"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "kagoshima-yamakataya": {
+      "url": "https://www.yamakataya.co.jp/pages/nenmatu",
+      "summary": "12/29–30至18:30，12/31至18，1/1休，1/2至18（10時初商），1/3至18:30，之後通常10–19。",
+      "base": {
+        "hours": "10:00–19:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–18:30",
+          "status": "short"
+        },
+        "2026-12-30": {
+          "hours": "10:00–18:30",
+          "status": "short"
+        },
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "元旦休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–18:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–18:30",
+          "status": "short"
+        }
+      }
+    },
+    "kagoshima-senganen": {
+      "url": "https://www.senganen.jp/events/new-year-events2027/",
+      "summary": "仙巖園09–17無休，1/1–3新春活動，和服入場免費、12/25–1/11高中及中小學生免費，其他體驗/餐飲另計。渡輪分開，非通宵，末班島→市23:00、市→島23:30。",
+      "base": {
+        "hours": "仙巖園 09:00–17:00",
+        "status": "open"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "仙巖園 09:00–17:00",
+          "status": "special",
+          "note": "和服免費、新春活動；渡輪非通宵"
+        },
+        "2027-01-02": {
+          "hours": "仙巖園 09:00–17:00",
+          "status": "special",
+          "note": "和服免費、新春活動；渡輪非通宵"
+        },
+        "2027-01-03": {
+          "hours": "仙巖園 09:00–17:00",
+          "status": "special",
+          "note": "和服免費、新春活動；渡輪非通宵"
+        }
+      }
+    },
+    "kagoshima-terukuni": {
+      "url": "https://terukunijinja.jp/news/219/",
+      "summary": "12/31 23:30至1/1 03特定道路行人專用；車祓1/8起，普通祈願受付09–16:30非假期門禁，R9精確時段未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "23:30起行人管制"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "行人管制至03:00"
+        },
+        "2027-01-02": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "車祓1/8起"
+        },
+        "2027-01-03": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "車祓1/8起"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "車祓1/8起"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "車祓1/8起"
+        }
+      }
+    },
+    "koj-lika-1920": {
+      "url": "https://li-ka1920.jp/info/archives/51",
+      "summary": "12/31 10–18，1/1主體休（有例外），1/2 10–20；2F全面更新工程，牙醫專用入口，12/29–1/4休診；1F多間飲食除夕至22。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通營業；各店不同",
+        "note": "2F更新工程"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short",
+          "note": "1F餐廳個別至22:00"
+        },
+        "2027-01-01": {
+          "hours": "元旦主體休館；個別店例外",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "koj-chuo-meihinkan-yatai": {
+      "url": "https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf",
+      "summary": "JRさつまち鹿兒島銘品藏12/29–1/1常態，1/2–3 07–20；其他土產店12/31及1/1 10–18，ぐるめ横丁多間1/1休（咖啡等例外）。與Li-Ka屋台村獨立。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店時段另查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "部分土產店 10:00–18:00",
+          "status": "short",
+          "note": "鹿兒島銘品藏正常"
+        },
+        "2027-01-01": {
+          "hours": "部分土產店 10:00–18:00",
+          "status": "special",
+          "note": "鹿兒島銘品藏正常；多間ぐるめ横丁休業"
+        },
+        "2027-01-02": {
+          "hours": "鹿兒島銘品藏 07:00–20:00",
+          "status": "special",
+          "note": "其他店通常"
+        },
+        "2027-01-03": {
+          "hours": "鹿兒島銘品藏 07:00–20:00",
+          "status": "special",
+          "note": "其他店通常"
+        }
+      }
+    },
+    "koj-bic-camera-chuo": {
+      "url": "https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf",
+      "summary": "AMUWE JR鹿兒島中央站2F，12/31及1/1 10–19，1/2 10–20，1/3常態，非AMU主館元旦閉館。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通營業；分店時刻另查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "10:00–19:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "koj-aeon-mall-kagoshima": {
+      "url": "https://kagoshimabay.aeon-kyushu.info/guide/hours",
+      "summary": "現名AEON Mall KAGOSHIMA BAY；AEON直營12/31–1/1 09–21（一般09–23），1/1–3 10–18縁日；專門店整體時段未核，各店查。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通AEON直營 09:00–23:00；專門店另查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "AEON直營 09:00–21:00",
+          "status": "short",
+          "note": "專門店時段另查"
+        },
+        "2027-01-01": {
+          "hours": "AEON直營 09:00–21:00",
+          "status": "special",
+          "note": "縁日10–18；專門店另查"
+        },
+        "2027-01-02": {
+          "hours": "縁日 10:00–18:00",
+          "status": "special",
+          "note": "直營通常；專門店另查"
+        },
+        "2027-01-03": {
+          "hours": "縁日 10:00–18:00",
+          "status": "special",
+          "note": "直營通常；專門店另查"
+        }
+      }
+    },
+    "koj-opsia-misumi": {
+      "url": "https://www.opsia.jp/142859/",
+      "summary": "12/31本館20時閉，1/1 10時開（部分店例外），MaxValu 24小時。各店另表。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店時段另查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "本館至20:00",
+          "status": "short",
+          "note": "MaxValu 24小時"
+        },
+        "2027-01-01": {
+          "hours": "本館10:00起",
+          "status": "hatsuuri",
+          "note": "部分店例外；MaxValu 24小時"
+        }
+      }
+    },
+    "koj-ishin-furusato": {
+      "url": "https://www.city.kagoshima.lg.jp/kanshin/shisetsu/kanko/034.html",
+      "summary": "12/14市政府確認2026/11/24–2027/1/22整修休館，1/23預計重開。",
+      "base": {
+        "hours": "整修休館至2027/1/22",
+        "status": "closed"
+      }
+    },
+    "koj-centerrace-tenmonkan": {
+      "url": "https://centerrace.com/news-event/contents/2329",
+      "summary": "12/31 10–17（餐廳11–17），1/1主館休，ANNEX磯丸水產等獨立；1/2–3商店10–20餐廳11–20，1/4常態。別館及圖書館非主館時刻。",
+      "base": {
+        "hours": "10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–17:00",
+          "status": "short",
+          "note": "餐廳11–17"
+        },
+        "2027-01-01": {
+          "hours": "主館休館",
+          "status": "closed",
+          "note": "ANNEX磯丸水產常態；圖書館另查"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "hatsuuri",
+          "note": "餐廳11–20"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "status": "open",
+          "note": "餐廳11–20"
+        }
+      }
+    },
+    "koj-maruya-gardens": {
+      "url": "https://www.maruya-gardens.com/information/2026/new-year-hours-2026-2027/",
+      "summary": "12/31全館10–18，1/1休，1/2 09:30–20，1/3通常，1/4起正常；餐廳特殊及兩停車場24小時。",
+      "base": {
+        "hours": "10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:30–20:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "koj-tenmonkan-arcade": {
+      "url": "https://tenmonkan.info/post-26090/",
+      "summary": "官方1/2商店街初商活動（餅撒、神輿、太鼓），非全商店一個時刻；各店營業另查。原百萬燈飾已結束。",
+      "base": {
+        "status": "unverified",
+        "hours": "公共商店街；各店另查"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "各會場初商活動",
+          "status": "special",
+          "note": "12:00中町餅撒、14:00新春神輿；各店另查"
+        }
+      }
+    },
+    "koj-donki-tenmonkan": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=355",
+      "summary": "普通09–翌04，正確分店355（舊479有誤）；假期特殊時段未確認，非24小時。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通09:00–翌04:00；假期未確認"
+      }
+    },
+    "koj-shiroyama-observatory": {
+      "url": "https://www.kagoshima-yokanavi.jp/spot/10002",
+      "summary": "戶外展望台及約2公里步道，夜景不等於設施通宵營業，交通另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-reimeikan": {
+      "url": "https://www.pref.kagoshima.jp/reimeikan/2ftemporarysuspension.html",
+      "summary": "通常09–18最後17:30，12/31–1/2休、1/4週一休；常設2F 12/1–4/26停止利用，1F/3F開館日可見。",
+      "base": {
+        "hours": "09:00–18:00",
+        "status": "open",
+        "note": "常設2F停止利用；1F/3F開館日可見"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "年末休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "元旦休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年始休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "週一休館日",
+          "status": "closed"
+        }
+      }
+    },
+    "koj-city-art-museum": {
+      "url": "https://www.city.kagoshima.lg.jp/artmuseum/",
+      "summary": "12/28–1/1休，1/2–3 09:30–18最後17:30，1/4休，1/5通常。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:30–18:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "09:30–18:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "週一例休",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "09:30–18:00",
+          "status": "open"
+        }
+      }
+    },
+    "koj-tsurumaru-castle": {
+      "url": "https://www.kagoshima-yokanavi.jp/spot/20047",
+      "summary": "御樓門戶外歷史遺構，不等於黎明館開館；通常有點燈，假期特別時段未核。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-saigo-statue": {
+      "url": "https://www.kagoshima-yokanavi.jp/spot/10005",
+      "summary": "戶外銅像與道路對面拍照設施，舊10006不對應；無跨年封閉證據，但不能保證交通無限制。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-kurobuta-dining": {
+      "url": "https://ichiniisan.jp/news/",
+      "summary": "12/1餐飲集團公告各分店營業日與時間不同，12/31售完可提早收；天文館一般11–21:30（最後21），新年例外。不可保證全街營業。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-mujyaki-shirokuma": {
+      "url": "https://mujyaki.co.jp/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "summary": "本店1F/2F 12/29–30 11–20、12/31及1/1休，1/2–3 11–20，1/4起11–19；AMU支店12/31 10–18、1/1休，1/2–3 10–20。無預約。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "11:00–20:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "11:00–20:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "本店休；AMU支店10:00–18:00",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "全分店休業",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "11:00–20:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "11:00–20:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "11:00–19:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "11:00–19:00",
+          "status": "open"
+        }
+      }
+    },
+    "koj-aquarium-ioworld": {
+      "url": "https://ioworld.jp/information",
+      "summary": "市12月公告12/28–1/4每日開，通常09:30–18最後17，1/5通常無休。"
+    },
+    "koj-waterfront-park": {
+      "url": "https://mice.jnto.go.jp/organizer-support/search/venue-detail/401.html",
+      "summary": "Dolphin Port已結束營業；僅水岸戶外公園可用，無跨年特別時刻，不要安排原商場。",
+      "base": {
+        "status": "unverified",
+        "hours": "戶外公園；原Dolphin Port已結業"
+      }
+    },
+    "koj-hirakawa-zoo": {
+      "url": "https://hirakawazoo.jp/info/hours/",
+      "summary": "12/29–1/1休，1/2–5 09–17最後16，部分動物更早；按園方公告。"
+    },
+    "koj-fish-market": {
+      "url": "https://www.city.kagoshima.lg.jp/gyorui/sangyo/shijo/gyorui/calendar.html",
+      "summary": "批發市場交易12/29–30開、12/31–1/4休、1/5開；市明確不對一般消費者售賣，餐廳另計。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "批發交易日；不對一般客售賣",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "批發交易日；不對一般客售賣",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "批發市場休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "批發市場休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "批發市場休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "批發市場休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "批發市場休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "批發開市；不對一般客售賣",
+          "status": "special"
+        }
+      }
+    },
+    "koj-sakurajima-yunohira": {
+      "url": "https://www.city.kagoshima.lg.jp/kanshin/shisetsu/kanko/010.html",
+      "summary": "普通展望設施09–17年中無休；12/25 JMA警戒3級，距南岳/昭和火口約2公里警戒；跨年道路、安全、設施及接駁另查。 戶外景觀並非安全保證。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通展望設施09:00–17:00；假期未確認",
+        "note": "火山警戒及道路另查"
+      }
+    },
+    "koj-sakurajima-footbath": {
+      "url": "https://www.sakurajima.gr.jp/spot/4094.html",
+      "summary": "戶外公園普通自由進入；足湯09–日落，非24小時；火山天候可變。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通足湯09:00–日落；假期未確認"
+      }
+    },
+    "koj-sakurajima-visitor-center": {
+      "url": "https://visitor.sakurajima.gr.jp/",
+      "summary": "中心09–17，年中無休；火山警報可影響交通，非保證開放。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "年中無休；警報可能影響開放"
+      }
+    },
+    "koj-arimura-lava": {
+      "url": "https://www.kagoshima-yokanavi.jp/spot/10046",
+      "summary": "戶外遊步道約1公里；現況火山3級，接近火山側，不能保證出行安全，查管制及現場。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-kurokami-torii": {
+      "url": "https://www.sakurajima.gr.jp/spot/4099.html",
+      "summary": "戶外鳥居與本殿，無假期授與/門禁時刻，火山及道路另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-akamizu-scream": {
+      "url": "https://www.kagoshima-kankou.com/guide/50974",
+      "summary": "戶外展望廣場所見雕像，非商業設施，無逐日時間，警戒3及道路另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-kirishima-jingu": {
+      "url": "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+      "summary": "授與1/1 00–22、1/2 07–21、1/3 07–20、1/4起08–17:30；祈願1/1 00–19、1/2 08–18:30、1/3 08–18、1/4起08–17，非參拜門禁。 禮品、祈願與境內參拜時段分開。",
+      "dates": {
+        "2026-12-29": {
+          "status": "unverified",
+          "hours": "普通授與時段；假期未確認"
+        },
+        "2026-12-30": {
+          "status": "unverified",
+          "hours": "普通授與時段；假期未確認"
+        },
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "除夕授與／參拜時間待確認"
+        },
+        "2027-01-01": {
+          "hours": "授與所 00:00–22:00",
+          "status": "special",
+          "note": "祈願00–19"
+        },
+        "2027-01-02": {
+          "hours": "授與所 07:00–21:00",
+          "status": "special",
+          "note": "祈願08–18:30"
+        },
+        "2027-01-03": {
+          "hours": "授與所 07:00–20:00",
+          "status": "special",
+          "note": "祈願08–18"
+        },
+        "2027-01-04": {
+          "hours": "授與所 08:00–17:30",
+          "status": "open",
+          "note": "祈願08–17"
+        },
+        "2027-01-05": {
+          "hours": "授與所 08:00–17:30",
+          "status": "open",
+          "note": "祈願08–17"
+        }
+      }
+    },
+    "koj-kirishima-shinwa": {
+      "url": "https://www.shinwanosato.jp/2026/12/post-589/",
+      "summary": "全期09–17，餐廳11–15且週三定休（12/30）；限定餐單，戶外設施天候可停。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "餐廳11–15；天候可能停"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "餐廳週三定休"
+        }
+      }
+    },
+    "koj-kirishima-onsen-market": {
+      "url": "https://www.city-kirishima.jp/kanko/kankoshisetsunenmatsunenshi.html",
+      "summary": "觀光案內所12/30–1/2休，12/29開；餐廳及賣店各自營業，與市場整體開放分開。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店時段另查"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "觀光案內所正常；各店另查",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "觀光案內所休；餐廳賣店另查",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "觀光案內所休；餐廳賣店另查",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "觀光案內所休；餐廳賣店另查",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "觀光案內所休；餐廳賣店另查",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "觀光案內所正常；各店另查",
+          "status": "special"
+        }
+      }
+    },
+    "koj-kirishima-open-air-museum": {
+      "url": "https://open-air-museum.org/schedule",
+      "summary": "12/28–1/2休，1/3 09–17最後16:30，1/4週一休，1/5通常；JR肥薩線局部運休查交通。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "週一例休",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        }
+      }
+    },
+    "koj-takachiho-farm": {
+      "url": "https://www.takachiho-bokujou.co.jp/news/20261215-2/",
+      "summary": "12/29–30通常09–17，12/31 09–14:30（餐廳最後13:30），1/1休，1/2起通常。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "09:00–14:30",
+          "status": "short",
+          "note": "餐廳13:30最後點餐"
+        },
+        "2027-01-01": {
+          "hours": "元旦休業",
+          "status": "closed"
+        }
+      }
+    },
+    "koj-maruo-falls": {
+      "url": "https://www.kagoshima-kankou.com/guide/10102",
+      "summary": "國道223沿戶外瀑布；不是室內景點，冬季道路、霧島火山及現場安全另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-kagoshima-jingu": {
+      "url": "https://kagoshima-jingu.jp/index.php?v=20260811",
+      "summary": "官方一般參拜08:30–17、祈願09–16:30；R9特殊時段未核，2/28初午祭與本期不同。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-ibusuki-saraku": {
+      "url": "https://www.ibusuki-saraku.jp/ja",
+      "summary": "普通08:30–21最後受付20，平日12–13停止砂浴受付，12/29–1/3特別費率，繁忙可提前停止受付；未確認假期逐日午休例外。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2026-12-30": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2026-12-31": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2027-01-01": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2027-01-02": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2027-01-03": {
+          "hours": "08:30–21:00",
+          "status": "special",
+          "note": "最後20:00；特別費率，繁忙提早停止受付；平日12–13砂浴受付暫停，假期午休另查"
+        },
+        "2027-01-04": {
+          "hours": "08:30–21:00",
+          "status": "open",
+          "note": "平日12–13砂浴受付暫停；最後20"
+        },
+        "2027-01-05": {
+          "hours": "08:30–21:00",
+          "status": "open",
+          "note": "平日12–13砂浴受付暫停；最後20"
+        }
+      }
+    },
+    "koj-chiringashima": {
+      "url": "https://www.ibusuki.or.jp/tourism/view/chiringashima/",
+      "summary": "3–10月才有步行沙洲，全部8日不設步行渡島；另外島內遊步道因土崩禁止周遊未定何時修復，海岸禁游。",
+      "base": {
+        "status": "closed",
+        "hours": "非沙洲步行渡島季節",
+        "accessWarning": "目前島內因土崩禁止周遊，復原日期未定；冬季不可步行渡島，岸邊水流急。"
+      }
+    },
+    "koj-nagasakibana-ryugu": {
+      "url": "https://ibusuki.or.jp/tourism/view/ryugushrine/",
+      "summary": "海岬戶外路徑，神社御朱印在Nishikiya店，店假期時段未核，別把海岬開放當神職服務。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-lake-ikeda": {
+      "url": "https://www.city.ibusuki.lg.jp/kosodate/park/ibusuki/14651.html",
+      "summary": "池田湖遊園地戶外自由進入，湖畔店舖、餐飲各自時間，無R9全區時刻。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-nishi-oyama": {
+      "url": "https://www.kagoshima-kankou.com/guide/50904",
+      "summary": "JR最南端車站通年，非所有時段有列車，周邊久太郎證書/店舖假期未核。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-tosenkyo-somen": {
+      "url": "https://www.ibusuki.or.jp/eat/somen/ibusukicity/",
+      "summary": "令和8年度普通11:00–15:30，最後15:00；未公布元旦提前10:00，天候及當日營業依官方SNS。",
+      "base": {
+        "hours": "11:00–15:30",
+        "status": "open",
+        "note": "最後15:00；令和8年度一般時刻，元旦提前未確認"
+      }
+    },
+    "koj-tamatebako-onsen": {
+      "url": "https://www.kagoshima-kankou.com/guide/10674",
+      "summary": "通常09:30–19:30最後19:00，年末年始不休；觀光協會一般12/31至18、1/1 06:30開始，但未見當年專公告，先確認勿保證日出。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通09:30–19:30；假期未確認",
+        "note": "最後19:00"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "普通年尾至18:00；本年未確認"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "普通元旦06:30起；本年未確認"
+        }
+      }
+    },
+    "koj-chiran-samurai": {
+      "url": "https://www.city.minamikyushu.lg.jp/soshikikarasagasu/shokokankoka/kankosuisan/1/293.html",
+      "summary": "付費庭園一般09–17年中無休，12/28–1/20門松；不是私宅內部自由進入。"
+    },
+    "koj-chiran-peace-museum": {
+      "url": "https://www.chiran-tokkou.jp/museum.html",
+      "summary": "館方當期12月展期及年度09–17最後16:30、年中無休，博物館不等於鄰館，室內攝錄限制。"
+    },
+    "koj-kamafuta-shrine": {
+      "url": "https://www.city.minamikyushu.lg.jp/kankosite/kankospot/2/5537.html",
+      "summary": "戶外神社，R9門禁、授與未核；沿海強風及浪況留意。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "koj-fukiagehama-park": {
+      "url": "https://fukiagepark.synapse.kagoshima.jp/sp/sp-content/sp-guide/riyou.html",
+      "summary": "公園通常12/29–31年末休，1/1起冬季08:30–17；遊具租賃另計。"
+    },
+    "koj-ogawa-falls": {
+      "url": "https://minamiosumi-tourism.com/guide/ogawa-no-taki/",
+      "summary": "一般08:30–17；12/26–1/3工程暫停，1/4–5道路及步道或須改道，瀑布未封閉。上游施工至2028/10預計水量大，不可保證翠綠潭水；輪椅不能走遊步道。",
+      "base": {
+        "hours": "08:30–17:00",
+        "status": "open",
+        "note": "上游工程水量大至2028/10預計，不保證翠綠潭水"
+      },
+      "dates": {
+        "2027-01-04": {
+          "hours": "08:30–17:00",
+          "status": "special",
+          "note": "工程期間，可能須繞道"
+        },
+        "2027-01-05": {
+          "hours": "08:30–17:00",
+          "status": "special",
+          "note": "工程期間，可能須繞道"
+        }
+      }
+    },
+    "koj-cape-sata": {
+      "url": "https://minamiosumi-tourism.com/guide/satamisaki/",
+      "summary": "普通公園08–日落、案內09–17，日落後因安全不宜入；R9初日出特別開門/接駁未見官方，常規觀光巴士已停。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通08:00–日落；元旦特別開門未確認",
+        "note": "日落後勿入；觀光巴士已停"
+      }
+    },
+    "koj-izumi-cranes": {
+      "url": "https://www.izumi-navi.jp/events/post-3881/",
+      "summary": "1/1確定06:30–17，其他日09–17最後16:30；按指定路線入域、環保協力費、防禽流感鞋車消毒；勿打擾鶴群。 1/1早開非每日；鹿兒島中央出發交通另查。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "最後16:30；指定路線及防疫消毒"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "06:30–17:00",
+          "status": "special",
+          "note": "元旦早開；按指定路線、入域及防疫消毒"
+        }
+      }
+    },
+
   // Kumamoto individual venue audit, 2026-12-27 JST.
     "kumamoto-sakuramachi": {
       "url": "https://sakuramachi-kumamoto.jp/46379",
@@ -7476,26 +8387,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       }
     }
   },
-  "koj-city-art-museum": {
-    "url": "https://www.city.kagoshima.lg.jp/artmuseum/about.html",
-    "summary": "1/4 按週一例休，未見特別開館公告。",
-    "dates": {
-      "2027-01-04": {
-        "status": "closed",
-        "hours": "週一例休"
-      }
-    }
-  },
-  "koj-kirishima-open-air-museum": {
-    "url": "https://open-air-museum.org/news/news-44468",
-    "summary": "當期展覽官頁列週一休，1/4 未見特別開館公告。",
-    "dates": {
-      "2027-01-04": {
-        "status": "closed",
-        "hours": "週一例休"
-      }
-    }
-  },
   "oit-myoban-yunohana": {
     "url": "https://yuno-hana.jp/top_news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
     "summary": "12/31 露天及包場 16:00 結束，1/1 17:00 結束；1/2 起恢復通常營業。",
@@ -7533,14 +8424,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "hours": "車輛禁行；行人可通行"
     }
   },
-  "koj-chiringashima": {
-    "url": "https://www.ibusuki.or.jp/tourism/view/chiringashima/",
-    "summary": "跨年不在沙洲步行渡島季節；海岸觀景不受此說法影響。",
-    "base": {
-      "status": "closed",
-      "hours": "非沙洲步行渡島季節"
-    }
-  },
   "oka-sefa-utaki": {
     "url": "https://sefa.okinawa/news/topics/713/",
     "summary": "工程預定至 1/5：御門口之後禁止進入。場外可到達不等於核心拝所開放；出發前查公告。",
@@ -7548,67 +8431,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "status": "special",
       "hours": "御門口後禁止進入",
       "accessWarning": "工程預定至 2027/1/5（含當日），御門口之後禁止進入。出發前再查有否延長。"
-    }
-  },
-  "koj-ogawa-falls": {
-    "url": "https://minamiosumi-tourism.com/guide/ogawa-no-taki/",
-    "summary": "町規則 08:30–17:00。1/4–5 周邊道路及步道施工，或需繞道；不等於瀑布關閉。",
-    "base": {
-      "status": "open",
-      "hours": "08:30–17:00"
-    },
-    "dates": {
-      "2027-01-04": {
-        "status": "special",
-        "hours": "08:30–17:00",
-        "note": "工程期間，可能須繞道"
-      },
-      "2027-01-05": {
-        "status": "special",
-        "hours": "08:30–17:00",
-        "note": "工程期間，可能須繞道"
-      }
-    }
-  },
-  "koj-fukiagehama-park": {
-    "url": "https://fukiagepark.synapse.kagoshima.jp/sp/sp-content/sp-guide/riyou.html",
-    "summary": "園方常規年末 12/29–31 休園；縣方旅遊案內列 1/1 起正常開放，冬季 08:30–17:00。",
-    "base": {
-      "status": "open",
-      "hours": "08:30–17:00"
-    },
-    "dates": {
-      "2026-12-29": {
-        "status": "closed",
-        "hours": "年末休園"
-      },
-      "2026-12-30": {
-        "status": "closed",
-        "hours": "年末休園"
-      },
-      "2026-12-31": {
-        "status": "closed",
-        "hours": "年末休園"
-      }
-    }
-  },
-  "koj-takachiho-farm": {
-    "url": "https://www.takachiho-bokujou.co.jp/news/20261215-2/",
-    "summary": "農場本年公告：12/31 14:30 結束、1/1 休業，1/2 恢復常規。",
-    "base": {
-      "status": "open",
-      "hours": "09:00–17:00"
-    },
-    "dates": {
-      "2026-12-31": {
-        "status": "short",
-        "hours": "09:00–14:30",
-        "note": "餐廳 13:30 最後點餐"
-      },
-      "2027-01-01": {
-        "status": "closed",
-        "hours": "元旦休業"
-      }
     }
   },
   "oit-harajiri-falls": {
@@ -7624,30 +8446,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
         "status": "special",
         "hours": "道之驛休館",
         "note": "不等於瀑布封閉"
-      }
-    }
-  },
-  "koj-kirishima-jingu": {
-    "url": "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
-    "summary": "授與所 1/2–3 07:00 開始，1/4–5 至 17:30；參拜與祈願時段另計。",
-    "dates": {
-      "2027-01-02": {
-        "status": "special",
-        "hours": "授與所 07:00 起",
-        "note": "結束時間請看官網"
-      },
-      "2027-01-03": {
-        "status": "special",
-        "hours": "授與所 07:00 起",
-        "note": "結束時間請看官網"
-      },
-      "2027-01-04": {
-        "status": "open",
-        "hours": "授與所至 17:30"
-      },
-      "2027-01-05": {
-        "status": "open",
-        "hours": "授與所至 17:30"
       }
     }
   },

@@ -4,6 +4,226 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  // Kagoshima individual holiday scopes
+    {
+      "city": "kagoshima",
+      "id": "koj-flight",
+      "operator": "鹿兒島空港",
+      "route": "香港直航",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "note": {
+        "text": "香港↔鹿兒島冬季無定期直航；可改福岡入境乘新幹線或轉機。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.koj-ab.co.jp/ap-information/2026/10/post-329.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-ferry-special",
+      "operator": "櫻島渡輪",
+      "route": "年末年始班表",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kagoshima-senganen",
+        "koj-sakurajima-yunohira",
+        "koj-sakurajima-footbath",
+        "koj-sakurajima-visitor-center",
+        "koj-arimura-lava",
+        "koj-kurokami-torii",
+        "koj-akamizu-scream"
+      ],
+      "note": {
+        "text": "12/29平日、12/30–1/1特別、1/2繁忙、1/3假日班表。尾班櫻島→市23:00、市→島23:30；首班島04:00、市04:30，非通宵。海況另查。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.city.kagoshima.lg.jp/sakurajima-ferry/unko_jokyo/2025nenmatunenshidaiya.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-volcano-alert",
+      "operator": "氣象廳",
+      "route": "櫻島火山警戒",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kagoshima-senganen",
+        "koj-sakurajima-yunohira",
+        "koj-sakurajima-footbath",
+        "koj-sakurajima-visitor-center",
+        "koj-arimura-lava",
+        "koj-kurokami-torii",
+        "koj-akamizu-scream"
+      ],
+      "note": {
+        "text": "12/25櫻島噴火警戒3級；南岳與昭和火口約2公里範圍警戒，火山灰/風向/道路可變，禁止進入管制區。出發當日查官方。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/506.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-kirishima-alert",
+      "operator": "氣象廳",
+      "route": "霧島新燃岳火山警戒",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "koj-kirishima-jingu",
+        "koj-kirishima-shinwa",
+        "koj-kirishima-onsen-market",
+        "koj-maruo-falls",
+        "koj-takachiho-farm"
+      ],
+      "note": {
+        "text": "12/25新燃岳警戒2級；火口約2公里噴石、1公里火碎流警戒及風下火山灰。不要進入管制區。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/551.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-shrine-traffic",
+      "operator": "照國神社",
+      "route": "初詣行人管制",
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "ids": [
+        "kagoshima-terukuni"
+      ],
+      "note": {
+        "text": "12/31 23:30至1/1 03:00部分道路行人專用。參拜/授與時段未確認；車祓1/8起。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://terukunijinja.jp/news/219/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-station-jan1",
+      "operator": "JR鹿兒島中央站",
+      "route": "站內營業區",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "kagoshima-amu",
+        "koj-chuo-meihinkan-yatai",
+        "koj-bic-camera-chuo"
+      ],
+      "note": {
+        "text": "AMU主館休但Premium個別餐飲/電影例外；Bic10–19，部分土產店10–18，鹿兒島銘品藏正常，ぐるめ横丁多間餐廳休。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-lika-work",
+      "operator": "Li-Ka",
+      "route": "2F改裝",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "koj-lika-1920"
+      ],
+      "note": {
+        "text": "2F全面更新工程，現場按入口指示，1/2–3活動不等於食品層重開。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://li-ka1920.jp/info/archives/49"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-waterfall-work",
+      "operator": "南大隅町",
+      "route": "雄川瀑布工程",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "koj-ogawa-falls"
+      ],
+      "note": {
+        "text": "1/4–5電力地下化工程道路或須繞道；不是瀑布全部關閉。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://minamiosumi-tourism.com/2026/11/30/%E3%80%90%E9%9B%84%E5%B7%9D%E3%81%AE%E6%BB%9D%E3%80%91%E9%9B%BB%E5%8A%9B%E5%9C%B0%E4%B8%AD%E5%8C%96%E5%B7%A5%E4%BA%8B%E3%81%AB%E4%BC%B4%E3%81%86%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E3%81%AE%E3%81%8A/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-crane-zone",
+      "operator": "出水市",
+      "route": "鶴越冬地保護",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "koj-izumi-cranes"
+      ],
+      "note": {
+        "text": "指定路線入域、環境保全協力費、車輛及鞋底消毒；勿干擾鶴群。1/1特別06:30開。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.izumi-navi.jp/news/post-4378/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kagoshima",
+      "id": "koj-train-res",
+      "operator": "JR九州",
+      "route": "指宿玉手箱",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "koj-ibusuki-saraku",
+        "koj-tamatebako-onsen",
+        "koj-nishi-oyama",
+        "koj-tosenkyo-somen"
+      ],
+      "note": {
+        "text": "特急指宿玉手箱全車指定席；年末便當暫停販售，先核對車次及座位。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.jrkyushu.co.jp/trains/ibusukinotamatebako/"
+          }
+        ]
+      }
+    },
+
   // Kumamoto individual holiday scopes
     {
       "city": "kumamoto",
