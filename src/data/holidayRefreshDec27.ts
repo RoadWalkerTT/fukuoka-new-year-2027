@@ -4,6 +4,280 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+
+  {
+    "city": "nagoya",
+    "id": "ngo-atsuta-road",
+    "operator": "愛知縣警察・名古屋市交通局",
+    "route": "熱田初詣交通",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "nagoya-atsuta"
+    ],
+    "note": {
+      "text": "熱田1/1–3 09:30–15:30市巴士改道或改站，1/4–5仍有道路管制；停車限制分階段。境內終日參拜，授與所夜間有服務但不等於全夜無休。",
+      "sources": [
+        {
+          "label": "巴士改道",
+          "url": "https://map.kotsu.city.nagoya.jp/rp/bus/trp0005667.htm"
+        },
+        {
+          "label": "交通管制",
+          "url": "https://www.pref.aichi.jp/police/syokai/sho/atsuta/documents/R09atsutahatuebisu.pdf"
+        },
+        {
+          "label": "授與所",
+          "url": "https://www.atsutajingu.or.jp/jingu/visit/amulet.php"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-ise-kintetsu",
+    "operator": "近鐵・伊勢神宮",
+    "route": "跨年與參拜",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "ngo-ise-jingu",
+      "ngo-okage-yokocho"
+    ],
+    "note": {
+      "text": "近鐵12/30–1/3假日表，跨年僅指定區間；名古屋–伊勢夜間特急需特急券。伊勢1/4 00:00–20:00（約09–15安檢）、1/5 05:00–20:00；祈禱受付與門不同。",
+      "sources": [
+        {
+          "label": "近鐵年度",
+          "url": "https://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html"
+        },
+        {
+          "label": "特急",
+          "url": "https://www.kintetsu.co.jp/gyoumu/Express/2026_etsunen_Lim_nagoya_ise.pdf"
+        },
+        {
+          "label": "伊勢神宮參拜",
+          "url": "https://www.isejingu.or.jp/topics/wvljw9wc.html"
+        },
+        {
+          "label": "祈禱受付",
+          "url": "https://www.isejingu.or.jp/topics/mzeqsjvf.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-meguru-holiday",
+    "operator": "名古屋觀光路線巴士",
+    "route": "メーグル停運",
+    "from": "2026-12-29",
+    "to": "2027-01-04",
+    "note": {
+      "text": "メーグル12/29–1/3年末年始運休；1/4週一亦運休，1/5起才可搭一般班。改搭地下鐵或市巴士。",
+      "sources": [
+        {
+          "label": "官方時刻",
+          "url": "https://www.nagoya-info.jp/useful/meguru_timetable"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-nagashima-bus",
+    "operator": "名鐵巴士",
+    "route": "長島溫泉・名花之里",
+    "from": "2026-12-30",
+    "to": "2027-01-04",
+    "ids": [
+      "nagoya-nagashima-outlet",
+      "nagoya-nabana",
+      "ngo-nagashima-spaland"
+    ],
+    "note": {
+      "text": "12/30–1/4名鐵巴士長島線假日表。Outlets、名花之里及溫泉各自時刻，返回名古屋前查最後一班，不以閉園時間推算。",
+      "sources": [
+        {
+          "label": "年度路線時刻",
+          "url": "https://www.meitetsu-bus.co.jp/express/nagashimaonsen/index.html"
+        },
+        {
+          "label": "度假村月曆",
+          "url": "https://www.nagashima-onsen.co.jp/spaland/fee/index.html?ym=202701"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-mall-bic",
+    "operator": "JR Central Towers",
+    "route": "名駅兩館與電器店",
+    "from": "2026-12-31",
+    "to": "2027-01-03",
+    "ids": [
+      "nagoya-jr-takashimaya",
+      "ngo-jr-gate-tower",
+      "ngo-bic-camera"
+    ],
+    "note": {
+      "text": "Gate Tower Mall及JR高島屋1/1–2休，Bic Gate Tower店10–19仍開；部分12–13F餐飲及Gate Walk店舖例外。1/3 Mall 09:30–20，2F正門入場。",
+      "sources": [
+        {
+          "label": "塔樓年度表",
+          "url": "https://www.towers.jp/news/253"
+        },
+        {
+          "label": "Mall公告",
+          "url": "https://www.jr-tgm.com/informations/detail/706"
+        },
+        {
+          "label": "1/3入場",
+          "url": "https://www.jr-tgm.com/informations/detail/708"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-noritake-separate",
+    "operator": "則武之森・AEON",
+    "route": "館與商場",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "ngo-noritake-aeon"
+    ],
+    "note": {
+      "text": "則武博物館12/26–1/3休，1/4週一休，1/5 10:00–17:00重開；AEON 1/1 09–21營業、餐11–22，商店與博物館不同。",
+      "sources": [
+        {
+          "label": "則武公告",
+          "url": "https://www.noritake.co.jp/mori/news/notice/"
+        },
+        {
+          "label": "AEON年度表",
+          "url": "https://nagoya-noritake-garden.aeonmall.jp/event/4998dfef-355f-41a1-96aa-ca99893405e6"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-kinshachi-conflict",
+    "operator": "金鯱横丁・鳥開",
+    "route": "店舖除夕衝突",
+    "from": "2026-12-29",
+    "to": "2027-01-04",
+    "ids": [
+      "ngo-kinshachi-yokocho"
+    ],
+    "note": {
+      "text": "較新金鯱横丁營運方12/31全店休；較早鳥開本店寫12/31 10:30–17:00，來源衝突，勿依賴除夕。1/1指定店營業，1/2重開個別店例外。",
+      "sources": [
+        {
+          "label": "營運方",
+          "url": "https://kinshachi-yokocho.com/news-topics/opening-hours-for-the-new-year-holidays-2026/?lang=ja"
+        },
+        {
+          "label": "鳥開本店",
+          "url": "https://torikai-nagoyajo-kinshachi-yokocho.com/blog/post-314/314/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-lego-countdown",
+    "operator": "LEGOLAND Japan",
+    "route": "兒童倒數",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "ids": [
+      "ngo-legoland"
+    ],
+    "note": {
+      "text": "12/31 17:40兒童倒數，普通客當日12:00 WEB預約觀覽區，按票種安排；不是午夜。園12/29–31 09:30–18，1/1–3 10–18，1/4–5 10–17。",
+      "sources": [
+        {
+          "label": "倒數規則",
+          "url": "https://www.legoland.jp/operation/seasonal-events/new-year/2027/viewing/"
+        },
+        {
+          "label": "營運日曆",
+          "url": "https://www.legoland.jp/operation/info/opening-hours/operation-hours-legoland-japan/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-science-maint",
+    "operator": "名古屋市科學館",
+    "route": "系統維護",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "ngo-science-museum"
+    ],
+    "note": {
+      "text": "館12/28–1/4休；網站12/29 10至1/4 10停，網上售票12/27 18至1/4 08停（預定，可延後），1/5開館。",
+      "sources": [
+        {
+          "label": "12/25公告",
+          "url": "https://www.ncsm.city.nagoya.jp/visit/visitors_guide/information/2026/post_438.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-yodobashi-stores",
+    "operator": "Yodobashi・SUNSHINE SAKAE",
+    "route": "兩個不同店舖",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "ngo-yodobashi",
+      "ngo-sunshine-sakae"
+    ],
+    "note": {
+      "text": "舊松坂屋店遷至名鐵名古屋店（名站街1-2-1 B1–4F）；1/1 08–21。另榮Sunshine Yodobashi 1/1 09:30–21，勿混淆。",
+      "sources": [
+        {
+          "label": "名鐵名古屋",
+          "url": "https://www.yodobashi.com/ec/store/0086/"
+        },
+        {
+          "label": "榮年度表",
+          "url": "https://www.sunshine-sakae.jp/img02/newyear2027.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "city": "nagoya",
+    "id": "ngo-osu-prayers",
+    "operator": "大須觀音",
+    "route": "初詣祈禱及御朱印",
+    "from": "2027-01-01",
+    "to": "2027-01-04",
+    "ids": [
+      "ngo-osu-kannon"
+    ],
+    "note": {
+      "text": "1/1–3初詣須仁王門排隊，初護摩10–17每小時一座；1/1–4只紙本御朱印；門時及授與所不等於祈禱鐘。",
+      "sources": [
+        {
+          "label": "官方2027公告",
+          "url": "https://www.osu-kannon.jp/gyouji/2027shinnen.html"
+        }
+      ]
+    }
+  }
+,
+
   {
     city: 'sapporo', id: 'spk-chikaho', operator: '札幌駅前通地下廣場', route: '地下通道使用時間',
     from: '2026-12-29', to: '2027-01-05',

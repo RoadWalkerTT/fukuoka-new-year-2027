@@ -71,6 +71,959 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Nagoya, Aichi, Mie and Gifu: individual operator checks 2026-12-27.
+
+  "nagoya-jr-takashimaya": {
+    "url": "https://www.towers.jp/news/253",
+    "summary": "高島屋12/31 10–18、食品09:30–18，1/1–2休、1/3 09:30–20；塔樓餐廳與其他店獨立。"
+  },
+  "nagoya-parco": {
+    "url": "https://nagoya.parco.jp/event/detail/?id=39652",
+    "summary": "官方場內活動12/31、1/1休、1/2 09–20；12/30一般10–20，個別例外；未獨立取得全館年度表；南館閉館2/28非旅行期。",
+    "dates": {
+      "2026-12-30": {
+        "hours": "未能驗證",
+        "note": "通常10–20，本日全館特殊時刻未獨立確認",
+        "status": "unverified"
+      }
+    }
+  },
+  "nagoya-nagashima-outlet": {
+    "url": "https://mitsui-shopping-park.com/mop/nagashima/information/",
+    "summary": "官方物販12/31 10–17，1/1 09–20，1/2–3 09–21；美食街10:30–17、10–20及10–21，個別餐廳另查。"
+  },
+  "nagoya-nabana": {
+    "url": "https://www.nagashima-onsen.co.jp/nabana/fee/calendar/index.html?ym=202701",
+    "summary": "官方兩月份日曆12/29–1/4每日10–22，1/5 10–21，末入均提前30分；1/6–7休。",
+    "base": {
+      "hours": "10:00–22:00",
+      "note": "末入21:30；各餐廳末點另查",
+      "status": "open"
+    },
+    "dates": {
+      "2027-01-05": {
+        "hours": "10:00–21:00",
+        "note": "末入20:30；1/6–7休村",
+        "status": "short"
+      }
+    }
+  },
+  "nagoya-castle": {
+    "url": "https://www.nagoyajo.city.nagoya.jp/topics/2026/10/20261021_4939.html",
+    "summary": "官方12/29–1/1休，1/2起09–16:30（17閉門），本丸御殿等最後16:00入。原未明確末入，補上。",
+    "dates": {
+      "2027-01-02": {
+        "hours": "09:00–16:30",
+        "note": "本丸御殿等建物末入16:00、閉門17:00",
+        "status": "open"
+      },
+      "2027-01-03": {
+        "hours": "09:00–16:30",
+        "note": "本丸御殿等建物末入16:00、閉門17:00",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "09:00–16:30",
+        "note": "本丸御殿等建物末入16:00、閉門17:00",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "09:00–16:30",
+        "note": "本丸御殿等建物末入16:00、閉門17:00",
+        "status": "open"
+      }
+    }
+  },
+  "nagoya-atsuta": {
+    "url": "https://www.atsutajingu.or.jp/jingu/visit/amulet.php",
+    "summary": "境內通常終日可參拜，授與所平常約07–日落、12/31–1/5夜間也授與（非證明通宵不間斷）；祈禱通常08:30–16；1/1–3市巴士改道，1/4–5仍交通限制。",
+    "base": {
+      "hours": "境內終日",
+      "note": "授與所通常約07:00–日落；12/31–1/5夜間也授與，不保證持續24h，祈禱另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "境內終日",
+        "note": "大祓；授與所夜間提供，並非證明持續24h",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "境內終日",
+        "note": "歲旦祭；授與所夜間提供，祈禱獨立",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "境內終日",
+        "note": "初えびす；交通管制，授與所另查",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-matsuzakaya": {
+    "url": "https://www.matsuzakaya.co.jp/nagoya/hours.html",
+    "summary": "官方12/31至18，1/1–2休、1/3 09:30開；一般1–3F等至20、4F以上等至19，餐廳分別；不將整館閉店視為20。",
+    "base": {
+      "hours": "10:00–19:00或20:00",
+      "note": "4F以上多至19:00，餐廳另表",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–18:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "09:30開店／各樓至19:00或20:00",
+        "note": "餐廳另表",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-mitsukoshi-sakae": {
+    "url": "https://www.mitsukoshi.mistore.jp/nagoya/news_list/news_detail089.html",
+    "summary": "12/31 B1 09–18、其他10–18；1/1休，1/2全館09–19；通常B2–3F及9F免稅至20、4–9F物販至19、9F餐廳至21（舊20錯）。",
+    "base": {
+      "hours": "10:00–19:00或20:00",
+      "note": "B2–3F及9F免稅至20、4F以上物販至19、9F餐廳至21",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–18:00",
+        "note": "B1食品09:00–18:00",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "09:00–19:00",
+        "note": "各餐飲另表",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-lachic": {
+    "url": "https://www.lachic.jp/nagoya/news_list/news026.html",
+    "summary": "12/31全館11–18，1/1休，1/2物販09–19餐廳11–20；1/3物販10–21（舊11開），餐廳11–22。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "11:00–18:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "09:00–19:00",
+        "note": "7–8F餐廳11:00–20:00",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "10:00–21:00",
+        "note": "7–8F餐廳11–22",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-chunichi-building": {
+    "url": "https://chunichi-building.jp/event-news/p6678/",
+    "summary": "12/25公告12/31商店10–18、餐廳11–18，1/1商業全休，1/2通常；飯店獨立；物產中心假日時間未再確認，不延伸12/29–1/3到1/4–5。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "商店10:00–18:00／餐廳11:00–18:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "商業區休，飯店餐廳另查",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "10:00–20:00",
+        "note": "餐廳11–23",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "10:00–20:00",
+        "note": "餐廳11–23；物產中心另查",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "10:00–20:00",
+        "note": "餐廳11–23；物產中心另查",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-oasis-21": {
+    "url": "https://www.sakaepark.co.jp/news/5975-2/",
+    "summary": "2026/12/16官方12/31店至18，1/1全店休，1/2通常；水之宇宙船施工期屋頂封閉，公園及燈飾不等於店。",
+    "base": {
+      "hours": "屋頂封閉／各店一般營業",
+      "note": "水之宇宙船2026/11/04–2027/04/30封閉，地面及店舖另計",
+      "status": "special"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "屋頂封閉／店舖至18:00",
+        "note": "水之宇宙船封閉但點燈另計",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "屋頂封閉／全店休業",
+        "note": "戶外公園及點燈不等於店",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-mirai-tower": {
+    "url": "https://www.nagoya-tv-tower.co.jp/news/202611011053/",
+    "summary": "展望台無休分日10–16、夜17–21；週六及祝前夜延長21:40，依官網（12/31祝前夜）。元旦06–08專票，末入07:30，售至12/29 18:00或售罄；1/4起塔身工程不等於閉館。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–16:00／17:00–21:40",
+        "note": "祝前夜、末入21:20；清場16–17",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "10:00–16:00／17:00–21:00",
+        "note": "06–08初日出僅專票，末07:30；售至12/29 18:00或售罄",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "10:00–16:00／17:00–21:40",
+        "note": "週六夜末21:20",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-hisaya-odori": {
+    "url": "https://rhp.nagoya/",
+    "summary": "公園戶外與商業租戶不同；當年全館年度表未獨立取得，去年休館公告不可套用；當年Snow Peak租戶日期需各店確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "公園戶外與租戶不同，本年全街時刻未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-sunshine-sakae": {
+    "url": "https://www.sunshine-sakae.jp/img02/newyear2027.jpg",
+    "summary": "官方2027圖片已視覺核對：Sky-Boat全期通常12–22（末21:45）、麥當勞及Daikoku普通；Sakae Yodobashi 12/31 09:30–20、1/1–2 09:30–21、1/3通常；其他租戶另表。",
+    "base": {
+      "hours": "摩天輪12:00–22:00",
+      "note": "末搭21:45；商場各租戶不同",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "摩天輪12:00–22:00／Yodobashi09:30–20:00",
+        "note": "末搭21:45；麥當勞、Daikoku普通營業",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "摩天輪12:00–22:00／Yodobashi09:30–21:00",
+        "note": "榮店，非名鐵名古屋店",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "摩天輪12:00–22:00／Yodobashi09:30–21:00",
+        "note": "榮店，非名鐵名古屋店",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-donki-sakae": {
+    "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=348",
+    "summary": "市官方確認榮本店ID348（舊349錯），一般24h，沒有當年各日獨立公告，改未確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常24小時，本年各日特別公告未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-meitetsu-dept": {
+    "url": "https://mds.e-meitetsu.com/event/eigyousyuryogonoosihrase.html",
+    "summary": "名鐵百貨官方2026/2/28永久結束實體店，線上事業不等同店；新Yodobashi為獨立店。"
+  },
+  "ngo-midland-square": {
+    "url": "https://www.midland-square.com/sky-promenade/",
+    "summary": "12/31展望台11–18末17:30；元旦05:30–08:30開扉05末08，需預購（售至12/31 17:30），不售當日票；1/2展望台通常，商場/影城分開。",
+    "dates": {
+      "2027-01-01": {
+        "hours": "05:30–08:30（僅預購初日出）",
+        "note": "開扉05:00、末入08:00；不售當日票，日間休，影城另表",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-jr-gate-tower": {
+    "url": "https://www.jr-tgm.com/informations/detail/706",
+    "summary": "Gate Tower Mall普通10–20（舊21），12/31至18，1/1–2休，1/3 09:30–20；同樓Bic Jan1–2 10–19、1/3 09:30–21，塔樓餐廳另表；1/3入口2F正門。",
+    "base": {
+      "hours": "10:00–20:00",
+      "note": "Mall專櫃，其他樓層另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–18:00",
+        "note": "Bic同樓10–18，另有個別早開",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "Mall休；同樓Bic 10:00–19:00、塔樓餐飲個別開",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "休館",
+        "note": "Mall休；同樓Bic 10:00–19:00、塔樓餐飲個別開",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "09:30–20:00",
+        "note": "2F正門入場；Bic、書店等至21:00",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-esca": {
+    "url": "https://www.esca-sc.com/news/1333/",
+    "summary": "ESCA 1/1全館休，停車場06–24，12/31及1/2各店異；保留。"
+  },
+  "ngo-bic-camera": {
+    "url": "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/",
+    "summary": "名古屋站西店Dec31及Jan1 10–19，Jan2–3 10–21，通常10–21；Gate Tower店不同。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–19:00",
+        "note": "西店縮時，Gate Tower同樓Bic不同",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "10:00–19:00",
+        "note": "",
+        "status": "short"
+      }
+    }
+  },
+  "ngo-yodobashi": {
+    "url": "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+    "summary": "更名名鐵名古屋店，官方12/31 09:30–20，1/1 08–21，1/2–3 09:30–21，1/4正常09:30–22；24h自取獨立。榮另有Sunshine店。",
+    "base": {
+      "hours": "09:30–22:00",
+      "note": "名鐵名古屋店，舊松坂屋店已閉；24h訂單自取另計",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "09:30–20:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "08:00–21:00",
+        "note": "名鐵名古屋店，榮Sunshine店另表",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "09:30–21:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-03": {
+        "hours": "09:30–21:00",
+        "note": "",
+        "status": "short"
+      }
+    }
+  },
+  "ngo-ekimen-dori": {
+    "url": "https://www.nsk-eki.com/nagoya/pdf/holiday-hours-2026-2027.pdf",
+    "summary": "JR站商業營運方12/11 PDF：驛麵通一般10:30–22 L.O.21:30；12/31、1/1 10:30–20；12/30及1/2–3通常；其他站內餐飲另表。",
+    "base": {
+      "hours": "10:30–22:00",
+      "note": "末點21:30；適用驛麵通，其他站內餐廳另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:30–20:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "10:30–20:00",
+        "note": "",
+        "status": "short"
+      }
+    }
+  },
+  "ngo-osu-shopping": {
+    "url": "https://osu.nagoya/zh_TW/faq.php",
+    "summary": "商店街協會FAQ無統一休業日，各店獨立；未找到今年統一公告。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "商店街無統一時間，各店不同",
+      "status": "unverified"
+    }
+  },
+  "ngo-osu-kannon": {
+    "url": "https://www.osu-kannon.jp/gyouji/2027shinnen.html",
+    "summary": "官方2027初詣1/1 00起至1/3，不證明連續通宵或各日關門；1/1–3祈禱10至17每小時；1/4–18 09、11、13、15四場；1/1–4紙本御朱印、仁王門排隊；鐘券12/18開始。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "除夜鐘門票12/18起發售；精確閉門／夜間開放未確認",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "00:00起初詣（閉門未確認）",
+        "note": "祈禱10–17每小時；仁王門排隊，紙本御朱印",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "初詣（開閉門未確認）",
+        "note": "祈禱10–17每小時；仁王門排隊，紙本御朱印",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "初詣（開閉門未確認）",
+        "note": "祈禱10–17每小時；仁王門排隊，紙本御朱印",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "未能驗證",
+        "note": "祈禱09／11／13／15，紙本御朱印；門時未確認",
+        "status": "unverified"
+      },
+      "2027-01-05": {
+        "hours": "未能驗證",
+        "note": "祈禱09／11／13／15；門時未確認",
+        "status": "unverified"
+      }
+    }
+  },
+  "ngo-yanagibashi-market": {
+    "url": "https://marunaka-center.co.jp/schedule/",
+    "summary": "名古屋Marunaka官方HTML/CSS 12/29–31開市、1/1、2、4紅色休市；1/3格黑但週日未另標休，不能獨立保證；1/5黑開市。常規04–10左右／年末近中午，各店不同，市場非福岡同名柳橋。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "市場開市／一般04:00–10:00左右",
+        "note": "年末或至中午；各店不同",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "市場開市／一般04:00–10:00左右",
+        "note": "年末或至中午；各店不同",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "市場開市／一般04:00–10:00左右",
+        "note": "年末或至中午；各店不同",
+        "status": "open"
+      },
+      "2027-01-01": {
+        "hours": "市場休市",
+        "note": "Marunaka年度日曆紅字休市",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "市場休市",
+        "note": "Marunaka年度日曆紅字休市",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "未能驗證",
+        "note": "週日但表格黑字，是否全部開市不確定，勿依賴",
+        "status": "unverified"
+      },
+      "2027-01-04": {
+        "hours": "市場休市",
+        "note": "Marunaka年度日曆紅字休市",
+        "status": "closed"
+      },
+      "2027-01-05": {
+        "hours": "市場開市／一般04:00–10:00左右",
+        "note": "各店不同",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-asunal-kanayama": {
+    "url": "https://www.nagoya-info.jp/spot/detail/25",
+    "summary": "市觀光一般1/1休，商場2027 1/2 11–18購物券活動；Aloha Table自稱無休，元旦不是所有租戶關閉；Sushiro Jan1休，個別餐廳另查。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "個別餐廳特別時間，未確認全館時刻",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "商場休館",
+        "note": "商場一般休，Aloha Table個別店官網稱無休，Sushiro休",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "1/2營業／各店另查",
+        "note": "購物券活動11–18",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-noritake-aeon": {
+    "url": "https://nagoya-noritake-garden.aeonmall.jp/event/4998dfef-355f-41a1-96aa-ca99893405e6",
+    "summary": "則武12/26–1/3博物館休、1/4週一定休，1/5 10–17重開；商店12/31 10–16、1/1–2休、1/3 10–18，咖啡1/3開，1/4定休。AEON 12/31物販10–20、餐11–20、超市08–20:30；1/1物販09–21、餐11–22、超市09–22。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "AEON10:00–21:00",
+        "note": "則武博物館及餐廳休，商店10–18、咖啡休",
+        "status": "special"
+      },
+      "2026-12-30": {
+        "hours": "AEON10:00–21:00",
+        "note": "則武博物館及餐廳休，商店10–18、咖啡休",
+        "status": "special"
+      },
+      "2026-12-31": {
+        "hours": "AEON10:00–20:00",
+        "note": "超市08–20:30、餐廳11–20；則武商店10–16、博物館休",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "AEON09:00–21:00",
+        "note": "餐廳11–22、超市09–22；則武館、店、咖啡休",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "AEON10:00–21:00",
+        "note": "餐廳11–22、超市08–22；則武設施休",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "AEON10:00–21:00",
+        "note": "則武商店10–18、咖啡11–17；博物館休",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "AEON10:00–21:00",
+        "note": "則武館、店、餐廳週一休，戶外獨立",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "AEON10:00–21:00",
+        "note": "則武博物館10–17重開、商店10–18，餐廳另查",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-toyota-commemorative": {
+    "url": "https://www.tcmit.org/visit/calendar/",
+    "summary": "官方HTML開館表12/26–1/4閉（closed class），1/5正常開（09:30–17，末16:30）；預約體驗不等於本館休。",
+    "dates": {
+      "2027-01-05": {
+        "hours": "09:30–17:00",
+        "note": "官網本館開館日曆，末入16:30；特別體驗預約另查",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-scmaglev-park": {
+    "url": "https://museum.jr-central.co.jp/facilities/",
+    "summary": "官方年度PDF已視覺核對12/28–1/1及1/5休、1/2–4開10–17:30（末17:00）。"
+  },
+  "ngo-port-aquarium": {
+    "url": "https://nagoyaaqua.jp/faq/",
+    "summary": "官方FAQ冬季09:30–17末入16，年末年始無休。"
+  },
+  "ngo-legoland": {
+    "url": "https://www.legoland.jp/operation/info/opening-hours/operation-hours-legoland-japan/",
+    "summary": "官方公開日曆JSON確認12/29–31 09:30–18、1/1–3 10–18、1/4–5 10–17；12/31 17:40倒數觀覽區須按票種預約；不是午夜倒數。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "09:30–18:00",
+        "note": "",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "09:30–18:00",
+        "note": "",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "09:30–18:00",
+        "note": "17:40兒童倒數，觀覽區一般遊客當日12:00預約；秀預計18:10終，依當日公告",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "10:00–18:00",
+        "note": "新春活動",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "10:00–18:00",
+        "note": "新春活動",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "10:00–18:00",
+        "note": "新春活動",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "10:00–17:00",
+        "note": "",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "10:00–17:00",
+        "note": "",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-makers-pier": {
+    "url": "https://www.makerspier.com/mp2_0/2026winter/",
+    "summary": "官方12/29–30兩日特別活動10–17末受付16:30，店鋪無統一全場時刻；其餘單獨查。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "未能驗證",
+        "note": "體驗活動10:00–17:00末受付16:30；其他店未確認",
+        "status": "unverified"
+      },
+      "2026-12-30": {
+        "hours": "未能驗證",
+        "note": "體驗活動10:00–17:00末受付16:30；其他店未確認",
+        "status": "unverified"
+      }
+    }
+  },
+  "ngo-tokugawa-en": {
+    "url": "https://www.tokugawaen.aichi.jp/guide/index.html",
+    "summary": "徳川園12/29–1/1閉，1/2–3冬牡丹09:30–17:30末17、1/4週一閉；徳川美術館12/14–1/4休，1/5 10起。"
+  },
+  "ngo-science-museum": {
+    "url": "https://www.ncsm.city.nagoya.jp/visit/visitors_guide/information/2026/post_438.html",
+    "summary": "12/25新公告12/28–1/4休，1/5開；官網12/29 10至1/4 10停，線上售票12/27 18至1/4 08停（預定可延）。",
+    "dates": {
+      "2027-01-05": {
+        "hours": "09:30–17:00",
+        "note": "末入16:30；售票官網維護預定1/4 08解除",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-city-art-museum": {
+    "url": "https://art-museum.city.nagoya.jp/information/20261224/",
+    "summary": "12/24新公告12/28–1/2休、1/3及1/4特別開館，1/5休；1/3–4導覽講座休。",
+    "dates": {
+      "2027-01-03": {
+        "hours": "09:30–17:00",
+        "note": "特別開館；末16:30，導覽講座休",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "09:30–17:00",
+        "note": "1/4週一特別開館，導覽講座休",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "休館",
+        "note": "1/5休館",
+        "status": "closed"
+      }
+    }
+  },
+  "ngo-higashiyama-zoo": {
+    "url": "https://www.higashiyama.city.nagoya.jp/news/2026/12/post-1595.html",
+    "summary": "12/28–1/1閉，1/2–3開，1/4週一閉，1/5通常09–16:50末16:30。"
+  },
+  "ngo-ghibli-park": {
+    "url": "https://ghibli-park.jp/info/info20261224.html",
+    "summary": "12/24官方12/28–1/3閉，1/4 10–17、1/5週二休；需事前按票區預約。",
+    "dates": {"2027-01-05":{"status":"closed","hours":"休園","note":"週二休園"}}
+  },
+  "ngo-aichi-art-museum": {
+    "url": "https://apmoa.museum/exhibition/calendar",
+    "summary": "10F企劃展整理至1/28，下一展1/29；1/5 8F畫廊10–18（個別團體展示另查），不能當全館休。",
+    "base": {
+      "hours": "美術館休",
+      "note": "年末年始／10F展示整理期間，下檔1/29；8F畫廊另表",
+      "status": "closed"
+    },
+    "dates": {
+      "2027-01-05": {
+        "hours": "10F美術館休／8F畫廊10:00–18:00",
+        "note": "場內各展示團體另查",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-kinshachi-yokocho": {
+    "url": "https://kinshachi-yokocho.com/news-topics/opening-hours-for-the-new-year-holidays-2026/?lang=ja",
+    "summary": "營運方12/29–1/1主體休；12/31全店休公告與較早鳥開本店公告12/31 10:30–17衝突，出發前確認，不依賴除夕。12/29–30那古野茶屋10:30–17:30；1/1矢場とん、鳥開10:30–17:30（營運方），1/2重開個別例外。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "少數店特別開",
+        "note": "那古野茶屋10:30–17:30；各店另表",
+        "status": "special"
+      },
+      "2026-12-30": {
+        "hours": "少數店特別開",
+        "note": "那古野茶屋10:30–17:30；各店另表",
+        "status": "special"
+      },
+      "2026-12-31": {
+        "hours": "年度表列全店休（個別店有衝突）",
+        "note": "營運方較新年度表列全店休；鳥開本店較早稱10:30–17:00，來源衝突勿依賴",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "少數店特別開",
+        "note": "營運方矢場とん、鳥開10:30–17:30；各店另表",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "1/2重開",
+        "note": "創作串揚げつだ1/2–3休",
+        "status": "open"
+      },
+      "2027-01-03": {
+        "hours": "一般各店",
+        "note": "創作串揚げつだ1/2–3休",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "一般各店",
+        "note": "KINSHACHIYAKI、和風千層麵Y休，鳥開本店1/4休",
+        "status": "open"
+      }
+    }
+  },
+  "ngo-kakuozan-nittaiji": {
+    "url": "https://www.nittaiji.or.jp/13haika/",
+    "summary": "日泰寺官方一般門05–16:30、受付09–14，未確認今年初詣特殊時段。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般門05:00–16:30、受付09–14；本年初詣未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-toyokuni-shrine": {
+    "url": "https://www.aichinow.pref.aichi.jp/spots/detail/1952/",
+    "summary": "愛知官方一般09:30–16:30，例年1/1–3延長但2027精確門及授與所不明。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般09:30–16:30，例年1/1–3延，精確本年未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-miwa-shrine": {
+    "url": "https://miwajinnjya.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F/",
+    "summary": "三輪神社官方一般社務所09–17，年度未確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般社務所09–17，本年未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-susaki-shrine": {
+    "url": "https://www.nagoya-info.jp/spot/detail/94/",
+    "summary": "市觀光官方一般介紹，未取得2027特殊時刻。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "今年特別開閉門未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-yamada-tenmangu": {
+    "url": "https://tenman.jp/festivals/",
+    "summary": "山田天滿宮官方祭典 Jan1歲旦祭、Jan3與8初金祭，Jan9–11合格祈願祭（範圍外）；通常社務所09–17，年特殊門時間不明。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般社務所09–17，年度祭典不等於開閉門",
+      "status": "unverified"
+    }
+  },
+  "ngo-inuyama-castle": {
+    "url": "https://inuyama-castle.jp/news/detail/256",
+    "summary": "犬山城12/29–31休、1/1起09–17末16:30；1/4至2/28天守4F部分施工、單向參觀；城下町獨立。"
+  },
+  "ngo-meiji-mura": {
+    "url": "https://www.meijimura.com/guide/open/",
+    "summary": "明治村官方冬季10–16；12/31、1/1休，其餘開。"
+  },
+  "ngo-sanko-inari": {
+    "url": "https://inuyama.gr.jp/experience/detail/15/",
+    "summary": "犬山觀光官方三光稻荷一般資訊，年度特別時刻無證據。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "本年初詣及授與所時段未確認",
+      "status": "unverified"
+    }
+  },
+  "ngo-nagashima-spaland": {
+    "url": "https://www.nagashima-onsen.co.jp/spaland/fee/index.html?ym=202701",
+    "summary": "兩月官方日曆12/29–1/5遊園09:30–17（末入16），湯あみ09:30–23（入浴10、受付22）；不將浴場時計作遊樂園。",
+    "base": {
+      "hours": "遊園09:30–17:00／湯あみ09:30–23:00",
+      "note": "遊園末入16:00；湯あみ入浴10:00、受付22:00；天氣另查",
+      "status": "open"
+    }
+  },
+  "ngo-ise-jingu": {
+    "url": "https://www.isejingu.or.jp/topics/wvljw9wc.html",
+    "summary": "直官12/11：12/31 05–通宵、1/1–3終日，1/4 00–20（非24h）、1/5 05–20，12/29–30一般05–17；祈禱別表，1/4約09–15安檢。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "05:00–17:00",
+        "note": "冬季一般",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "05:00–17:00",
+        "note": "冬季一般",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "05:00–通宵",
+        "note": "祈禱受付08:00起至深夜",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "24 小時開放",
+        "note": "祈禱受付00–17",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "24 小時開放",
+        "note": "祈禱受付07–17",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "24 小時開放",
+        "note": "祈禱受付07–16:30",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "00:00–20:00",
+        "note": "祈禱受付07:30–16:30，約09–15安檢",
+        "status": "short"
+      },
+      "2027-01-05": {
+        "hours": "05:00–20:00",
+        "note": "祈禱受付07:30–16:30",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-okage-yokocho": {
+    "url": "https://okageyokocho.com/works/2026to2027/",
+    "summary": "12/25官方精確表12/29–30店09–17:30、攤10–17；12/31店09:30連至1/1 05，餐17閉21重開至07，攤21至04；1/1店08–19:30、攤08–19；1/2–3店07:30–18:30、攤07:30–18；1/4店08:30–18:30、攤08:30–18；1/5店08:30–17:30、攤09–17。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "店09:00–17:30",
+        "note": "攤10:00–17:00",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "店09:00–17:30",
+        "note": "攤10:00–17:00",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "店09:30–翌05:00",
+        "note": "餐廳17:00閉、21:00–翌07:00；攤10–17、21–翌04",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "店08:00–19:30",
+        "note": "攤08–19；前夜店至05、餐至07、攤至04",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "店07:30–18:30",
+        "note": "攤07:30–18",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "店07:30–18:30",
+        "note": "攤07:30–18",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "店08:30–18:30",
+        "note": "攤08:30–18",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "店08:30–17:30",
+        "note": "攤09–17",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-toki-outlet": {
+    "url": "https://mes.premiumoutlets.co.jp/pdf/673/20261218.pdf",
+    "summary": "12/18官方PDF土岐12/29 10–20、12/30 10–19、12/31 10–18，Jan1 09–20，Jan2–3 09:30–20，Jan4–5 10–20；各餐飲另查。",
+    "base": {
+      "hours": "10:00–20:00",
+      "note": "各餐飲另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-30": {
+        "hours": "10:00–19:00",
+        "note": "",
+        "status": "short"
+      },
+      "2026-12-31": {
+        "hours": "10:00–18:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "09:00–20:00",
+        "note": "",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "09:30–20:00",
+        "note": "",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "09:30–20:00",
+        "note": "",
+        "status": "special"
+      }
+    }
+  },
+  "ngo-tokoname-aeon": {
+    "url": "https://tokoname.aeonmall.jp/event/0528b781-50cd-4c1e-bd14-58eba9278d31",
+    "summary": "12/24官網12/31 10–20餐11–21超市09–21；1/1 09–21餐10–22超市08–21；12/30與1/2–3通常，招財貓戶外區獨立。"
+  }
+,
+
   // Sapporo and Hokkaido: individual operator checks 2026-12-27.
 
   "sapporo-mitsukoshi": {
@@ -1292,26 +2245,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     "summary": "12/29–1/1、1/5 休館；1/2–4 開館。網上新票暫停期間開館日 10:00 起現場售票，額滿即止。12/29–1/3 町營巴士終日停駛，部分單車租借休業，先確認島內交通。",
     "dates": {
       "2027-01-01": { "status": "closed", "hours": "元旦休館" }
-    }
-  },
-  "ngo-ghibli-park": {
-    "url": "https://ghibli-park.jp/calendar/",
-    "summary": "官曆列 12/28–1/3 及 1/5 休園；1/4 10:00–17:00，須事前預約。",
-    "dates": {
-      "2027-01-05": {
-        "status": "closed",
-        "hours": "休園"
-      }
-    }
-  },
-  "ngo-city-art-museum": {
-    "url": "https://art-museum.city.nagoya.jp/guide/calendar/",
-    "summary": "官方館曆 12/29–1/2 及 1/4 休館；1/3 開館。",
-    "dates": {
-      "2027-01-04": {
-        "status": "closed",
-        "hours": "週一休館"
-      }
     }
   },
   "kmj-zoo-botanical": {
