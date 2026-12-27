@@ -4,6 +4,190 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  // Kumamoto individual holiday scopes
+    {
+      "city": "kumamoto",
+      "id": "kmj-castle-access",
+      "operator": "熊本城",
+      "route": "1/1 北入南出",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "kumamoto-castle",
+        "kumamoto-kato-shrine",
+        "kmj-johsaien"
+      ],
+      "note": {
+        "text": "1/1 09:00免費開園；北口入、南口出、行幸坂只可下行；往二之丸須走城彩苑側。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kumamoto-guide.mom/kumamoto-castle/news/detail/1504"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-kato-traffic",
+      "operator": "加藤神社",
+      "route": "初詣交通",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "kumamoto-kato-shrine"
+      ],
+      "note": {
+        "text": "12/31 21:00至1/3 21:00車輛管制，參拜與授與時段待確認。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kato-jinja.or.jp/%E4%BB%A4%E5%92%8C9%E5%B9%B4-%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-amu-entry",
+      "operator": "JR熊本站",
+      "route": "新春入場",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "ids": [
+        "kmj-amu-plaza-kumamoto"
+      ],
+      "note": {
+        "text": "AMU 1/2 10:00開門時只可從AMU廣場（白川口）排隊進入，直至隊列疏散。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.jrkumamotocity.com/newsevent/detail/?cd=000700"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-izumi-prayer",
+      "operator": "出水神社",
+      "route": "團體祈願",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "kmj-izumi-shrine",
+        "kmj-suizenji-jojuen"
+      ],
+      "note": {
+        "text": "1/4–5只接公司團體祈願，不接個人祈願；授與所通常08:30–17:00。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.suizenji.or.jp/news/detail/newyear-prayer-info-2026/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-aso-alert",
+      "operator": "阿蘇火山防災",
+      "route": "火口管制",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kmj-aso-nakadake-crater",
+        "kmj-kusasenrigahama",
+        "kmj-aso-volcano-museum"
+      ],
+      "note": {
+        "text": "截至12/27噴火警戒2級，中岳第一火口約1公里禁止進入。草千里和山上廣場不等於火口開放；出發當日查火山與道路。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://aso-volcano.jp/info/index.cgi"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-torokko",
+      "operator": "南阿蘇鐵道",
+      "route": "冬季觀光列車",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kmj-shirakawa-suigen"
+      ],
+      "note": {
+        "text": "冬季觀光トロッコ列車全便停駛；一般列車按12/1修訂時刻，白川水源另查。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.mt-torokko.com/information/timetable/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-ferry-winter",
+      "operator": "熊本Ferry",
+      "route": "冬季繁忙期",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "ids": [
+        "kmj-kumamoto-port"
+      ],
+      "note": {
+        "text": "12/26–1/3車輛預約限額，至少提前30分鐘到；班次與天候需即日查。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kumamotoferry.co.jp/reservations_for-the-busy-winter-season/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-aso-traffic",
+      "operator": "阿蘇神社",
+      "route": "初詣交管",
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "ids": [
+        "kmj-aso-shrine"
+      ],
+      "note": {
+        "text": "阿蘇神社12/31 23:00至1/1 05:00道路管制，現場情況可改。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://asojinja.or.jp/wp-content/uploads/2026/12/337763eddecb0157a561337da3e07225-1.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "kumamoto",
+      "id": "kmj-bus-window",
+      "operator": "產交巴士",
+      "route": "巴士及售票窗口",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "note": {
+        "text": "12/29–1/3巴士班表按路線改變；1/1櫻町巴士案內/小荷物窗口休息，不等於巴士停駛。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.sankobus.jp/busportal/wp-content/uploads/2026-2027-shogatsu.pdf#page=1"
+          }
+        ]
+      }
+    },
+
   // Komatsu individual holiday scopes
     {
       "city": "komatsu",

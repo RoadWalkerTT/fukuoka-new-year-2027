@@ -885,19 +885,19 @@ export const KUMAMOTO_CITY: CityConfig = {
   heroSubtitle: '營業時刻與新春誌',
   heroBannerTag: '櫻町熊本＆熊本城元旦照常開 · 鶴屋百貨 1/2 盛大初売り',
   heroSummary:
-    '直飛九州心臟熊本！元旦當天 SAKURA MACHI 櫻町熊本與修復後的熊本城天守閣照常開放，搭配緊鄰的加藤神社初詣零空窗；傳統百貨鶴屋與 COCOSA 則於 1/2 啟動熊本盛大初売り。',
+    '直飛九州心臟熊本！元旦當天 SAKURA MACHI 櫻町熊本與修復後的熊本城天守閣照常開放，加藤神社初詣有車輛管制、參拜時段另查；傳統百貨鶴屋與 COCOSA 則於 1/2 啟動熊本盛大初売り。',
   highlightCards: [
     {
       label: '元旦照常開門',
       tone: 'pine',
       title: '櫻町熊本＋熊本城元旦開放',
-      body: '不用擔心撲空，櫻町熊本商場與熊本城特別公開路線元旦正常迎客。',
+      body: '不用擔心撲空，櫻町熊本商場與熊本城特別公開路線元旦開放：商場10–19；熊本城09–17免費，北入南出。',
     },
     {
       label: '1/2 熊本初売り',
       tone: 'vermilion',
       title: '鶴屋百貨・COCOSA・HAB＠',
-      body: '1/1 休館，1/2 全市上下通商圈同步開戰新年福袋。',
+      body: '鶴屋與COCOSA 1/1休、1/2初売；HAB@與街舖各自核對。',
     },
     {
       label: '勝運名社初詣',
@@ -920,13 +920,13 @@ export const KUMAMOTO_CITY: CityConfig = {
   },
   dayStrategies: {
     '2027-01-01': {
-      headline: '櫻町熊本、熊本城與加藤神社元旦照常開放，鶴屋百貨休館',
+      headline: '櫻町熊本10–19、熊本城免費開園；鶴屋休，加藤神社交管',
       strategy: '步行串聯加藤神社初詣、熊本城天守閣與櫻町熊本商場。熊本城 1/1 北口入、南口出；行幸坂只可下行，前往二之丸須經城彩苑側繞道。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
-      headline: '鶴屋百貨、COCOSA 與上下通商圈全面啟動初売り',
-      strategy: '1/2 早上前往熊本唯一旗艦百貨鶴屋與 AMU PLAZA 熊本搶購新春福袋。',
+      headline: '鶴屋百貨與COCOSA 初売；上下通各店時段另查',
+      strategy: '1/2 鶴屋及AMU初売，AMU 10時只可從白川口廣場側排隊入場。',
       crowdLevel: '極高',
     },
   },
@@ -1034,7 +1034,7 @@ export const KUMAMOTO_CITY: CityConfig = {
       timeText: '日間 09:00–17:00',
       location: '熊本城・城彩苑 / 阿蘇草千里',
       summary: '元旦起熊本城天守閣與城彩苑重啟迎新，若自駕前往阿蘇火山與黑川溫泉，務必加租雪胎以應對山區積雪結冰。',
-      highlights: ['城彩苑美食街元旦起照常營業', '阿蘇草千里冬季霧凇景觀壯麗', '黑川溫泉入湯手形跨年照常使用'],
+      highlights: ['城彩苑美食街各店另查', '火口目前約1公里禁入；草千里道路另查', '黑川湯あかり17–21:30；日歸浴各店另查'],
       tip: '阿蘇山海拔超過 1,000 公尺，1 月常有路面結冰，非雪胎車輛切勿貿然上山。',
       activeDates: ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'],
       officialUrl: 'https://kumamoto.guide/',
@@ -1046,7 +1046,7 @@ export const KUMAMOTO_CITY: CityConfig = {
       operator: '阿蘇熊本機場利木津巴士',
       route: 'KMJ 機場 ↔ 櫻町巴士總站・熊本站（約 45 分鐘）',
       period: '2026/12/29 – 2027/01/05',
-      frequency: '每 15–30 分鐘一班',
+      frequency: '按日期與路線班表',
       details: '阿蘇熊本機場全新航廈極為舒適，搭利木津巴士直達櫻町熊本即可無縫轉乘路面電車或九州新幹線。',
       warning: '前往阿蘇或黑川溫泉的九州橫斷巴士跨年班次極易客滿，務必提前網路劃位。',
     },
@@ -1054,7 +1054,7 @@ export const KUMAMOTO_CITY: CityConfig = {
   presetRoutes: [
     {
       id: 'kumamoto-p1',
-      title: '1/1 熊本元旦城下町零踩雷線',
+      title: '1/1 熊本元旦城下町・北入南出',
       dateKey: '2027-01-01',
       subtitle: '加藤神社初詣＋熊本城天守＋櫻町熊本',
       venueIds: ['kumamoto-kato-shrine', 'kumamoto-castle', 'kumamoto-sakuramachi'],

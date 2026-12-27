@@ -71,6 +71,1016 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Kumamoto individual venue audit, 2026-12-27 JST.
+    "kumamoto-sakuramachi": {
+      "url": "https://sakuramachi-kumamoto.jp/46379",
+      "summary": "12/31及1/1商場10–19，B1/3F飲食11–20（最後點餐19/19:30），電影院常態；1/2起常態商場10–20，各店例外。",
+      "base": {
+        "hours": "商店 10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "status": "short",
+          "note": "餐廳 11:00–20:00；各店例外"
+        },
+        "2027-01-01": {
+          "hours": "10:00–19:00",
+          "status": "special",
+          "note": "餐廳 11:00–20:00；各店例外"
+        }
+      }
+    },
+    "kumamoto-tsuruya": {
+      "url": "https://www.tsuruya-dept.co.jp/eigyou/index.html",
+      "summary": "兩商場分開：鶴屋本東館12/31 10–18（B1/B2食品09:30）；1/1休、1/2初売，通常10–19。COCOSA 1–4F 12/31 11–18；1/1休；1/2 10–20；1/3起11–20；B1 12/31 10–22、1/1休、1/2起10–23。",
+      "base": {
+        "hours": "鶴屋 10:00–19:00／COCOSA 11:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "鶴屋 10:00–18:00／COCOSA 11:00–18:00",
+          "status": "short",
+          "note": "鶴屋食品 09:30 起；COCOSA B1 10:00–22:00"
+        },
+        "2027-01-01": {
+          "hours": "兩商場元旦休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "鶴屋 10:00–19:00／COCOSA 10:00–20:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "kumamoto-castle": {
+      "url": "https://www.kumamoto-guide.mom/kumamoto-castle/news/detail/1504",
+      "summary": "12/29唯一休園，12/30起通常09–17，1/1免費09開，北入南出、行幸坂僅下行；1/2雙向恢復。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "全年唯一休園日",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "09:00–17:00 免費",
+          "status": "special",
+          "note": "北口入、南口出；行幸坂只可下行"
+        }
+      }
+    },
+    "kumamoto-kato-shrine": {
+      "url": "https://www.kato-jinja.or.jp/%E4%BB%A4%E5%92%8C9%E5%B9%B4-%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+      "summary": "12/31 21至1/3 21車輛封路；1/4起京町側入；個人祈願現場、團體預約；1/4–8個人獨立祈願櫃，精確參拜及授與時段未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "21:00 起車輛管制"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "初詣車輛管制"
+        },
+        "2027-01-02": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "初詣車輛管制"
+        },
+        "2027-01-03": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "至21:00車輛管制"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "京町方向車輛入場；個人祈願另設櫃"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "參拜時間待確認",
+          "note": "京町方向車輛入場；個人祈願另設櫃"
+        }
+      }
+    },
+    "kmj-amu-plaza-kumamoto": {
+      "url": "https://www.jrkumamotocity.com/newsevent/detail/?cd=000700",
+      "summary": "12/31 10–18（餐廳11–19、美食區10–18），1/1主館休，1/2常態，10時只可由AMU廣場側排隊入場；電影早場例外。",
+      "base": {
+        "hours": "10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short",
+          "note": "餐廳 11:00–19:00"
+        },
+        "2027-01-01": {
+          "hours": "本體全館休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "hatsuuri",
+          "note": "10:00 只可由 AMU 廣場側入場"
+        }
+      }
+    },
+    "kmj-higo-yokamon": {
+      "url": "https://www.jrkumamotocity.com/newsevent/detail/?cd=000700",
+      "summary": "12/31、1/1市場09–18，12/31餐廳11–19、1/1餐廳常態，1/2起常態，與AMU主館不同。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常營業；各店另查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "市場 09:00–18:00",
+          "status": "short",
+          "note": "餐廳11:00–19:00"
+        },
+        "2027-01-01": {
+          "hours": "市場 09:00–18:00",
+          "status": "special",
+          "note": "餐廳通常營業"
+        }
+      }
+    },
+    "kmj-shimotori-arcade": {
+      "url": "https://shimotoori.com/aboutus",
+      "summary": "公共拱廊與175家獨立店舖分開，無全街跨年營業表。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-kamitori-arcade": {
+      "url": "https://www.kamitori.com/",
+      "summary": "2026/12/22公布1/2–11數碼優惠券申請，不代表全街開店；12/18營業公告指單一租戶。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-shinshigai-arcade": {
+      "url": "https://kumamoto-guide.jp/spots/detail/99",
+      "summary": "市觀光資料確認公共拱廊及店舖，無全街營業時刻。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-hab-kumamoto": {
+      "url": "https://hab-at.parco.jp/",
+      "summary": "正式商場網址，餐飲最多至23時為普通店舖宣傳；未見2026–27全館時刻，不能假定元旦休業。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-parco-block-omo5": {
+      "url": "https://hoshinoresorts.com/ja/hotels/omo5kumamoto/",
+      "summary": "PARCO舊址是HAB@與OMO5住宿，不是另一商場；飯店15時入住/11時退房，部分空間僅住客，商街各店另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "飯店與商場分開；住客空間勿當商場"
+      }
+    },
+    "kmj-kumamon-square": {
+      "url": "https://kumamon-land.jp/news/detail/a8a3a7d3-a7b6-4f8b-8ae6-7530ce953d37/amp",
+      "summary": "12/29–30通常開，表演11:30/14；12/31–1/2休，1/3開但沒有表演，1/4–5表演11:30/14。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "表演11:30／14:00"
+        },
+        "2026-12-30": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "表演11:30／14:00"
+        },
+        "2026-12-31": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "status": "special",
+          "note": "沒有熊本熊表演"
+        },
+        "2027-01-04": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "表演11:30／14:00"
+        },
+        "2027-01-05": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "表演11:30／14:00"
+        }
+      }
+    },
+    "kmj-johsaien": {
+      "url": "https://sakuranobaba-johsaien.jp/about/",
+      "summary": "物產一般09–18、餐廳11–18，個別店不同；官方一般休12/30–31與往年臨時營業通知有差，未找到本年逐店表，不能保證每日開；湧湧座另列。",
+      "base": {
+        "status": "unverified",
+        "hours": "店舖時段各異；跨年未確認",
+        "note": "普通物產09–18、餐廳11–18；12/30–31有常規休業，逐店核對"
+      }
+    },
+    "kmj-donki-shimotori": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=517",
+      "summary": "普通09–翌05，非24小時；跨年特殊時段未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通 09:00–翌05:00；假期未確認"
+      }
+    },
+    "kmj-bic-camera-kumamoto": {
+      "url": "https://www.jrkumamotocity.com/newsevent/detail/?cd=000700",
+      "summary": "位於JR熊本白川大樓，不在AMU主體內；12/31、1/1 10–19，1/2通常，與主館元旦閉館不同。",
+      "base": {
+        "status": "unverified",
+        "hours": "一般營業；當日詳查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "10:00–19:00",
+          "status": "short"
+        }
+      }
+    },
+    "kmj-electronics-district": {
+      "url": "https://www.yamada-denki.jp/store/contents/?d=2138",
+      "summary": "Yamada/Best電器、EDION地址並非熊本站共構；不要當站旁家電商區，站前Bic另列。各分店跨年時刻未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "各分店時段不同；非熊本站共構"
+      }
+    },
+    "kmj-tsutaya-sannenzaka": {
+      "url": "https://www.carino.co.jp/shimotori/news/news_cat_2173/",
+      "summary": "12/29–30 10–23，12/31 10–19，1/1全館休，1/2–3 10–21，1/4起10–23。其他租戶分開。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–23:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "10:00–23:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "元旦店休日",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–21:00",
+          "status": "short"
+        },
+        "2027-01-03": {
+          "hours": "10:00–21:00",
+          "status": "short"
+        },
+        "2027-01-04": {
+          "hours": "10:00–23:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "10:00–23:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-tsuruya-wings": {
+      "url": "https://www.tsuruya-dept.co.jp/eigyou/index.html",
+      "summary": "WING館與本東館12/31 10–18、1/1休、1/2初売、一般10–19，WING各店例外；New-S另館1/11最後營業。",
+      "base": {
+        "hours": "普通 10:00–19:00；各店例外",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short",
+          "note": "各店例外"
+        },
+        "2027-01-01": {
+          "hours": "元旦店休日",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–19:00",
+          "status": "hatsuuri",
+          "note": "各店例外"
+        }
+      }
+    },
+    "kmj-suizenji-jojuen": {
+      "url": "https://www.suizenji.or.jp/",
+      "summary": "官方網站年末公告免費12/31 23至1/4 07；常態08:30–17最後16:30，不能用通常關門時間限制初詣夜間；1/4一般入園恢復，禮品及祈願不同時刻。",
+      "base": {
+        "hours": "08:30–17:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "08:30–17:00／23:00起免費",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "初詣免費開園",
+          "status": "special",
+          "note": "官方免費至1/4 07:00；授與另計"
+        },
+        "2027-01-02": {
+          "hours": "初詣免費開園",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "初詣免費開園",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "07:00免費期結束／通常08:30–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "kmj-camk-museum": {
+      "url": "https://www.camk.jp/alm-event/17350/",
+      "summary": "12/29–1/3休，1/4 10–20，最後19:30；1/5週二例休。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "週二休館日",
+          "status": "closed"
+        }
+      }
+    },
+    "kmj-prefectural-art-museum": {
+      "url": "https://www.pref.kumamoto.jp/site/museum/",
+      "summary": "12/25–1/7休，全部8日閉館。",
+      "base": {
+        "hours": "12/25–1/7 年末年始休館",
+        "status": "closed"
+      }
+    },
+    "kmj-zoo-botanical": {
+      "url": "https://www.ezooko.jp/one_html3/pub/default.aspx?c_id=6",
+      "summary": "12/29第四週一補休，12/30–1/1休，1/2–3 09–17最後16:30，新春活動各日先到500組贈曆，1/4週一休，1/5正常。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "補休休園日",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末休園",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末休園",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "元旦休園",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "新春活動；最後16:30、部分工程"
+        },
+        "2027-01-03": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "新春活動；最後16:30、部分工程"
+        },
+        "2027-01-04": {
+          "hours": "週一例休",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-wakuwakuza": {
+      "url": "https://sakuranobaba-johsaien.jp/about_wakuwakuza/",
+      "summary": "12/29休、12/30–31臨時開、1/1免費、1/2–4新春短劇11/13/15須入館費，館一般09–17:30最後17；1/5一般時段。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "09:00–17:30 臨時開館",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "09:00–17:30 臨時開館",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "09:00–17:30 免費",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "09:00–17:30",
+          "status": "special",
+          "note": "演出 11:00／13:00／15:00，需入館費"
+        },
+        "2027-01-03": {
+          "hours": "09:00–17:30",
+          "status": "special",
+          "note": "演出 11:00／13:00／15:00，需入館費"
+        },
+        "2027-01-04": {
+          "hours": "09:00–17:30",
+          "status": "special",
+          "note": "演出 11:00／13:00／15:00，需入館費"
+        },
+        "2027-01-05": {
+          "hours": "09:00–17:30",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-hosokawa-gyobutei": {
+      "url": "https://kumamoto-icb.or.jp/kankou/spot/",
+      "summary": "市觀光協會目前列休館，未宣布重開；不安排入館。",
+      "base": {
+        "hours": "長期休館中",
+        "status": "closed"
+      }
+    },
+    "kmj-soseki-residence": {
+      "url": "https://www.city.kumamoto.jp/kiji0035897/index.html",
+      "summary": "一般12/29–1/3休，1/4週一休，1/5 09:30–16:30；非日期專公告。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "週一例休",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "09:30–16:30",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-honmyoji-temple": {
+      "url": "https://www.honmyouji.jp/topic.html",
+      "summary": "舊公告2020並非R9，寺院普通參訪及石階上行，假期服務時間未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-fujisaki-hachimangu": {
+      "url": "https://fujisakigu.or.jp/contact/",
+      "summary": "舊三日開閉門公告日期2025/12/28，不可作R9。普通祈願09–17不適用新年；1/5松囃子祭年度活動須另核。",
+      "base": {
+        "status": "unverified",
+        "hours": "R9 初詣時段未確認",
+        "note": "前一年度公告不可沿用"
+      }
+    },
+    "kmj-kengun-shrine": {
+      "url": "https://kengunjinja.jp/",
+      "summary": "神社R9交管12/31中午至1/3約17時，其他道路12/31約21起，1/4–5部分07–15；旅遊公協會12/31 23→1/1 21、1/2–3 07–21，但官網授與/門禁時刻未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "中午起主要道路交管"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "主要道路交管"
+        },
+        "2027-01-02": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "主要道路交管"
+        },
+        "2027-01-03": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "主要道路約17時結束"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "部分道路07–15交管"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "初詣時段未確認",
+          "note": "部分道路07–15交管"
+        }
+      }
+    },
+    "kmj-izumi-shrine": {
+      "url": "https://www.suizenji.or.jp/news/detail/newyear-prayer-info-2026/",
+      "summary": "授與12/31 08:30–17及23重開、1/1 00–18、1/2–3 08–17、1/4起08:30–17；祈願12/31 09–12、1/1–3 09–16、1/4–5公司團體のみ；1/1–3車祓停、至1/11預寫御朱印。",
+      "base": {
+        "hours": "授與所 08:30–17:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "授與所 08:30–17:00、23:00 重開",
+          "status": "special",
+          "note": "祈願09–12"
+        },
+        "2027-01-01": {
+          "hours": "授與所 00:00–18:00",
+          "status": "special",
+          "note": "祈願09–16；車祓停"
+        },
+        "2027-01-02": {
+          "hours": "授與所 08:00–17:00",
+          "status": "special",
+          "note": "祈願09–16；車祓停"
+        },
+        "2027-01-03": {
+          "hours": "授與所 08:00–17:00",
+          "status": "special",
+          "note": "祈願09–16；車祓停"
+        },
+        "2027-01-04": {
+          "hours": "授與所 08:30–17:00",
+          "status": "open",
+          "note": "不接一般祈願"
+        },
+        "2027-01-05": {
+          "hours": "授與所 08:30–17:00",
+          "status": "open",
+          "note": "不接一般祈願"
+        }
+      }
+    },
+    "kmj-kitaoka-shrine": {
+      "url": "https://kitaoka-jinja.or.jp/guide/new-year/",
+      "summary": "官方常年初詣指引12/31 23:30→1/1 23、1/2 05:30–21、1/3 06–20，未標R9，授與祈願不明；普通冬季日出至日落。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "一般初詣23:30起；本年未核"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "一般初詣至23:00；本年未核"
+        },
+        "2027-01-02": {
+          "status": "unverified",
+          "hours": "一般05:30–21:00；本年未核"
+        },
+        "2027-01-03": {
+          "status": "unverified",
+          "hours": "一般06:00–20:00；本年未核"
+        }
+      }
+    },
+    "kmj-kumamoto-castle-inari": {
+      "url": "https://kumamoto-guide.jp/spots/detail/31",
+      "summary": "市觀光與神社自營平台一般元旦歲旦祭，直接k-inari站不可讀，R9門禁授與未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-kumamoto-port": {
+      "url": "https://www.kumamotoferry.co.jp/reservations_for-the-busy-winter-season/",
+      "summary": "熊本Ferry 12/26–1/3繁忙期車輛預約限額，至少提前30分鐘到；冬季天候可延誤，港口與其他船公司另查。",
+      "base": {
+        "status": "unverified",
+        "hours": "繁忙期預約／當日船期另查"
+      }
+    },
+    "kmj-ramen-street": {
+      "url": "https://kokutei.co.jp/blog/5879",
+      "summary": "黑亭本店/下通12/31和1/1休，櫻町及光之森仍開，按商場特別時段；桂花R9未核，非整條街統一時刻。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店時段不同；需查"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "黑亭本店、下通店休；商場分店營業",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "黑亭本店、下通店休；商場分店營業",
+          "status": "special"
+        }
+      }
+    },
+    "kmj-tasaki-market": {
+      "url": "https://seika.kdaido-g.com/news/668/",
+      "summary": "2027青果市場日曆1/1–4休，1/5交易；2026年12月不在該表，零售餐廳分開。",
+      "base": {
+        "status": "unverified",
+        "hours": "批發市場；零售另查"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "青果批發休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "青果批發休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "青果批發休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "青果批發休；餐廳另查",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "青果批發開市；餐廳另查",
+          "status": "special"
+        }
+      }
+    },
+    "kmj-aeon-mall-kumamoto": {
+      "url": "https://kumamoto.aeonmall.jp/guide/hours",
+      "summary": "官方仍暫停，除嘉島湯元水春溫泉；無重開日期。不要安排購物。",
+      "base": {
+        "status": "unverified",
+        "hours": "暫停營業；溫泉除外",
+        "note": "重開日未定"
+      }
+    },
+    "kmj-youme-hikarinomori": {
+      "url": "https://www.izumi.jp/opentime2026_2027",
+      "summary": "專門店12/29–30 10–21、12/31 10–20、1/1 09–21、1/2–3 10–21；食品、直營、餐飲另表。",
+      "base": {
+        "status": "unverified",
+        "hours": "1/4–5 未在假期表"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "專門店 10:00–20:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "專門店 09:00–21:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-02": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-youme-hamasen": {
+      "url": "https://www.izumi.jp/opentime2026_2027",
+      "summary": "專門店12/29–30 10–21、12/31 10–20、1/1 09–20、1/2–3 10–20，食品直營餐飲另表。",
+      "base": {
+        "status": "unverified",
+        "hours": "1/4–5 未在假期表"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "專門店 10:00–20:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "專門店 09:00–20:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-02": {
+          "hours": "專門店 10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "專門店 10:00–20:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmj-aso-nakadake-crater": {
+      "url": "https://aso-volcano.jp/info/index.cgi",
+      "summary": "12/27官方現況警戒2級，中岳第一火口周圍約1公里禁止進入。不得把跨年當可進入；日後變動需查官方，草千里與山上區另判。",
+      "base": {
+        "status": "unverified",
+        "hours": "跨年通行未確認",
+        "accessWarning": "截至2026/12/27警戒2級：中岳第一火口約1公里內禁止進入，出發前查最新管制；非整個阿蘇封閉。"
+      }
+    },
+    "kmj-kusasenrigahama": {
+      "url": "https://www.aso-volcano.jp/index.html?theme=10",
+      "summary": "山上廣場/草千里在目前禁區外，不等於保證通行；冬季道路/停車/天候與餐飲另外查。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-aso-volcano-museum": {
+      "url": "https://asomuse.jp/guide/",
+      "summary": "一般09–17最後16:30，12/30及1/1–3已公告VR活動（入館費+500）；12/31及其餘日期無專公告，不能由往年推算。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通 09:00–17:00（最後16:30）；假期未確認"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "VR活動需另付費"
+        },
+        "2027-01-01": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "VR活動需另付費"
+        },
+        "2027-01-02": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "VR活動需另付費"
+        },
+        "2027-01-03": {
+          "hours": "09:00–17:00",
+          "status": "special",
+          "note": "VR活動需另付費"
+        }
+      }
+    },
+    "kmj-daikanbo": {
+      "url": "https://www.city.aso.kumamoto.jp/files/uploads/2026/11/NeoAso.pdf#page=10",
+      "summary": "展望地點與茶店普通08:30–17分開，假期開門未核，冬季結冰及道路變動。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-aso-shrine": {
+      "url": "https://asojinja.or.jp/wp-content/uploads/2026/12/337763eddecb0157a561337da3e07225-1.pdf",
+      "summary": "R9交管12/31 23至1/1 05，現況可變。普通參拜06–18、御札09–17；舊元旦20時說法應限授與且需當年佐證。門前町商店分開。",
+      "base": {
+        "status": "unverified",
+        "hours": "普通參拜06–18／御札09–17；假期未核"
+      },
+      "dates": {
+        "2026-12-31": {
+          "status": "unverified",
+          "hours": "23:00 起周邊交管"
+        },
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "交管至 05:00；授與時間待確認"
+        },
+        "2027-01-02": {
+          "status": "unverified",
+          "hours": "授與時間待確認"
+        },
+        "2027-01-03": {
+          "status": "unverified",
+          "hours": "授與時間待確認"
+        }
+      }
+    },
+    "kmj-cuddly-dominion": {
+      "url": "https://www.cuddly.co.jp/schedule.html",
+      "summary": "2026/10/13–2027/3/19冬季10–16:30，週三一般休但冬休例外，12/30置於冬休期間；各演出可變。"
+    },
+    "kmj-aso-farm-land": {
+      "url": "https://asofarmland.co.jp/price",
+      "summary": "12/1–3/31冬期各設施不同，元氣之森10–16最後15:30，日歸浴11–18受付；八設施暫停（大阿蘇餐廳、健康II、relax、岩草浴、酵素風呂、spa、shop、salon/發酵店）；自然健康館只週末假日12/30–1/3。",
+      "base": {
+        "hours": "元氣之森 10:00–16:00；各設施不同",
+        "status": "special",
+        "note": "部分設施暫停至3月底"
+      }
+    },
+    "kmj-shirakawa-suigen": {
+      "url": "https://www.mt-torokko.com/information/timetable/",
+      "summary": "南阿蘇鐵道12/1修訂班表，冬季觀光トロッコ全運休；一般列車與水源分開，水源入場協力費100日圓，假期時段未核。",
+      "base": {
+        "status": "unverified",
+        "hours": "冬季觀光トロッコ停駛；一般列車另查"
+      }
+    },
+    "kmj-kamishikimi-kumanoimasu": {
+      "url": "https://asotakamori-kanko.com/sightseeing/%E4%B8%8A%E8%89%B2%E8%A6%8B%E7%86%8A%E9%87%8E%E5%BA%A7%E7%A5%9E%E7%A4%BE/",
+      "summary": "神社無常駐宮司；御朱印於高森車站旁觀光案內處（普通09–17、年末年始休，日期未核）；山階冬季結冰，不能保證夜間參訪。",
+      "base": {
+        "status": "unverified",
+        "hours": "無常駐宮司；御朱印案內處年末年始休"
+      }
+    },
+    "kmj-kurokawa-onsen": {
+      "url": "https://asodc.or.jp/archives/event/minamioguni_yuakari_261219",
+      "summary": "2026/12/19–2027/3/31湯あかり17:00–21:30；日歸浴各店獨立，天候可變。",
+      "base": {
+        "status": "special",
+        "hours": "湯あかり 17:00–21:30",
+        "note": "日歸浴各店另查"
+      }
+    },
+    "kmj-nabegataki-falls": {
+      "url": "https://ogunitown.info/nabegataki/",
+      "summary": "一般12/28–1/3年末年始休，1/4–5預計09–17最後16:30，網上事前預約，當日有空位才可入，天候可變。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "年末年始休園",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "09:00–17:00",
+          "status": "open",
+          "note": "預約制；最後16:30"
+        },
+        "2027-01-05": {
+          "hours": "09:00–17:00",
+          "status": "open",
+          "note": "預約制；最後16:30"
+        }
+      }
+    },
+    "kmj-kikuchi-gorge": {
+      "url": "https://kikuchikeikoku.com/",
+      "summary": "冬季溪谷可進但無人員、visitor center 12/1–3/31休；大雨警報可閉鎖，冬季結冰注意。",
+      "base": {
+        "hours": "冬季遊客中心閉館；溪谷無人值守",
+        "status": "special",
+        "note": "天候、路面及現場封鎖再查"
+      }
+    },
+    "kmj-amakusa-dolphin": {
+      "url": "https://www.amakusa-dolphin.jp/list00010.html",
+      "summary": "市中心通常冬季4班（16時停），保育費另計；不同公司獨立、海況可停航；2026/12/26實際強風取消屬當日，假期逐日未核。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+    "kmj-sakitsu-village": {
+      "url": "https://www2.city.amakusa.kumamoto.jp/reiki/reiki_honbun/r351RG00001439.html",
+      "summary": "指導中心法定12/30–1/1休；7/28地震舊臨休消息未見復開確認，先不要保證可入。教會事前預約、祭典不可入、室內禁止拍照；聚落街道獨立。",
+      "base": {
+        "status": "unverified",
+        "hours": "教會須預約；中心現況另查"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "指導中心例休；教會須預約",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "指導中心例休；教會須預約",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "指導中心例休；教會須預約",
+          "status": "special"
+        }
+      }
+    },
+    "kmj-aoiaso-shrine": {
+      "url": "https://aoisan.jp/",
+      "summary": "未核R9門禁與授與時刻。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證"
+      }
+    },
+
   // Komatsu/Kanazawa: individual facility audit 2026-12-27.
     "komatsu-kenrokuen": {
       "url": "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/12/61d9901d1a568cd83e68c15229500a75.pdf",
@@ -6466,17 +7476,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       }
     }
   },
-  "kmj-zoo-botanical": {
-    "url": "https://www.ezooko.jp/one_html3/pub/default.aspx?c_id=6",
-    "summary": "1/4 按週一例休，未見特別開園公告。海獅館附近部分園路另受工程影響。",
-    "dates": {
-      "2027-01-04": {
-        "status": "closed",
-        "hours": "週一例休",
-        "note": "未見當日特別開園公告"
-      }
-    }
-  },
   "koj-city-art-museum": {
     "url": "https://www.city.kagoshima.lg.jp/artmuseum/about.html",
     "summary": "1/4 按週一例休，未見特別開館公告。",
@@ -6513,15 +7512,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       }
     }
   },
-  "kmj-aso-nakadake-crater": {
-    "url": "https://aso-volcano.jp/info/index.cgi",
-    "summary": "截至 12/27：中岳第一火口約 1 公里範圍管制（警戒 2 級）。並非整個阿蘇封閉；跨年出發前再查。",
-    "base": {
-      "status": "unverified",
-      "hours": "跨年通行未確認",
-      "accessWarning": "截至 2026/12/27，噴火警戒 2 級：中岳第一火口約 1 公里範圍禁止進入。只限火口周邊；跨年出發前再查。"
-    }
-  },
   "oit-kuju-ski-resort": {
     "url": "https://www.kujyuski.co.jp/media-contents/165",
     "summary": "12/26官方公告：12/29–31 08:30–17:30；1/1–3 08:30–20:00（夜滑），假日費率；1/4–5不在公告內。12/27道路普通輪胎不能通行，須冬胎或金屬防滑鏈（當日路況，出發前再確認）。",
@@ -6543,14 +7533,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "hours": "車輛禁行；行人可通行"
     }
   },
-  "kmj-aeon-mall-kumamoto": {
-    "url": "https://kumamoto.aeonmall.jp/",
-    "summary": "營運方目前公布暫停營業（嘉島湯元水春除外），重開日待公布。跨年不應視為已確定開放。",
-    "base": {
-      "status": "unverified",
-      "hours": "暫停營業；重開日未定"
-    }
-  },
   "koj-chiringashima": {
     "url": "https://www.ibusuki.or.jp/tourism/view/chiringashima/",
     "summary": "跨年不在沙洲步行渡島季節；海岸觀景不受此說法影響。",
@@ -6566,42 +7548,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "status": "special",
       "hours": "御門口後禁止進入",
       "accessWarning": "工程預定至 2027/1/5（含當日），御門口之後禁止進入。出發前再查有否延長。"
-    }
-  },
-  "kumamoto-kato-shrine": {
-    "url": "https://www.kato-jinja.or.jp/%e4%bb%a4%e5%92%8c9%e5%b9%b4-%e5%88%9d%e8%a9%a3%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/",
-    "summary": "初詣車輛管制：12/31 21:00 至 1/3 21:00，神社至監物台樹木園、埋門下禁車。1/4 起車輛只可由京町方向進入；參拜時間另查。",
-    "dates": {
-      "2026-12-31": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "21:00 起車輛管制"
-      },
-      "2027-01-01": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "初詣車輛管制"
-      },
-      "2027-01-02": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "初詣車輛管制"
-      },
-      "2027-01-03": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "車輛管制至 21:00"
-      },
-      "2027-01-04": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "車輛只可從京町方向進入"
-      },
-      "2027-01-05": {
-        "status": "unverified",
-        "hours": "參拜時間待確認",
-        "note": "車輛只可從京町方向進入"
-      }
     }
   },
   "koj-ogawa-falls": {
@@ -6681,38 +7627,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       }
     }
   },
-  "kmj-izumi-shrine": {
-    "url": "https://www.suizenji.or.jp/news/detail/newyear-prayer-info-2026/",
-    "summary": "以下為授與所。1/1–3 祈願另為 09:00–16:00；1/4–5 不接一般祈願。",
-    "dates": {
-      "2026-12-31": {
-        "status": "special",
-        "hours": "授與所 08:30–17:00、23:00 重開"
-      },
-      "2027-01-01": {
-        "status": "special",
-        "hours": "授與所 00:00–18:00"
-      },
-      "2027-01-02": {
-        "status": "special",
-        "hours": "授與所 08:00–17:00"
-      },
-      "2027-01-03": {
-        "status": "special",
-        "hours": "授與所 08:00–17:00"
-      },
-      "2027-01-04": {
-        "status": "open",
-        "hours": "授與所 08:30–17:00",
-        "note": "不接一般祈願"
-      },
-      "2027-01-05": {
-        "status": "open",
-        "hours": "授與所 08:30–17:00",
-        "note": "不接一般祈願"
-      }
-    }
-  },
   "koj-kirishima-jingu": {
     "url": "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
     "summary": "授與所 1/2–3 07:00 開始，1/4–5 至 17:30；參拜與祈願時段另計。",
@@ -6734,30 +7648,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "2027-01-05": {
         "status": "open",
         "hours": "授與所至 17:30"
-      }
-    }
-  },
-  "kmj-aso-farm-land": {
-    "url": "https://asofarmland.co.jp/price",
-    "summary": "年末年始部分日遊設施及大阿蘇餐廳暫停；不等於全園關閉，按各設施官網公告。",
-    "base": {
-      "status": "unverified",
-      "hours": "各日遊設施時間不同"
-    }
-  },
-  "kmj-bic-camera-kumamoto": {
-    "url": "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html",
-    "summary": "分店跨年表列除夕及元旦 19:00 關門。",
-    "dates": {
-      "2026-12-31": {
-        "status": "short",
-        "hours": "至 19:00",
-        "note": "開門時間依分店公告"
-      },
-      "2027-01-01": {
-        "status": "short",
-        "hours": "至 19:00",
-        "note": "開門時間依分店公告"
       }
     }
   },
