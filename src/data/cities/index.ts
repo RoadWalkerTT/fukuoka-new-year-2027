@@ -71,6 +71,798 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Komatsu/Kanazawa: individual facility audit 2026-12-27.
+    "komatsu-kenrokuen": {
+      "url": "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/12/61d9901d1a568cd83e68c15229500a75.pdf",
+      "summary": "12/31–1/3免費；12/31 08:00終夜至1/1 08:00，僅園路照明、無雪吊點燈，櫻岡口及上坂口封閉。時雨亭12/29–1/3休，1/4 09:30–16:30初釜，1/5通常09–16:30。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:00–17:00",
+          "status": "open",
+          "note": "時雨亭休"
+        },
+        "2026-12-30": {
+          "hours": "08:00–17:00",
+          "status": "open",
+          "note": "時雨亭休"
+        },
+        "2026-12-31": {
+          "hours": "08:00–通宵免費開園",
+          "status": "special",
+          "note": "僅園路照明、無裝飾點燈；櫻岡口及上坂口封閉，時雨亭休"
+        },
+        "2027-01-01": {
+          "hours": "00:00–17:00 免費",
+          "status": "special",
+          "note": "到08:00終夜開園接日間；時雨亭休"
+        },
+        "2027-01-02": {
+          "hours": "08:00–17:00 免費",
+          "status": "special",
+          "note": "時雨亭休"
+        },
+        "2027-01-03": {
+          "hours": "08:00–17:00 免費",
+          "status": "special",
+          "note": "時雨亭休"
+        }
+      }
+    },
+    "komatsu-forus": {
+      "url": "https://www.forus.co.jp/kanazawa/news-event/contents/243431",
+      "summary": "1–5F 12/31 10–18、1/1 10–19、其他日10–20；餐廳12/31 11–19，1/1 11–20；7F戲院08–23:30視電影。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short",
+          "note": "1–5樓；6樓餐廳11–19；戲院08–23:30視電影"
+        },
+        "2027-01-01": {
+          "hours": "10:00–19:00",
+          "status": "hatsuuri",
+          "note": "1–5樓；6–7樓餐廳11–20；戲院08–23:30視電影"
+        }
+      }
+    },
+    "komatsu-daiwa-hyakubangai": {
+      "url": "https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php",
+      "summary": "兩不同地點。大和12/31 B1 09–18、1–8F 10–17，1/1全閉，1/2–3 10–19。百番街12/31 Rinto10–18、あんと08:30–18、あんと西各店正常；1/1大部分休，Starbucks、白山そば、Soup Stock等例外，1/2起一般。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "大和B1 09:00–18:00／1–8F 10:00–17:00",
+          "status": "short",
+          "note": "百番街Rinto10–18、あんと08:30–18、あんと西各店"
+        },
+        "2027-01-01": {
+          "hours": "大和休／百番街部分營業",
+          "status": "special",
+          "note": "Starbucks、白山そば、Soup Stock等百番街例外"
+        },
+        "2027-01-02": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "大和10:00–19:00／百番街各店",
+          "status": "open"
+        }
+      }
+    },
+    "komatsu-aeon": {
+      "url": "https://shinkomatsu.aeonmall.jp/news/mallnews/a12886b8-724a-4eda-acc9-14249082132c",
+      "summary": "12/31專門10–20，1/1 09–21，其他通常10–21，飲食與服務約束個別，超市另。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–20:00",
+          "status": "short",
+          "note": "專門店，飲食及超市另計"
+        },
+        "2027-01-01": {
+          "hours": "09:00–21:00",
+          "status": "hatsuuri",
+          "note": "專門店，飲食及超市另計"
+        }
+      }
+    },
+    "komatsu-21museum": {
+      "url": "https://www.kanazawa21.jp/data_list.php?d=517&g=61",
+      "summary": "12/29–1/1完全休；1/2–3展區10–17（售票16:30）、交流09–18、商店10–17:30、圖書/兒童/市民畫廊等休；泳池地下需展票＋當日排隊，地上雨天關。1/4展區週一休、交流一般09–22；1/5一般展區10–18。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "完全閉館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "完全閉館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "完全閉館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "完全閉館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "展區10:00–17:00",
+          "status": "special",
+          "note": "交流09–18，商店10–17:30；最後售票16:30；泳池地下需展票＋當日排隊，地上雨天關"
+        },
+        "2027-01-03": {
+          "hours": "展區10:00–17:00",
+          "status": "special",
+          "note": "交流09–18，商店10–17:30；最後售票16:30；泳池地下需展票＋當日排隊，地上雨天關"
+        },
+        "2027-01-04": {
+          "hours": "展區休／交流區09:00–22:00",
+          "status": "special",
+          "note": "週一展區休，交流區一般開放"
+        },
+        "2027-01-05": {
+          "hours": "展區10:00–18:00",
+          "status": "open"
+        }
+      }
+    },
+    "komatsu-oyama-shrine": {
+      "url": "https://www.oyama-jinja.or.jp/news/",
+      "summary": "拝殿1/1 00–21、1/2–3 06–21、1/4+06–20；授與1/1 00–19、1/2–6 08–18、1/7+09–17；12/20–1/15預寫御朱印，1/4–6僅團體祈禱。12/29–31特別門鐘未證。",
+      "dates": {
+        "2027-01-01": {
+          "hours": "拝殿00:00–21:00",
+          "status": "special",
+          "note": "授與00–19"
+        },
+        "2027-01-02": {
+          "hours": "拝殿06:00–21:00",
+          "status": "special",
+          "note": "授與08–18"
+        },
+        "2027-01-03": {
+          "hours": "拝殿06:00–21:00",
+          "status": "special",
+          "note": "授與08–18"
+        },
+        "2027-01-04": {
+          "hours": "拝殿06:00–20:00",
+          "status": "special",
+          "note": "授與08–18；只接受團體祈禱"
+        },
+        "2027-01-05": {
+          "hours": "拝殿06:00–20:00",
+          "status": "special",
+          "note": "授與08–18；只接受團體祈禱"
+        }
+      }
+    },
+    "kmq-kanazawa-mza": {
+      "url": "https://www.kmza.jp/post-19393/",
+      "summary": "12/31 10–17:30，地下一般餐廳11起；1/1主館閉但1F Starbucks09–18；1/2初賣10開，B1–3 10–19:30、4–9 10–18:30、餐廳11–21。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–17:30",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "主館休／Starbucks09:00–18:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "B1–3F 10:00–19:30／4–9F 10:00–18:30",
+          "status": "hatsuuri",
+          "note": "餐廳11–21、書店10–21、Starbucks07–22"
+        }
+      }
+    },
+    "kmq-korinbo-tokyu": {
+      "url": "https://www.clasoplace-korinbo.com/event/detail/261218.html",
+      "summary": "舊東急2025/2/28結束，新同址CLASO PLACE香林坊已營運；12/31 10–18，1/1閉，1/2正常10–20；個別店不同。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休業",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmq-katamachi-kirara": {
+      "url": "https://katamachi-kirara.com/information/",
+      "summary": "官方一般元日休，其餘通常10–20，12/31特別鐘未查到；各店差異。"
+    },
+    "kmq-tatemachi-street": {
+      "url": "https://www.tatemachi.com/",
+      "summary": "獨立商店、公共街道非商場，未見2027整街鐘。"
+    },
+    "kmq-tsuzumimon-plaza": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_10050.html",
+      "summary": "鼓門外部一般日落–00照明，當期特別未證；駅觀光案內12/30 08:30–20，12/31 08:30–19，1/1 09–17，1/2通常。不是站開關鐘。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "戶外廣場，鼓門一般日落–00點燈；案內所另外"
+      }
+    },
+    "kmq-crossgate-kanazawa": {
+      "url": "https://ore-sc.jp/crossgate-kanazawa/event_news/detail/nenmatsunenshi2027",
+      "summary": "12/31、1/1–3逐店表；1/1 Komeda、菓ふぇMURAKAMI等閉，Starbucks、あまつぼ通常，のとめぐり11–14:30+17–21、Bistro11–17；2F通常11–23，不是全館10–20。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "1F10:00–20:00／2F11:00–23:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "1F10:00–20:00／2F11:00–23:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "各店特別時刻",
+          "status": "special",
+          "note": "Komeda07–17、MURAKAMI10–17；部分店休"
+        },
+        "2027-01-01": {
+          "hours": "部分店休，個別營業",
+          "status": "special",
+          "note": "Komeda及MURAKAMI休，Starbucks/あまつぼ通常；のとめぐり11–14:30及17–21"
+        },
+        "2027-01-02": {
+          "hours": "個別店營業",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "個別店營業",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "1F10:00–20:00／2F11:00–23:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "1F10:00–20:00／2F11:00–23:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmq-omicho-market": {
+      "url": "https://ohmicho-ichiba.com/ohmicho/10892/",
+      "summary": "12/31生鮮早晨起售完即閉，餐廳多只午市；いちば館B1/2F 17閉；1/1 ~20店、1/2 ~40、1/3–4 ~60，1/5生鮮初競+市場首賣11時新春餅つき，非全店09–17。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "各店通常時刻",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "各店通常時刻",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "早朝起，售罄逐店閉",
+          "status": "short",
+          "note": "いちば館B1/2F17閉；餐飲多午市"
+        },
+        "2027-01-01": {
+          "hours": "約20店營業",
+          "status": "special",
+          "note": "主要餐廳；各店時間"
+        },
+        "2027-01-02": {
+          "hours": "約40店營業",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "約60店營業",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "約60店營業",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "市場初賣，各店時間",
+          "status": "hatsuuri",
+          "note": "11:00新春餅つき"
+        }
+      }
+    },
+    "kmq-higashi-chaya": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/article/detail_486.html",
+      "summary": "公共歷史街道，各店不同；志摩年中、懐華樓12/29及1/5–8休，不可整街統一。保存區禁止食べ歩き。"
+    },
+    "kmq-kazuemachi-chaya": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_52358.html",
+      "summary": "公共河畔街道、獨立店，不套用東茶屋街鐘，未有統一假期時間。"
+    },
+    "kmq-nishi-chaya": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/everyone/spot/detail_10199.html",
+      "summary": "公共街道、店家自營，西檢番一般不公開，資料館另查。"
+    },
+    "kmq-nagamachi-samurai": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/articleDetail/0000/1895/1895_1_file.pdf",
+      "summary": "街道可看土塀こも掛け；野村家1/1–2閉，千田庭園12/31–1/5閉，前田土佐守資料館12/21–4/28施工。"
+    },
+    "kmq-nomura-house": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/article/detail_486.html",
+      "summary": "1/1–2閉，其他08:30–16:30最後16，12/26–27前期閉。"
+    },
+    "kmq-kanazawa-castle": {
+      "url": "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/12/61d9901d1a568cd83e68c15229500a75.pdf",
+      "summary": "12/29–1/2公園08–21、12/31終夜至1/1 08後續白天；點燈日落–21非整夜，付費/室內09–16:30最後16；玉泉庵12/29–1/3閉，1/4初釜。1/3–5公園08–17。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:00–21:00",
+          "status": "special",
+          "note": "日落–21點燈，室內09–16:30，玉泉庵休"
+        },
+        "2026-12-30": {
+          "hours": "08:00–21:00",
+          "status": "special",
+          "note": "日落–21點燈，室內09–16:30，玉泉庵休"
+        },
+        "2026-12-31": {
+          "hours": "08:00–通宵開園",
+          "status": "special",
+          "note": "日落–21點燈，其後非通宵點燈；玉泉庵休"
+        },
+        "2027-01-01": {
+          "hours": "00:00–21:00",
+          "status": "special",
+          "note": "日落–21點燈；玉泉庵休"
+        },
+        "2027-01-02": {
+          "hours": "08:00–21:00",
+          "status": "special",
+          "note": "日落–21點燈；玉泉庵休"
+        },
+        "2027-01-03": {
+          "hours": "08:00–17:00",
+          "status": "open",
+          "note": "玉泉庵休"
+        }
+      }
+    },
+    "kmq-myoryuji-ninja": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/articleDetail/0000/1895/1895_1_file.pdf",
+      "summary": "1/1–2堂內閉，其餘09–16（時段預約），寺院參拜與導覽有別；先確認電話預約。"
+    },
+    "kmq-dt-suzuki-museum": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/articleDetail/0000/1895/1895_1_file.pdf",
+      "summary": "12/28–1/4閉，1/5普通09:30–17。"
+    },
+    "kmq-ishikawa-art-museum": {
+      "url": "https://www.ishibi.pref.ishikawa.jp/guide/hours/",
+      "summary": "12/29–1/3展室休、1/4–5 09:30–17:30入室至17；咖啡廳12/28–1/3 10–16，商店12/28–31 10–16，1/1–3閉。"
+    },
+    "kmq-national-crafts-museum": {
+      "url": "https://www.momat.go.jp/craft-museum/exhibitions/573",
+      "summary": "12/29–1/1閉、1/2–3 09:30–17:30、1/4週一閉、1/5通常。"
+    },
+    "kmq-ishikawa-history-museum": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/articleDetail/0000/1895/1895_1_file.pdf",
+      "summary": "12/28–1/3閉，1/4–5通常09–17。"
+    },
+    "kmq-ishikawa-library": {
+      "url": "https://www.library.pref.ishikawa.lg.jp/category/guidance/8314.html",
+      "summary": "12/21–1/25長期系統更新全館閉，八日均不可進。"
+    },
+    "kmq-kanazawa-bungeikan": {
+      "url": "https://www.kanazawa-museum.jp/bungei/",
+      "summary": "12/29–1/3閉、1/4 10–18、1/5週二閉。"
+    },
+    "kmq-kanazawa-noh-museum": {
+      "url": "https://www.kanazawa-noh-museum.gr.jp/event/6958",
+      "summary": "12/28–1/1、1/3–4閉；1/2展區免費10–17而非18，15:00御松囃子預約已滿（12/22），開演前10分鐘有餘位才現場，可能站立，不保證。1/5 10–18。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "展區10:00–17:00 免費",
+          "status": "special",
+          "note": "15:00御松囃子預約已滿；開演前10分鐘僅餘位才現場，可能站立"
+        },
+        "2027-01-03": {
+          "hours": "年始休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "週一休館日",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "10:00–18:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmq-kenrokuen-chaya-street": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/article/detail_486.html",
+      "summary": "市旅遊茶店群2026–27照常，個別店鐘未證；茶店群≠時雨亭（閉12/29–1/3）。"
+    },
+    "kmq-kanazawa-shrine": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/article/detail_311.html",
+      "summary": "2027事件12/31 23迎火、1/1–3昆布茶/限量授與，門及授與鐘未證。"
+    },
+    "kmq-ishiura-shrine": {
+      "url": "https://ishiura.jp/index_news.php",
+      "summary": "官方舊年資訊非2027；例行祭事有記載，但當年門/授與時間未知。"
+    },
+    "kmq-utasu-shrine": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_10018.html",
+      "summary": "一般參拜資料，Jan11左義長超出範圍；無當年初詣精確鐘。"
+    },
+    "kmq-kuboichi-otsurugigu": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_10095.html",
+      "summary": "一般寺社與暗がり坂散策；當年門、授與未證。"
+    },
+    "kmq-hakuichi-higashiyama": {
+      "url": "https://kanazawa.hakuichi.co.jp/shop/higashiyama.php",
+      "summary": "官方一般商店09–18、咖啡09–17，官網兩處對Jan1（一個年中無休、一個元日休）矛盾；當年班未證，不承諾Jan1。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "一般商店09–18、咖啡09–17；兩官方頁元旦休/無休互異，當年未確認"
+      }
+    },
+    "kmq-kaikaro": {
+      "url": "https://www.kaikaro.jp/2791/",
+      "summary": "12/29閉、12/30–1/4 10–17最後16:30；1/5–8閉（原至1/7不足一天）。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末休業日",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2026-12-31": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2027-01-01": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2027-01-02": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2027-01-03": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2027-01-04": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "建物最後入館16:30"
+        },
+        "2027-01-05": {
+          "hours": "休業至1/8",
+          "status": "closed"
+        }
+      }
+    },
+    "kmq-ochaya-shima": {
+      "url": "https://www.kanazawa-kankoukyoukai.or.jp/lsc/upfile/articleDetail/0000/1895/1895_1_file.pdf",
+      "summary": "全年開不等於每日同鐘：12/31 09:30–16，1/1 10–16，其他冬09:30–17。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "09:30–16:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "10:00–16:00",
+          "status": "short"
+        }
+      }
+    },
+    "kmq-donki-kanazawa": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=406",
+      "summary": "官方無單純金澤店；原09–翌02對應金澤森本（南森本町二11-1、森本站步行13分）非南大通，改確切分店，假期鐘未知。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "金澤森本店一般09–翌02；當年特別鐘未確認"
+      }
+    },
+    "kmq-mega-donki-lapark": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=200",
+      "summary": "西泉4-11一般08–24，未見當年新春特別時表。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "西泉Lapark一般08–24；當年特別鐘未確認"
+      }
+    },
+    "kmq-100manvolt-kanazawa": {
+      "url": "https://search.edion.com/e_store/spot/detail?code=0000020120",
+      "summary": "2025品牌改EDION金澤本店，野野市市野代2-11，12/29–30 10–20，12/31 10–18，1/1閉，1/2–3 10–19，通常10–20。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "元旦休業",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–19:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "status": "short"
+        },
+        "2027-01-04": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "10:00–20:00",
+          "status": "open"
+        }
+      }
+    },
+    "kmq-kanazawa-port-terminal": {
+      "url": "https://www.kanazawa-cruise.jp/news/detail.php?id=1766036498&page=1",
+      "summary": "12/29–1/3閉；1/4–5 09–21，餐廳週一休，活動照明非保證。"
+    },
+    "kmq-yuwaku-onsen": {
+      "url": "https://yuwaku.gr.jp/yu/",
+      "summary": "白鷺の湯一般07–22；舊R7除夕縮時不適用；當年未證，旅館各自。"
+    },
+    "kmq-natadera-temple": {
+      "url": "https://www.komatsuguide.jp/hatumoude2026",
+      "summary": "1/1 00–17免費、祈願00–03、07–16；1/2 08:30–17免費祈禱至16；1/3+09:15–16祈禱至15，12/29–31普通。 祈禱時間並非參拜入場時段。"
+    },
+    "kmq-uhashi-shrine": {
+      "url": "https://www.komatsuguide.jp/hatumoude2026",
+      "summary": "授與所12/31 23→1/1 23；1/2–3 08–23、1/4 08:30–18、1/5 09–17；初詣祈禱宜預約；不是神社門鐘。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "授與23:00起",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "授與00:00–23:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "授與08:00–23:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "授與08:00–23:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "授與08:30–18:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "授與09:00–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "kmq-ataka-sumiyoshi": {
+      "url": "https://www.komatsuguide.jp/hatumoude2026",
+      "summary": "參拜1/1 00–24、1/2–3 07:30–18、1/4+08:30–17；祈願普通08:30–17，具體假期窗口未獨立證。",
+      "dates": {
+        "2027-01-01": {
+          "hours": "參拜00:00–24:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "參拜07:30–18:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "參拜07:30–18:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "參拜08:30–17:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "參拜08:30–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "kmq-aviation-plaza": {
+      "url": "https://komatsu-ccf.com/culture/aviation_plaza/news/detail/?d=S0ksSczLtzUyNjYBAA--",
+      "summary": "12/29–1/3休、1/4 09重開至17，1/5同；原鏈到機場航班錯，修正。"
+    },
+    "kmq-science-hills-komatsu": {
+      "url": "https://science-hills-komatsu.jp/wp/44472/",
+      "summary": "12/26最新：12/28–1/4全休，1/5 10重開至17、付費最後16:30。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "年末年始休館",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "付費最後16:30"
+        }
+      }
+    },
+    "kmq-awazu-onsen": {
+      "url": "https://www.komatsuguide.jp/spot/detail_158.html",
+      "summary": "粟津總湯一般08–22末21:30、週二定休；12/29及1/5是否例外未證，旅館獨立。"
+    },
+    "kmq-yamashiro-kosoyu": {
+      "url": "https://yamashiro-spa.or.jp/wp-content/uploads/2026/12/%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81-%E4%B8%80%E8%A6%A7.pdf",
+      "summary": "12/26–1/4當年表古總湯07–21照常；1/5一般冬07–21。無洗頭設備，與不同總湯分開。"
+    },
+    "kmq-yamanaka-kakusenkei": {
+      "url": "https://www.hot-ishikawa.jp/blog/detail_353.html",
+      "summary": "溪谷戶外步道天候冰雪影響；川床2026/11/30季末，12/1–3/31冬閉，非整溪谷關閉。溫泉菊之湯另計。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "戶外溪谷依當日安全；川床冬閉12/1–3/31"
+      }
+    },
+    "kmq-katayamazu-soyu": {
+      "url": "https://www.city.kaga.ishikawa.jp/material/files/group/14/20261208.pdf",
+      "summary": "加賀市當年表年末年始照常，1F06–22，2F咖啡另，奇數日潟女森男，偶數日相反。"
+    },
+    "kmq-yunokuni-no-mori": {
+      "url": "https://yunokuninomori.jp/2026/11/25/%E3%80%90%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91%E3%82%86%E3%81%AE%E3%81%8F%E3%81%AB%E3%81%AE%E6%A3%AE/",
+      "summary": "12/25–1/6 09–16:30，最末入村16，工藝體驗通常15截止部分15:30；個別館/體驗停，1/4音樂盒館閉，吹玻璃停止。"
+    },
+    "kmq-shirayama-hime": {
+      "url": "https://www.shirayama.or.jp/newyear/",
+      "summary": "授與12/29–30 09–16、12/31 09–14:30，元旦～2日00–22（合併表述，勿推定門），1/3 07–18，1/4–5 07:30–17；祈禱12/31 09–14、23開始收新年，1/1 00–19、1/2–3 07–17:30、1/4–5 09–16:30，車祈禱1/7起，12/31 21→1/1 19及1/2–3 09–17交通規制。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "授與09:00–16:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "授與09:00–16:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "授與09:00–14:30",
+          "status": "short",
+          "note": "日間祈禱09–14、新年祈禱23:00起受付"
+        },
+        "2027-01-01": {
+          "hours": "授與00:00起（元旦～2日）",
+          "status": "special",
+          "note": "祈禱00–19；授與至1/2 22:00按官表合併標示，非拝殿時刻"
+        },
+        "2027-01-02": {
+          "hours": "授與至22:00（元旦～2日）",
+          "status": "special",
+          "note": "祈禱07–17:30；非拝殿開放鐘"
+        },
+        "2027-01-03": {
+          "hours": "授與07:00–18:00",
+          "status": "special",
+          "note": "祈禱07–17:30"
+        },
+        "2027-01-04": {
+          "hours": "授與07:30–17:00",
+          "status": "special",
+          "note": "祈禱09–16:30"
+        },
+        "2027-01-05": {
+          "hours": "授與07:30–17:00",
+          "status": "special",
+          "note": "祈禱09–16:30"
+        }
+      }
+    },
+    "kmq-chirihama-driveway": {
+      "url": "https://www.pref.ishikawa.lg.jp/nakanotopublic/chirihama/driveway_info.html",
+      "summary": "海濱行車受當日風浪/潮位規制；官方不預測未來可通。不獨立證實12/27現時狀態（頁面不可取），所有八日需即日查、禁入便改行普通道路。",
+      "base": {
+        "status": "unverified",
+        "hours": "通行狀況即日確認",
+        "note": "海況/潮位可引致全/部分封路；遵從縣公布，不進封閉路段"
+      }
+    },
+
   // Takamatsu: individual venue and transport audit, 2026-12-27.
     "takamatsu-ritsurin": {
       "url": "https://www.pref.kagawa.lg.jp/ritsurin/oshougatsuyotei.html",
@@ -5719,14 +6511,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
         "hours": "露天／包場 10:00–17:00",
         "note": "16:00 截止；小屋及商店 10:00–17:00"
       }
-    }
-  },
-  "kmq-korinbo-tokyu": {
-    "url": "https://www.korinbo-tokyu-square.com/?cd=008715&scd=000253",
-    "summary": "香林坊東急 Square 已於 2025/2/28 終止營業。此紀錄不代表後繼店家。",
-    "base": {
-      "status": "closed",
-      "hours": "已終止營業"
     }
   },
   "kmj-aso-nakadake-crater": {

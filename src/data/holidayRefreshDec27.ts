@@ -4,6 +4,227 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  // Komatsu individual holiday scopes
+    {
+      "city": "komatsu",
+      "id": "kmq-kenrokuen-room",
+      "operator": "石川縣",
+      "route": "兼六園／金澤城",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "ids": [
+        "komatsu-kenrokuen",
+        "kmq-kanazawa-castle"
+      ],
+      "note": {
+        "text": "時雨亭及玉泉庵12/29–1/3休亭；城內付費建築09–16:30，與戶外開園不同。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/12/61d9901d1a568cd83e68c15229500a75.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-kenrokuen-night-audit",
+      "operator": "石川縣",
+      "route": "兼六園除夕",
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "ids": [
+        "komatsu-kenrokuen",
+        "kmq-kanazawa-castle"
+      ],
+      "note": {
+        "text": "兼六園12/31終夜至1/1 08:00只園路照明、無雪吊點燈；櫻岡口及上坂口封閉；城公園跨年亦終夜但點燈僅日落–21:00。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://shiro-niwa.pref.ishikawa.lg.jp/kanazawa-castle/_wp/wp-content/uploads/2026/12/61d9901d1a568cd83e68c15229500a75.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-museum-pool",
+      "operator": "21世紀美術館",
+      "route": "新春臨時開館",
+      "from": "2027-01-02",
+      "to": "2027-01-03",
+      "ids": [
+        "komatsu-21museum"
+      ],
+      "note": {
+        "text": "展區10:00–17:00售票至16:30；交流09:00–18:00；泳池地下必須指定展票加當日排隊，不是單靠網票；地上雨天關。圖書、兒童、市民畫廊、茶室等閉。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kanazawa21.jp/data_list.php?d=517&g=61"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-daiwa-bangai",
+      "operator": "香林坊大和／百番街",
+      "route": "不同購物地點",
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "ids": [
+        "komatsu-daiwa-hyakubangai"
+      ],
+      "note": {
+        "text": "12/31大和地下09–18、1–8F10–17；百番街Rinto10–18、あんと08:30–18；1/1大和全閉、百番街部分店例外含白山そば、Starbucks。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.100bangai.co.jp/event/detail.php?id=39217"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-noh-booking",
+      "operator": "能樂美術館",
+      "route": "御松囃子",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "ids": [
+        "kmq-kanazawa-noh-museum"
+      ],
+      "note": {
+        "text": "1/2免費展區10–17；15:00御松囃子預約已滿（12/22），開演前10分鐘只可等餘位，可能站立，並非保證入場。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kanazawa-noh-museum.gr.jp/event/6958"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-oyama-prayer",
+      "operator": "尾山神社",
+      "route": "個人祈禱",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "komatsu-oyama-shrine"
+      ],
+      "note": {
+        "text": "1/4–6只接受團體祈禱，個人可另安排普通參拜；御朱印12/20–1/15預寫。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.oyama-jinja.or.jp/news/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-hakusan-road",
+      "operator": "白山比咩神社",
+      "route": "初詣交通",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "kmq-shirayama-hime"
+      ],
+      "note": {
+        "text": "12/31 21:00→1/1 19:00、1/2–3 09:00–17:00交通規制；鶴來接駁及南部車庫收費接駁，車輛祈禱1/7始。勿假定全線通宵。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.shirayama.or.jp/newyear/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-omicho-partial",
+      "operator": "近江町市場",
+      "route": "市場新年",
+      "from": "2027-01-01",
+      "to": "2027-01-04",
+      "ids": [
+        "kmq-omicho-market"
+      ],
+      "note": {
+        "text": "1/1約20、1/2約40、1/3–4約60店預計開，以餐廳為主；各店售罄會早收，生鮮初賣1/5。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://ohmicho-ichiba.com/ohmicho/10892/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-chirihama-live",
+      "operator": "石川縣",
+      "route": "千里濱道路",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kmq-chirihama-driveway"
+      ],
+      "note": {
+        "text": "道路隨風浪潮位管制，全期需當日查看，沒有未來開通保證；不得駛入封閉路段，改普通道路。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.pref.ishikawa.lg.jp/nakanotopublic/chirihama/driveway_info.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-yamanaka-winter",
+      "operator": "石川縣觀光",
+      "route": "鶴仙溪",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "kmq-yamanaka-kakusenkei"
+      ],
+      "note": {
+        "text": "川床12/1–3/31冬季休，不等於溪谷全部關；戶外步道冰雪濕滑，按當日通行安全/規制。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.tabimati.net/recommend/detail_13.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "komatsu",
+      "id": "kmq-airport-hk",
+      "operator": "小松機場",
+      "route": "香港航班",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "note": {
+        "text": "1/1星期五不在香港直航常規週二、四、六班表，下一常規1/2；航空公司實際班次優先，巴士另核。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.komatsuairport.jp/flight/202701_tw.html"
+          }
+        ]
+      }
+    },
+
   // Takamatsu: 2026–27 individual operator notices
     {
       "city": "takamatsu",
