@@ -34,7 +34,7 @@ export const TOKYO_CITY: CityConfig = {
   heroSubtitle: '營業時刻與新春誌',
   heroBannerTag: 'TOKYO 2026–2027 · 1/2 三越伊勢丹 vs 1/3 高島屋雙派初賣',
   heroSummary:
-    '掌握東京 2026–2027 官方驗證重點：高島屋、GINZA SIX 與大丸東京於 1/1、1/2 連休至 1/3 初売り；麻布台之丘商業區 1/1–1/3 休館；伊勢丹新宿與銀座三越維持 1/2 開戰；元旦鎖定晴空塔（08:00 一般開館）、豐洲千客萬來、東京國立博物館（12:00 開館）與明治神宮。',
+    '掌握東京 2026–2027 官方驗證重點：高島屋、GINZA SIX 與大丸東京於 1/1、1/2 連休至 1/3 初売り；麻布台之丘Market 1/1–1/3 休、Borderless仍開；伊勢丹新宿與銀座三越維持 1/2 開戰；元旦鎖定晴空塔（08:00 一般開館）、豐洲千客萬來、東京國立博物館（12:00 開館）與明治神宮。',
   highlightCards: [
     {
       label: '百貨初売り分流',
@@ -59,9 +59,9 @@ export const TOKYO_CITY: CityConfig = {
     badge: '2026–2027 東京關鍵變化',
     title: '東京百貨正式邁入「1/2 與 1/3 雙派分流」時代，SHIBUYA SKY 元旦不設一般入場',
     description:
-      '2026–2027 跨年規劃東京購物切勿沿用舊印象：新宿高島屋、日本橋高島屋與松屋銀座傾向連休 1/1、1/2 兩日，於 1/3 才展開初売り；而澀谷 SHIBUYA SKY 元旦僅限 330 張先到先得初日出票（05:30–08:30，最終入場06:30）入場。善用本頁 8 日矩陣即可零踩雷串聯兩波折扣。',
+      '2026–2027 跨年規劃東京購物切勿沿用舊印象：新宿高島屋、日本橋高島屋與松屋銀座傾向連休 1/1、1/2 兩日，於 1/3 才展開初売り；而澀谷 SHIBUYA SKY 元旦僅限 330 張先到先得初日出票（05:30–08:30，最終入場06:30）入場。善用本頁 8 日矩陣即可較穩妥串聯兩波折扣。',
     bestWindowLabel: 'TOP JAN 1 PICK',
-    bestWindowValue: '東京晴空塔城（08:00 起）＋御殿場 Outlets',
+    bestWindowValue: '東京晴空塔展望台（08:00 起）＋御殿場 Outlets',
     accessLabel: 'KEY WARNING',
     accessValue: '海外旅客進入 SHIBUYA SKY 須攜帶護照正本',
     imageUrl: '/images/dazaifu-shrine.jpg',
@@ -75,9 +75,9 @@ export const TOKYO_CITY: CityConfig = {
       crowdLevel: '極高',
     },
     '2027-01-01': {
-      headline: '多數百貨與麻布台之丘休館；晴空塔、東京國立博物館與豐洲千客萬來開放',
+      headline: '多數百貨與麻布台Market休館；Borderless、晴空塔及東京國立博物館開放',
       strategy:
-        '元旦官方已驗證開放據點包含東京晴空塔（08:00 起）、豐洲千客萬來、哈利波特影城、東京國立博物館（12:00 起）與六本木展望台；SHIBUYA SKY 全館休館（僅限 330 張清晨專票）。',
+        '元旦官方已驗證開放據點包含東京晴空塔（08:00 起）、豐洲千客萬來、哈利波特影城（10:30起）、Borderless（08:30起）、東京國立博物館（12:00 起）與六本木展望台；SHIBUYA SKY 無一般入場（僅限清晨專票）。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
@@ -87,7 +87,7 @@ export const TOKYO_CITY: CityConfig = {
       crowdLevel: '極高',
     },
     '2027-01-03': {
-      headline: '高島屋全店 09:30 壓軸初売り，東京第二波折扣啟動',
+      headline: '高島屋新宿09:30、日本橋本館10:00初売り，東京第二波折扣啟動',
       strategy:
         '新宿與日本橋高島屋本日開門即爆發第二波新年福袋與特賣，全城商業與景點幾乎全面恢復運作。',
       crowdLevel: '極高',
@@ -297,11 +297,11 @@ export const TOKYO_CITY: CityConfig = {
       period: '2027/01/01（五）清晨',
       area: '淺草・晴空塔',
       category: '冬季體驗',
-      timeText: '05:30 – 08:30（專票制）／晴空塔 08:00 一般開館',
+      timeText: '晴空塔05:30–07:30抽選專票；SHIBUYA SKY05:30–08:30先到先得專票',
       location: '東京晴空塔 / 澀谷 SHIBUYA SKY',
       summary: '兩大高空展望台皆於元旦清晨推出限量初日出特別場；一般旅客於 08:00 起即可正常登上晴空塔欣賞元旦富士山晴景。',
       highlights: ['晴空塔 08:00 即開放一般入場與新年特別表演', 'SHIBUYA SKY 元旦僅開 330 張專票，切勿跑空', '元旦清晨關東冬日能見度極佳'],
-      tip: '未抽中初日出專票者，推薦 1/1 08:00 搶頭香登晴空塔，順逛 Solamachi 初売り。',
+      tip: '未取得初日出專票者，推薦 1/1 08:00 搶頭香登晴空塔，順逛 Solamachi 初売り。',
       activeDates: ['2027-01-01'],
       officialUrl: 'https://www.tokyo-skytree.jp/',
     },
@@ -312,10 +312,10 @@ export const TOKYO_CITY: CityConfig = {
       period: '2027/01/02（六）– 2027/01/03（日）',
       area: '新宿・澀谷',
       category: '初売り折扣',
-      timeText: '1/2 10:00（三越伊勢丹）／1/3 09:30（高島屋）',
+      timeText: '1/2 10:00（三越伊勢丹）／1/3 新宿高島屋09:30／日本橋本館10:00',
       location: '新宿・銀座・日本橋・澀谷',
       summary: '善用兩派百貨休館差異，連續兩日無縫接軌搶購不同體系的冬季 3 至 5 折特賣與美食福袋。',
-      highlights: ['1/2 主攻：伊勢丹新宿、銀座三越、澀谷 PARCO', '1/3 主攻：新宿高島屋、日本橋高島屋、松屋銀座', '家電量販店（Bic Camera / Yodobashi）元旦即開賣'],
+      highlights: ['1/2 主攻：伊勢丹新宿、銀座三越（澀谷 PARCO仍休）', '1/3 主攻：新宿高島屋、日本橋高島屋、松屋銀座、澀谷PARCO', '家電量販店（Bic Camera / Yodobashi）元旦即開賣'],
       tip: '1/2 伊勢丹與三越多於 18:00 提早關門，退稅請最遲於 16:45 前排隊。',
       activeDates: ['2027-01-02', '2027-01-03'],
       officialUrl: 'https://www.mistore.jp/',
@@ -342,14 +342,14 @@ export const TOKYO_CITY: CityConfig = {
       route: '成田特快 N’EX / Skyliner / 銀行 ATM',
       period: '2026/12/31 – 2027/01/03',
       frequency: '機場快線照常行駛，務必提早劃位',
-      details: '成田與羽田機場往返市區鐵道跨年正常行駛；日本銀行臨櫃與郵局 12/31–1/3 依法休息，緊急提款請使用 7-Eleven 7-Bank ATM。',
+      details: '成田與羽田機場往返市區鐵道採各營運方假日班表及指定增班，並非機場線通宵；日本銀行臨櫃與郵局 12/31–1/3 依法休息，緊急提款請使用 7-Eleven 7-Bank ATM。',
       warning: '元旦返鄉與出遊潮使新幹線指定席極早售罄，請提前透過 Smart EX 劃位。',
     },
   ],
   presetRoutes: [
     {
       id: 'tokyo-p1',
-      title: '1/1 東京已驗證零踩雷路線',
+      title: '1/1 東京官方時段路線',
       dateKey: '2027-01-01',
       subtitle: '明治神宮初詣＋東京晴空塔＋東京國立博物館＋豐洲千客萬來',
       venueIds: ['tokyo-meiji-jingu', 'tokyo-skytree', 'tyo-tokyo-national-museum', 'tyo-toyosu-senkyaku'],
@@ -358,7 +358,7 @@ export const TOKYO_CITY: CityConfig = {
       id: 'tokyo-p2',
       title: '1/2 三越伊勢丹初売り線',
       dateKey: '2027-01-02',
-      subtitle: '1/2 攻伊勢丹新宿與銀座三越（高島屋・GINZA SIX・大丸請改排 1/3）',
+      subtitle: '1/2 攻伊勢丹新宿與銀座三越；SHIBUYA SKY縮時須核對票面（高島屋・GINZA SIX・大丸請改排 1/3）',
       venueIds: ['tokyo-isetan-shinjuku', 'tokyo-ginza-mitsukoshi', 'tokyo-shibuya-sky'],
     },
   ],

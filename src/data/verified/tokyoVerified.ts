@@ -1,19 +1,17 @@
-import { mkVerified, UV, type VerifiedVenueRecord } from './types'
+import { mkVerified, type VerifiedVenueRecord } from './types'
 
 /**
- * STRICT 2026–2027 VERIFIED REGISTRY: TOKYO (46 / 55 venues verified)
+ * STRICT 2026–2027 VERIFIED REGISTRY: TOKYO — date and facility scoped
  * Weekday sanity check:
  * 2026/12/29 (Tue/火), 12/30 (Wed/水), 12/31 (Thu/木),
  * 2027/01/01 (Fri/金), 01/02 (Sat/土), 01/03 (Sun/日), 01/04 (Mon/月), 01/05 (Tue/火).
  *
- * Omitted (9 venues without explicit 2026–2027 unified official schedules):
- * tokyo-sensoji, tyo-nezu-shrine, tyo-shibuya-109, tyo-miyashita-park,
- * tyo-tokyo-ichibangai, tyo-yodobashi-akiba, tyo-akiba-radio-kaikan,
- * tyo-ameyoko, tyo-takeshita-street.
+ * Rows without applicable dated data retain unknown; street and branch-level general evidence is handled separately.
  */
 export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   // ======================== 商場百貨・OUTLET ========================
   'tokyo-isetan-shinjuku': {
+    officialUrl: "https://www.mistore.jp/store/shinjuku/news_list/news_detail05.html",
     verificationNote:
       '已驗證（mistore.jp 2026–2027 官方公告）：12/31 10:00–17:00（B1 食品與 6F 催物場 09:00–17:00）、1/1 全館休業、1/2 10:00–18:00 初売り',
     floorNotes:
@@ -27,6 +25,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tokyo-ginza-mitsukoshi': {
+    officialUrl: "https://www.mistore.jp/store/ginza/news/news_eigyoujikan.html",
     verificationNote:
       '已驗證（mistore.jp 2026–2027 官方公告）：12/31 全館至 18:00、1/1 店鋪休業日、1/2 10:00–18:00 初売り',
     floorNotes:
@@ -40,34 +39,43 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tokyo-takashimaya-shinjuku': {
-    verificationNote:
-      '已驗證（takashimaya.co.jp 2026–2027 官方公告）：新宿店 12/31 10:00–18:00（B1 09:30 開）、1/1 與 1/2 全館休業、1/3 09:30–18:30 初売り（日本橋店 1/3 為 10:00–19:00）',
-    highlightTag: '1/1 與 1/2 全館連休・新宿 1/3 09:30–18:30 初売り',
-    floorNotes:
-      '新宿高島屋 12/31 B1 食品 09:30–18:00、1F–11F 10:00–18:00，1/3 初売り僅營業至 18:30；日本橋高島屋 S.C. 同樣於 1/1–1/2 全館休館（含東館 Pokémon Center 與 Cafe），1/3 為 10:00–19:00。',
-    schedule: mkVerified({ status: 'open', hours: '10:30–19:30' }, {
-      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '新宿 B1 食品 09:30–18:00；日本橋新館 10:30–18:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館' },
-      '2027-01-02': { status: 'closed', hours: '全館休館', note: '連休兩日・含日本橋東館寶可夢中心' },
-      '2027-01-03': { status: 'hatsuuri', hours: '09:30–18:30', note: '新宿初売り 18:30 閉館；日本橋 10:00–19:00' },
-    }),
+    officialUrl: "https://www.takashimaya.co.jp/shinjuku/info/2_1_20261030132741/",
+    verificationNote: "新宿及日本橋高島屋官方表：1/1–2兩店休，1/3新宿09:30–18:30、日本橋本館10:00–19:00及南館10:30–19:00。",
+    highlightTag: "兩店開門時間不同・1/1–2休",
+    floorNotes: "新宿通常10:30–19:30；日本橋12/29–30本館10:00–19:30、南館10:30–19:30。12/31新宿B1食品09:30開、本館10:00–18:00；日本橋南館10:30–18:00。日本橋官表：https://www.takashimaya.co.jp/nihombashi/departmentstore/businesshours/",
+    insiderTip: "請按實際分店及樓層規劃，不將新宿時段當日本橋時段；獨立商戶如寶可夢中心另計。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "新宿 10:30–19:30", "note": "日本橋本館10:00–19:30，南館10:30–19:30"},
+      "2026-12-30": {"status": "open", "hours": "新宿 10:30–19:30", "note": "日本橋本館10:00–19:30，南館10:30–19:30"},
+      "2026-12-31": {"status": "short", "hours": "新宿 10:00–18:00", "note": "新宿B1 09:30–18:00；日本橋本館10:00–18:00、南館10:30–18:00"},
+      "2027-01-01": {"status": "closed", "hours": "兩店休館"},
+      "2027-01-02": {"status": "closed", "hours": "兩店休館"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "新宿 09:30–18:30", "note": "日本橋本館10:00–19:00、南館10:30–19:00，本館餐廳11:00–21:00"},
+      "2027-01-04": {"status": "open", "hours": "新宿 10:30–19:30", "note": "日本橋本館及南館按其官表"},
+      "2027-01-05": {"status": "open", "hours": "新宿 10:30–19:30", "note": "日本橋本館及南館按其官表"},
+    },
   },
 
   'tyo-ginza-six': {
-    verificationNote:
-      '已驗證（ginza6.tokyo、tsite.jp 與 prtimes.jp 2026–2027 公開公告）：12/31 10:30–18:00、1/1 與 1/2 全館休館、1/3 10:30–20:00 初売り',
-    highlightTag: '1/1 與 1/2 連休兩日・1/3 10:30–20:00 初売り',
-    floorNotes:
-      '1/1 與 1/2 含銀座蔦屋書店全館休館；1/3 商店與咖啡廳 10:30–20:00（比平常提早 30 分鐘閉館），6F 與 13F 餐廳 11:00–22:30。',
-    schedule: mkVerified({ status: 'open', hours: '10:30–20:30' }, {
-      '2026-12-31': { status: 'short', hours: '10:30–18:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館' },
-      '2027-01-02': { status: 'closed', hours: '全館休館', note: '連休兩日・含銀座蔦屋書店' },
-      '2027-01-03': { status: 'hatsuuri', hours: '10:30–20:00', note: '初売り提前閉館；6F 與 13F 餐廳 11:00–22:30' },
-    }),
+    officialUrl: "https://www.ginza6.tokyo/news/detail/info/224396/",
+    verificationNote: "GINZA SIX官方：12/31商店10:30–18:00，1/1–2店休，1/3 10:30–20:00；庭園、三原露台、銀座通道及車場仍通常開放。",
+    highlightTag: "1/1–2商店休・屋頂花園仍開",
+    floorNotes: "12/31餐廳11:00–21:00，1/3餐廳11:00–22:30；滑冰場1/1–2休。",
+    insiderTip: "勿將店舖休業當整座建築關閉。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "10:30–20:30", "note": "商店通常"},
+      "2026-12-30": {"status": "open", "hours": "10:30–20:30", "note": "商店通常"},
+      "2026-12-31": {"status": "short", "hours": "10:30–18:00", "note": "餐廳11:00–21:00"},
+      "2027-01-01": {"status": "closed", "hours": "商店休業", "note": "屋頂花園、露台、通道及車場仍通常開；滑冰場休"},
+      "2027-01-02": {"status": "closed", "hours": "商店休業", "note": "屋頂花園、露台、通道及車場仍通常開；滑冰場休"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "10:30–20:00", "note": "餐廳11:00–22:30"},
+      "2027-01-04": {"status": "open", "hours": "10:30–20:30", "note": "商店通常"},
+      "2027-01-05": {"status": "open", "hours": "10:30–20:30", "note": "商店通常"},
+    },
   },
 
   'tyo-matsuya-ginza': {
+    officialUrl: "https://www.matsuyaginza.com/jp/ginza/notice/hatsuuri-20261226",
     verificationNote:
       '已驗證（matsuyaginza.com 與 prtimes.jp 2026–2027 官方公告）：12/29–30 10:30–20:00、12/31 10:00–18:00、1/1 與 1/2 全館休業、1/3 10:00–19:00 初売り',
     highlightTag: '1/1 與 1/2 連休兩日・1/3 10:00–19:00 招福袋初売り',
@@ -84,6 +92,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-daimaru-tokyo': {
+    officialUrl: "https://www.daimaru.co.jp/tokyo/news/15240.html",
     verificationNote:
       '已驗證（daimaru.co.jp 2026–2027 官方公告）：12/31 10:00–18:00（12–13F 餐廳 11:00–18:00）、1/1 與 1/2 全館休業、1/3 09:30–20:00 初売り',
     highlightTag: '1/1 與 1/2 全館休館・1/3 09:30 提早開門初売り',
@@ -98,6 +107,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-nihombashi-mitsukoshi': {
+    officialUrl: "https://www.mistore.jp/store/nihombashi/news/news_detail01.html",
     verificationNote:
       '已驗證（mistore.jp 2026–2027 官方公告）：12/31 10:00–17:00（地下階與本館 1F 大歲之市 09:30 開）、1/1 店鋪休業日、1/2 10:00–18:00 初売り',
     highlightTag: '12/31 17:00 閉館・1/1 休館・1/2 10:00–18:00 初売り',
@@ -112,20 +122,25 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-coredo-muromachi': {
-    verificationNote:
-      '已驗證（mitsui-shopping-park.com 2026–2027 官方公告）：12/31 餐飲僅 11:00–15:00／物販 10:00–18:00、1/1 全館休館、1/2–1/3 物販 10:00–20:00／餐飲 11:00–21:00',
-    highlightTag: '12/31 餐飲 15:00 即打烊・1/1 休館・1/2 開跑',
-    floorNotes:
-      '通常平日物販 11:00–20:00（假日 10:00 開）、餐飲 11:00–23:00；12/31 餐飲大幅縮短為 11:00–15:00；1/1 全館休館（TOHO 影城日本橋、Starbucks 08:00–19:00、水戲庵等極少數例外）。',
-    schedule: mkVerified({ status: 'open', hours: '11:00–20:00', note: '餐飲 11:00–23:00' }, {
-      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '餐飲僅 11:00–15:00 提前打烊' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: 'TOHO 影城、Starbucks、水戲庵等極少數例外' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '餐飲縮短至 11:00–21:00' },
-      '2027-01-03': { status: 'hatsuuri', hours: '10:00–20:00', note: '餐飲縮短至 11:00–21:00' },
-    }),
+    officialUrl: "https://mitsui-shopping-park.com/urban/muromachi/information/index.html",
+    verificationNote: "官方：12/29物販11:00–20:00，12/30物販10:00–20:00；12/31物販10:00–18:00、餐11:00–15:00；1/1原則休但指定店開，1/2–3物販10:00–20:00。",
+    highlightTag: "除夕餐飲15:00關・元旦指定店例外",
+    floorNotes: "1/1 TOHO Cinema日本橋、VINOSITY maxime、水戯庵開；餐廳與COREDO室町2 B1另計。",
+    insiderTip: "1/2–3餐飲11:00–21:00，1/4一般。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "11:00–20:00", "note": "餐廳一般11:00–23:00"},
+      "2026-12-30": {"status": "special", "hours": "10:00–20:00", "note": "餐飲11:00–23:00"},
+      "2026-12-31": {"status": "short", "hours": "10:00–18:00", "note": "餐飲11:00–15:00"},
+      "2027-01-01": {"status": "closed", "hours": "主體休館", "note": "TOHO影城、VINOSITY maxime、水戯庵例外"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "10:00–20:00", "note": "餐飲11:00–21:00"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "10:00–20:00", "note": "餐飲11:00–21:00"},
+      "2027-01-04": {"status": "open", "hours": "11:00–20:00", "note": "餐廳一般11:00–23:00"},
+      "2027-01-05": {"status": "open", "hours": "11:00–20:00", "note": "餐廳一般11:00–23:00"},
+    },
   },
 
   'tyo-kitte-marunouchi': {
+    officialUrl: "https://marunouchi.jp-kitte.jp/gb/item_eventnews.jsp?id=291",
     verificationNote:
       '已驗證（jp-kitte.jp 2026–2027 官方公告）：1/1 全館休館（僅 Lawson 與部分咖啡店早朝例外），12/31 與 1/2–1/3 縮短／變更營業（各店時刻見官網表）',
     highlightTag: '1/1 全館休館・12/31 與 1/2–1/3 各店變更營業',
@@ -140,6 +155,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-tokyo-midtown': {
+    officialUrl: "https://www.tokyo-midtown.com/jp/news/8259/",
     verificationNote:
       '已驗證（tokyo-midtown.com 2026–2027 官方公告）：12/30 與 1/2–1/3 商店 11:00–19:00（餐廳至 20:00）、12/31 商店 11:00–18:00、1/1 全館休館、1/4 恢復通常營業',
     highlightTag: '1/1 全館休館（含溜冰場）・12/30–1/3 縮短營業',
@@ -155,6 +171,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-shibuya-parco': {
+    officialUrl: "https://shibuya.parco.jp/pnews/detail/?id=39457",
     verificationNote:
       '已驗證（parco.jp 與 prtimes.jp 2026–2027 官方公告）：12/31 物販 11:00–18:00（6F 10:00 開）、1/1 與 1/2 全館休館、1/3 10:00–21:00 初売り與 GRAND BAZAR 開跑',
     highlightTag: '重大注意：1/1 與 1/2 連休兩日・1/3 10:00 初売り',
@@ -171,6 +188,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-shibuya-hikarie': {
+    officialUrl: "https://www.tokyu-dept.co.jp/season/nenmatsunenshi/index.html",
     verificationNote:
       '已驗證（tokyu-dept.co.jp 2026–2027 官方公告）：ShinQs 12/30 11:00–20:00、12/31 11:00–18:00（B2–B3 食品 10:00–18:30）、1/1 全館休業、1/2 10:00–19:00 初売り',
     highlightTag: '1/1 全館休館・1/2 10:00–19:00 初売り',
@@ -186,70 +204,79 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-lumine-est': {
-    verificationNote:
-      '已驗證（lumine.jp 官方公告與 marimocraft.co.jp 館內專櫃 2026–2027 公告）：12/31 11:00–18:00、1/1 全館休館、1/2 10:30–21:00 初売り',
-    highlightTag: '12/31 18:00 閉館・1/1 休館・1/2 10:30 初売り',
-    floorNotes:
-      '通常平日 11:00–21:00、週末與假日 10:30–21:00；12/31 全館多數商店縮短至 11:00–18:00；1/1 全館休館（含 i LUMINE 店鋪取貨服務停止）；個別餐廳時段依官網。',
-    schedule: mkVerified({ status: 'open', hours: '11:00–21:00', note: '平日通常時段' }, {
-      '2026-12-31': { status: 'short', hours: '11:00–18:00', note: '大晦日縮短營業' },
-      '2027-01-01': { status: 'closed', hours: '全館休館' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:30–21:00', note: '初売り・週末通常時段' },
-      '2027-01-03': { status: 'hatsuuri', hours: '10:30–21:00', note: '週日通常時段' },
-    }),
+    officialUrl: "https://www.lumine.ne.jp/pdf/lumine-est_2026-2027-business-hours.pdf",
+    verificationNote: "LUMINE EST官方PDF：12/30 11:00–21:00、12/31 11:00–18:00、1/1休、1/2–3 10:30–21:00。",
+    highlightTag: "元旦主體休館（指定店例外）",
+    floorNotes: "1/1 Fruit Couture Takano 11:00–16:00營業；餐廳12/30及1/2–3 11:00–22:00，12/31 11:00–18:00。",
+    insiderTip: "指定店時間與館體不同。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "11:00–21:00", "note": "一般平日時段"},
+      "2026-12-30": {"status": "open", "hours": "11:00–21:00", "note": "一般平日時段"},
+      "2026-12-31": {"status": "short", "hours": "11:00–18:00"},
+      "2027-01-01": {"status": "closed", "hours": "主體休館", "note": "Fruit Couture Takano 11:00–16:00例外"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "10:30–21:00", "note": "餐廳11:00–22:00"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "10:30–21:00", "note": "餐廳11:00–22:00"},
+      "2027-01-04": {"status": "open", "hours": "11:00–21:00", "note": "一般平日時段"},
+      "2027-01-05": {"status": "open", "hours": "11:00–21:00", "note": "一般平日時段"},
+    },
   },
 
   'tyo-newoman-shinjuku': {
-    verificationNote:
-      '已驗證（lumine.co.jp、lumine.jp、akomeya.jp 與 deandeluca.co.jp 2026–2027 公告）：12/31 縮短營業、1/1 本館全館休館、1/2 初売り開跑（其餘確切各區時刻待官網完整公告）',
-    highlightTag: '1/1 本館全館休館・1/2 初売り開跑',
-    floorNotes:
-      '1/1 本館服飾商場全館休館（車站內外與美食街少數餐飲個別營業）；12/31 部分服飾雜貨專櫃至 18:00；1/2 展開「ルミネ・ニュウマン エシカーニバル」初売り。',
+    officialUrl: "https://www.lumine.ne.jp/pdf/newoman-shinjuku_2026-2027-business-hours.pdf",
+    verificationNote: "NEWoMan官方按日分區表；1/1本館1–4F休，但2F站內食品甜品9–16營業。",
+    highlightTag: "1/1本館休・站內部分餐飲營業",
+    floorNotes: "12/30本館11:00–20:30；12/31 11:00–18:00；1/2 10:30–20:30；1/3 10:30–20:00。1/1站內Food Hall沢村07:00–18:00，NewDays06:30–22:00。",
+    insiderTip: "餐廳、站內及站外商戶按官PDF。",
     schedule: {
-      '2026-12-29': UV('當日確切時刻尚未公布，請核對官網'),
-      '2026-12-30': UV('當日確切時刻尚未公布，請核對官網'),
-      '2026-12-31': { status: 'short', hours: '縮短營業', note: '部分專櫃至 18:00，各區域確切時刻請核對官網' },
-      '2027-01-01': { status: 'closed', hours: '本館全館休館', note: '部分車站內外與美食街餐飲除外' },
-      '2027-01-02': { status: 'hatsuuri', hours: '初売り開跑', note: '各區域確切閉館時刻請核對官網' },
-      '2027-01-03': UV('當日確切時刻尚未公布，請核對官網'),
-      '2027-01-04': UV('當日確切時刻尚未公布，請核對官網'),
-      '2027-01-05': UV('當日確切時刻尚未公布，請核對官網'),
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "當日確切時刻未確認，請核對官網"},
+      "2026-12-30": {"status": "open", "hours": "本館 11:00–20:30", "note": "站內食品08:00–21:00、甜品09:00–21:00"},
+      "2026-12-31": {"status": "short", "hours": "本館 11:00–18:00", "note": "站內食品08:00–18:00、甜品09:00–18:00"},
+      "2027-01-01": {"status": "closed", "hours": "本館1–4F休", "note": "站內食品／甜品09:00–16:00；沢村07:00–18:00"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "本館 10:30–20:30", "note": "站內食品08:00–21:00、甜品09:00–21:00"},
+      "2027-01-03": {"status": "special", "hours": "本館 10:30–20:00", "note": "站內食品08:00–20:30、甜品09:00–20:30"},
+      "2027-01-04": {"status": "unverified", "hours": "未能驗證", "note": "當日確切時刻未確認，請核對官網"},
+      "2027-01-05": {"status": "unverified", "hours": "未能驗證", "note": "當日確切時刻未確認，請核對官網"},
     },
   },
 
   'tyo-odakyu-shinjuku': {
-    verificationNote:
-      '已驗證（odakyu.jp 與 odakyu-dept.co.jp 2026–2027 官方公告）：1/1 全館休業日、1/2 初売り與夢袋開跑（其餘日全館閉館時刻尚未公布）',
-    highlightTag: '1/1 全館休業・1/2 初売り（其餘時刻待官網）',
-    floorNotes:
-      '官方已明確公告 2027/01/01 為全館休業日、1/2 展開新春檔期「小田急冬トク」與 2027 夢袋實體受理（預購食品福袋 1/2 10:00–15:00 取貨）；12/31 7F 預購年菜取貨 11:00–15:00。',
+    officialUrl: "https://www.odakyu-dept.co.jp/shinjuku/hour_acces/",
+    verificationNote: "新宿小田急官方：12/31與1/2–3至18:00，1/1休，1/4起通常。",
+    highlightTag: "1/1休・1/2–3縮時至18:00",
+    floorNotes: "通常B2–2F 10:00–20:30（週日/假日至20:00），其他樓層各自。12/31 Chanel休，部分店另計。",
+    insiderTip: "以新宿西口HALC營業告為準。",
     schedule: {
-      '2026-12-29': UV('當日確切時刻尚未公布，請核對官網'),
-      '2026-12-30': UV('當日確切時刻尚未公布，請核對官網'),
-      '2026-12-31': UV('全館閉館時刻尚未公布，請核對官網（7F 年菜取貨 11:00–15:00）'),
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: 'odakyu.jp 官方公告休業日' },
-      '2027-01-02': { status: 'hatsuuri', hours: '初売り開跑', note: '預購食品福袋 10:00 起取貨，全館閉館時刻待官網確認' },
-      '2027-01-03': UV('當日確切時刻尚未公布，請核對官網'),
-      '2027-01-04': UV('當日確切時刻尚未公布，請核對官網'),
-      '2027-01-05': UV('當日確切時刻尚未公布，請核對官網'),
+      "2026-12-29": {"status": "open", "hours": "10:00–20:30", "note": "B2–2F通常；其他樓層獨立"},
+      "2026-12-30": {"status": "open", "hours": "10:00–20:30", "note": "B2–2F通常；其他樓層獨立"},
+      "2026-12-31": {"status": "short", "hours": "10:00–18:00", "note": "個別店另計"},
+      "2027-01-01": {"status": "closed", "hours": "休業"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "10:00–18:00"},
+      "2027-01-03": {"status": "short", "hours": "10:00–18:00"},
+      "2027-01-04": {"status": "open", "hours": "10:00–20:30", "note": "B2–2F通常；其他樓層獨立"},
+      "2027-01-05": {"status": "open", "hours": "10:00–20:30", "note": "B2–2F通常；其他樓層獨立"},
     },
   },
 
   'tyo-keio-shinjuku': {
-    verificationNote:
-      '已驗證（keionet.com、digitalpr.jp 與 proguide.co.jp 2026–2027 公開公告）：12/31 09:30–18:00、1/1 店休日、1/2 09:30–18:00 初売り與福袋開賣',
-    highlightTag: '12/31 09:30–18:00・1/1 休館・1/2 09:30–18:00 初売り',
-    floorNotes:
-      '通常基本營業 10:00–20:00（8F 餐廳街 11:00–22:00）；12/31 與 1/2 皆提早至 09:30 開館、18:00 閉館；1/2 起 7F 大催場同步販售各式新春福袋。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '8F 餐廳街 11:00–22:00' }, {
-      '2026-12-31': { status: 'short', hours: '09:30–18:00', note: '提早開門、18:00 閉館' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '店休日' },
-      '2027-01-02': { status: 'hatsuuri', hours: '09:30–18:00', note: '初売り與 7F 大催場福袋開賣' },
-      '2027-01-03': { status: 'hatsuuri', hours: '10:00–20:00', note: '依各樓層通常時段' },
-    }),
+    officialUrl: "https://www.keionet.com/info/shinjuku/hours/",
+    verificationNote: "京王官方：12/31大部分樓層10:00–18:00；B1/MB食品及7F指定年菜09:30開。1/1休；1/2全館09:30–18:00。",
+    highlightTag: "12/31部分09:30開・1/2全館09:30初売り",
+    floorNotes: "平日B1–2F 10:00–20:30、3F以上10:00–20:00，週日B1–2F至20:00。",
+    insiderTip: "12/31不要把食品開店時間當全館。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "10:00–20:00／20:30", "note": "B1–2F至20:30；3F以上至20:00"},
+      "2026-12-30": {"status": "open", "hours": "10:00–20:00／20:30", "note": "B1–2F至20:30；3F以上至20:00"},
+      "2026-12-31": {"status": "short", "hours": "10:00–18:00", "note": "B1/MB食品及7F指定年菜09:30–18:00"},
+      "2027-01-01": {"status": "closed", "hours": "店休"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "09:30–18:00", "note": "全館"},
+      "2027-01-03": {"status": "open", "hours": "10:00–20:00", "note": "週日一般"},
+      "2027-01-04": {"status": "open", "hours": "10:00–20:00／20:30", "note": "B1–2F至20:30；3F以上至20:00"},
+      "2027-01-05": {"status": "open", "hours": "10:00–20:00／20:30", "note": "B1–2F至20:30；3F以上至20:00"},
+    },
   },
 
   'tyo-omotesando-hills': {
+    officialUrl: "https://www.omotesandohills.com/information/opening_hour.html",
     verificationNote:
       '已驗證（omotesandohills.com 2026–2027 官方公告）：12/31 與 1/2–1/3 商店咖啡 11:00–19:00（餐廳至 21:00）、1/1 全館休館、1/4 恢復通常營業',
     highlightTag: '1/1 全館休館・12/31 與 1/2–1/3 19:00 閉館',
@@ -264,6 +291,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-harakado': {
+    officialUrl: "https://www.tokyu-plaza.com/harakado/information/detail/84",
     verificationNote:
       '已驗證（tokyu-plaza.com 2026–2027 官方公告）：12/30 通常營業、12/31 11:00–18:00、1/1 休館日、1/2 起恢復通常營業（11:00–21:00）',
     highlightTag: '12/31 18:00 閉館・1/1 休館・1/2 恢復通常營業',
@@ -277,6 +305,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-seibu-ikebukuro': {
+    officialUrl: "https://www.sogo-seibu.jp/ikebukuro/topics/nenmatsunenshi-2026-2027",
     verificationNote:
       '已驗證（sogo-seibu.jp 2026–2027 官方公告）：12/31 10:00–19:00、1/1 本館與別館全館休業、1/2 10:00–20:00 初売り',
     highlightTag: '12/31 至 19:00・1/1 全館休業・1/2 10:00 初売り',
@@ -291,23 +320,25 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-tobu-ikebukuro': {
-    verificationNote:
-      '已驗證（tobu-dept.jp 2026–2027 官方公告）：12/31 10:00–18:00（食品 09:00–19:00）、1/1 與 1/2 全館休業、1/3 09:30–19:00 初売り',
-    highlightTag: '重大注意：1/1 與 1/2 連休兩日・1/3 09:30 初売り',
-    floorNotes:
-      '通常 B2F–3F 10:00–20:00、4F–8F 10:00–19:00、11F–15F Spice 餐廳 11:00–22:00；12/30 食品樓層提早至 09:00 開；12/31 食品 09:00–19:00、餐廳 11:00–19:00；1/3 初売り 09:30–19:00（餐廳 10:30–21:00）。',
-    insiderTip:
-      '池袋兩大百貨 2027 年初売り分流：西武池袋 1/2 開戰，東武百貨 1/1 與 1/2 連休兩天、1/3 09:30 才開門，安排池袋採購務必分開排程。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '4F–8F 至 19:00；11F–15F 餐廳至 22:00' }, {
-      '2026-12-30': { status: 'special', hours: '10:00–20:00', note: 'B2F–B1F 食品提早 09:00–20:00' },
-      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '食品 09:00–19:00；11F–15F 餐廳 11:00–19:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館' },
-      '2027-01-02': { status: 'closed', hours: '全館休館', note: '連休兩日・明日初売り' },
-      '2027-01-03': { status: 'hatsuuri', hours: '09:30–19:00', note: '初売り開跑；11F–15F 餐廳 10:30–21:00' },
-    }),
+    officialUrl: "https://www.tobu-dept.jp/ikebukuro/event/detail/2887",
+    verificationNote: "12/25東武池袋正式公告：12/30食品09:00–20:00、12/31食品09:00–19:00其他10:00–18:00；1/1–2休、1/3 09:30–19:00。",
+    highlightTag: "1/1–2休・1/3 09:30初売り",
+    floorNotes: "通常B2–3F10:00–20:00、4–8F10:00–19:00，指定店及餐廳另計。12/31餐11:00–19:00，1/3餐10:30–21:00。",
+    insiderTip: "開門入口按12/25官告，切勿在關閉的地下通道排隊。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "10:00–19:00／20:00", "note": "B2–3F至20:00，4–8F至19:00"},
+      "2026-12-30": {"status": "special", "hours": "一般營業", "note": "B2/B1食品09:00–20:00"},
+      "2026-12-31": {"status": "short", "hours": "10:00–18:00", "note": "B2/B1食品09:00–19:00；餐11:00–19:00"},
+      "2027-01-01": {"status": "closed", "hours": "休業"},
+      "2027-01-02": {"status": "closed", "hours": "休業"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "09:30–19:00", "note": "餐10:30–21:00"},
+      "2027-01-04": {"status": "open", "hours": "10:00–19:00／20:00", "note": "B2–3F至20:00，4–8F至19:00"},
+      "2027-01-05": {"status": "open", "hours": "10:00–19:00／20:00", "note": "B2–3F至20:00，4–8F至19:00"},
+    },
   },
 
   'tyo-sunshine-city': {
+    officialUrl: "https://sunshinecity.jp/news/entry-39574.html",
     verificationNote:
       '已驗證（sunshinecity.jp 2026–2027 官方公告）：alpa 12/31 至 18:00、1/1 11:00–18:00（餐廳至 19:00）、1/2 恢復 10:00–20:00；水族館無休 09:30–18:00',
     highlightTag: '元旦無休營業・alpa 1/1 11:00–18:00・水族館照常',
@@ -322,6 +353,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-divercity-tokyo': {
+    officialUrl: "https://mitsui-shopping-park.com/divercity-tokyo/info/3717113.html",
     verificationNote:
       '已驗證（mitsui-shopping-park.com 2026–2027 官方公告）：12/26–30 10:00–21:00、12/31 10:00–19:00、1/1 12:00–19:00、1/2–3 10:00–21:00',
     highlightTag: '重大注意：1/1 中午 12:00 才開門（12:00–19:00）',
@@ -340,6 +372,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-aqua-city-odaiba': {
+    officialUrl: "https://aquacity.jp/news/detail.php?id=64337",
     verificationNote:
       '已驗證（aquacity.jp 2026–2027 官方公告）：12/31 物販 11:00–20:00（餐廳至 21:00）、1/1–1/3 無休營業 11:00–21:00（餐廳至 23:00）',
     highlightTag: '元旦無休營業（11:00–21:00）・お台場ーゲン特賣',
@@ -354,6 +387,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tokyo-gotemba-outlets': {
+    officialUrl: "https://www.premiumoutlets.co.jp/gotemba/information/info245.html",
     verificationNote:
       '已驗證（premiumoutlets.co.jp 與 nostravita.jp 2026–2027 官方公告）：12/28–30 10:00–20:00、12/31 10:00–18:00、1/1–1/3 09:00–20:00、1/4 10:00–20:00、1/5 起 10:00–19:00',
     highlightTag: '元旦 09:00 開門（07:00 開放進場）・1/5 起冬季 19:00 閉館',
@@ -369,6 +403,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-mitsui-outlet-kisarazu': {
+    officialUrl: "https://mitsui-shopping-park.com/mop/kisarazu/hour/",
     verificationNote:
       '已驗證（mitsui-shopping-park.com 2026–2027 官方公告）：12/31 10:00–18:00、1/1 09:00–20:00（07:30 開門）、1/2–1/3 09:00–20:00（08:30 開門）',
     highlightTag: '元旦 07:30 開門・09:00 開店初売り（12/31 至 18:00）',
@@ -384,37 +419,45 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 景點設施・樂園・美術館 ========================
   'tokyo-skytree': {
-    verificationNote:
-      '已驗證（tokyo-skytree.jp 與 prtimes.jp 2026–2027 官方公告）：12/29–31 09:00–22:30、1/1 與 1/2 08:00–22:00（1/1 05:30–07:30 800 名抽選初日出）、1/3 09:00–22:00、1/4 起平日 10:00–22:00',
-    highlightTag: '12/29–31 延長至 22:30・1/1 與 1/2 08:00 提早開館',
-    floorNotes:
-      '展望台 12/29–31 最終入場 21:30，1/1–1/5 最終入場 21:00；元旦 05:30–07:30 為 800 名事前抽選初日出專場；晴空街道 Solamachi 商場基本 10:00–21:00（個別店鋪依官網）。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–22:00', note: '平日通常時段・最終入場 21:00' }, {
-      '2026-12-29': { status: 'special', hours: '09:00–22:30', note: '年末延長營業・最終入場 21:30' },
-      '2026-12-30': { status: 'special', hours: '09:00–22:30', note: '年末延長營業・最終入場 21:30' },
-      '2026-12-31': { status: 'special', hours: '09:00–22:30', note: '大晦日延長營業・最終入場 21:30' },
-      '2027-01-01': { status: 'hatsuuri', hours: '08:00–22:00', note: '05:30–07:30 800 名抽選初日出／08:00 一般入場' },
-      '2027-01-02': { status: 'hatsuuri', hours: '08:00–22:00', note: '提早 1 小時開館・最終入場 21:00' },
-      '2027-01-03': { status: 'open', hours: '09:00–22:00', note: '週末時段・最終入場 21:00' },
-    }),
+    officialUrl: "https://www.tokyo-skytree.jp/lp/first-sunrise2027/",
+    verificationNote: "晴空塔官方2027時刻：12/29–31 09:00–22:30、1/1–2 08:00–22:00、1/3起09:00–22:00。",
+    highlightTag: "1/1–2 08:00開；1/3起09:00",
+    floorNotes: "展望台12/29–31末21:30，1/1起末21:00。元旦05:30–07:30初日出專場採抽選，不等於08:00一般入場。Solamachi 12/31物販10:00–19:00、飲食11:00–21:00；元旦物販預定10:00開；個別店另查：https://www.tokyo-solamachi.jp/event/nenmatsunenshi/",
+    insiderTip: "先分清展望台與商場，初日出特票和普通票不能互換。",
+    schedule: {
+      "2026-12-29": {"status": "special", "hours": "09:00–22:30", "note": "最終21:30"},
+      "2026-12-30": {"status": "special", "hours": "09:00–22:30", "note": "最終21:30"},
+      "2026-12-31": {"status": "special", "hours": "09:00–22:30", "note": "塔最終21:30；Solamachi物販10:00–19:00、飲食11:00–21:00"},
+      "2027-01-01": {"status": "special", "hours": "08:00–22:00", "note": "05:30–07:30抽選初日出專票；商場物販預定10:00開"},
+      "2027-01-02": {"status": "special", "hours": "08:00–22:00", "note": "展望台最終21:00"},
+      "2027-01-03": {"status": "open", "hours": "09:00–22:00", "note": "展望台最終入場21:00"},
+      "2027-01-04": {"status": "open", "hours": "09:00–22:00", "note": "展望台最終入場21:00"},
+      "2027-01-05": {"status": "open", "hours": "09:00–22:00", "note": "展望台最終入場21:00"},
+    },
   },
 
   'tokyo-shibuya-sky': {
-    officialUrl: 'https://www.shibuya-scramble-square.com/sky/sunrise/',
-    verificationNote:
-      '已驗證（shibuya-scramble-square.com 與 prtimes.jp 2026–2027 官方公告）：12/31 展望台 10:00–21:00（商場至 18:00）、1/1 全館休館（僅 05:30–08:30 330 張先到先得專票，06:30最後入場）、1/2 恢復開館',
-    floorNotes:
-      '12/31 商店 10:00–18:00、12–13F 餐廳 11:00–18:00、SHIBUYA SKY 10:00–21:00（最終入場 20:00）；1/1 全館休館（僅 330 張先到先得金王八幡宮新春祈願初日出專票，06:30最後入場）；1/2 商場部分縮短營業，展望台恢復預約入場。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–22:30', note: '最終入場 21:20' }, {
-      '2026-12-31': { status: 'short', hours: '10:00–21:00', note: '展望台最終入場 20:00；商場與餐廳至 18:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '僅 05:30–08:30 限量 330 張先到先得初日出專票，06:30 最後入場（無一般入場）' },
-      '2027-01-02': { status: 'special', hours: '10:00–22:30', note: '展望台恢復預約開館；商場部分縮時' },
-    }),
+    officialUrl: "https://www.shibuya-scramble-square.com/sky/sunrise/",
+    verificationNote: "SHIBUYA SKY官方元旦無一般入場、05:30–08:30先到先得特票（末06:30）；官網另公告12/31、1/2–3縮時。",
+    highlightTag: "1/1僅初日出特票・1/2–3縮時",
+    floorNotes: "12/31 展望台10:00–21:00（末20:00）；1/2–3官方標明縮時，東急票商指出10:00–11:20不可入、JTB為11:20–22:30（末21:20），入場請核對票面。https://www.q-skip.tokyu.co.jp/tickets/73",
+    insiderTip: "普通門票不能進元旦日出專場；商場餐廳另計。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "10:00–22:30", "note": "最終21:20"},
+      "2026-12-30": {"status": "open", "hours": "10:00–22:30", "note": "最終21:20"},
+      "2026-12-31": {"status": "short", "hours": "10:00–21:00", "note": "展望台末20:00；商場另計"},
+      "2027-01-01": {"status": "closed", "hours": "一般入場休業", "note": "僅05:30–08:30先到先得特票，06:30最終入場"},
+      "2027-01-02": {"status": "short", "hours": "縮時（按票面）", "note": "東急售票指10:00–11:20不可入；票商列11:20–22:30，請核對場館"},
+      "2027-01-03": {"status": "short", "hours": "縮時（按票面）", "note": "東急售票指10:00–11:20不可入；票商列11:20–22:30，請核對場館"},
+      "2027-01-04": {"status": "open", "hours": "10:00–22:30", "note": "最終21:20"},
+      "2027-01-05": {"status": "open", "hours": "10:00–22:30", "note": "最終21:20"},
+    },
   },
 
   'tokyo-teamlab-planets': {
+    officialUrl: 'https://art.team-lab.cn/zh-hant/e/planets/?autoplay=true',
     verificationNote:
-      '已驗證（tokyoartsphere.com、parklandvoyage.com 與 japan-travel-kit.com 2026–2027 公開行事曆）：12/31–1/2 縮短為 08:00–20:30（最終入場 19:30），跨年期間無休（1/14 休館）',
+      '已驗證（teamLab Planets 官方繁體中文營業表）：12/31–1/2 縮短為 08:00–20:30（最終入場 19:30），跨年期間無休（1/14 休館）',
     highlightTag: '12/31–1/2 提早至 20:30 閉館・須事前預約',
     floorNotes:
       '通常營業 08:00–22:00（最終入場 21:00）；2026/12/31–2027/01/02 縮短為 08:00–20:30（最終入場 19:30）；跨年與元旦皆開館，維護休館日為 2027/01/14（木）。',
@@ -426,6 +469,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-disneyland': {
+    officialUrl: "https://www.tokyodisneyresort.jp/tdr/calendar/202612/",
     verificationNote:
       '已驗證（tokyodisneyresort.jp 2026–2027 官方營運日曆）：12/29–1/5 每日 09:00–21:00（12/31 不辦通宵跨年），1/1–1/11 正月特別活動',
     highlightTag: '12/31 無跨年通宵（21:00 閉園）・1/1 起正月活動',
@@ -440,6 +484,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-disneysea': {
+    officialUrl: "https://www.tokyodisneyresort.jp/tdr/calendar/202612/",
     verificationNote:
       '已驗證（tokyodisneyresort.jp 2026–2027 官方營運日曆）：12/29–1/5 每日 09:00–21:00（12/31 不辦通宵跨年），1/1–1/11 正月特別活動',
     highlightTag: '12/31 無跨年通宵（21:00 閉園）・1/1 起正月活動',
@@ -454,49 +499,61 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-harry-potter': {
-    verificationNote:
-      '已驗證（wbstudiotour.jp 2026–2027 官方營運日曆）：12/31 與 1/1 皆照常開館（08:30 起依預約場次，閉館約 19:00–21:00；休館日為 2027/01/12–13）',
-    highlightTag: '12/31 與 1/1 照常開館・1/12–13 始休館',
-    floorNotes:
-      '完全事前指定日時預約制；開館 08:30，閉館時間依日期區分（平日多為 19:00、旺季與週末至 21:00），請以官網購票日曆場次為準；冬季限定雪景活動至 1/11。',
-    schedule: mkVerified({ status: 'special', hours: '08:30 起依預約場次開館', note: '閉館 19:00–21:00 依官網日曆' }, {
-      '2026-12-31': { status: 'special', hours: '08:30 起依預約場次開館', note: '大晦日照常開館・須事前購票' },
-      '2027-01-01': { status: 'special', hours: '08:30 起依預約場次開館', note: '元旦照常開館・冬季活動至 1/11' },
-    }),
+    officialUrl: "https://www.wbstudiotour.jp/plan-your-visit/opening-times/",
+    verificationNote: "已核對官方互動營運日曆全部8日；1/1特別10:30開門，並非08:30。",
+    highlightTag: "12/31 19:00關・1/1 10:30–20:00",
+    floorNotes: "須事前指定時間購票；首末場與開、閉館時間不同。12/31及1/4–5末場15:00；1/1末場16:00；12/29–30及1/2–3末17:00。",
+    insiderTip: "按票面時間到達，最後導覽開始時間不是最後入館。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "08:30–21:00", "note": "首場09:00；末場17:00"},
+      "2026-12-30": {"status": "open", "hours": "08:30–21:00", "note": "首場09:00；末場17:00"},
+      "2026-12-31": {"status": "short", "hours": "08:30–19:00", "note": "首場09:00；末場15:00"},
+      "2027-01-01": {"status": "special", "hours": "10:30–20:00", "note": "首場11:00；末場16:00"},
+      "2027-01-02": {"status": "open", "hours": "08:30–21:00", "note": "首場09:00；末場17:00"},
+      "2027-01-03": {"status": "open", "hours": "08:30–21:00", "note": "首場09:00；末場17:00"},
+      "2027-01-04": {"status": "short", "hours": "08:30–19:00", "note": "首場09:00；末場15:00"},
+      "2027-01-05": {"status": "short", "hours": "08:30–19:00", "note": "首場09:00；末場15:00"},
+    },
   },
 
   'tyo-azabudai-hills': {
-    verificationNote:
-      '已驗證（azabudai-hills.com 與 hillshouse.jp 2026–2027 官方公告）：Market 12/31 10:00–18:00、1/1–1/3 休業、1/4 恢復營業；Dining 33 與 Sky Room 1/1 休、1/2 起營業',
-    highlightTag: 'Market 1/1–1/3 休業・33F 餐飲 1/2 營業・teamLab 依預約',
-    floorNotes:
-      '麻布台之丘 Market 12/31 10:00–18:00、1/1–1/3 休業、1/4 恢復 10:00–20:00；Hills House Dining 33 與 Sky Room Cafe & Bar 僅 1/1 休業、1/2 恢復；teamLab Borderless 12/26–30 延長至 08:30–22:00（休館日為 1/13 與 1/19）。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: 'teamLab Borderless 須預約（12/29–30 至 22:00）' }, {
-      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: 'Market 至 18:00；Dining 33 縮時至 21:00' },
-      '2027-01-01': { status: 'closed', hours: '商業區與 Market 休業', note: 'Dining 33 與 Sky Room 休；teamLab 依官網預約' },
-      '2027-01-02': { status: 'closed', hours: 'Market 休業（部分餐飲開）', note: 'Sky Room 與 Dining 33 營業' },
-      '2027-01-03': { status: 'closed', hours: 'Market 休業（部分餐飲開）', note: 'Sky Room 與 Dining 33 營業' },
-      '2027-01-04': { status: 'open', hours: '10:00–20:00', note: 'Market 與商業區全面恢復通常營業' },
-    }),
+    officialUrl: "https://www.azabudai-hills.com/topics/202612/topic_0003.html?page=1&pagemax=30",
+    verificationNote: "官方：Market 12/31 10:00–18:00、1/1–3休；teamLab Borderless無休，12/29–30 08:30–22:00、12/31–1/5 08:30–21:00。",
+    highlightTag: "Market休館不等於Borderless休館",
+    floorNotes: "商店1/1原則休、1/2–3部分休；Dining 33與Sky Room 1/1休、1/2起營業；Market 1/4起10:00–20:00。Borderless須指定時間預約，正常最終20:00；延長至22:00之日最終21:00。https://www.teamlab.art/zh-hant/e/tokyo/",
+    insiderTip: "元旦可以參觀teamLab Borderless，商業區及Market另計。",
+    schedule: {
+      "2026-12-29": {"status": "special", "hours": "Borderless 08:30–22:00", "note": "Market通常10:00–20:00"},
+      "2026-12-30": {"status": "special", "hours": "Borderless 08:30–22:00", "note": "Market通常10:00–20:00"},
+      "2026-12-31": {"status": "special", "hours": "Borderless 08:30–21:00", "note": "Market 10:00–18:00"},
+      "2027-01-01": {"status": "special", "hours": "Borderless 08:30–21:00", "note": "Market及大多數商店休；Borderless須預約"},
+      "2027-01-02": {"status": "special", "hours": "Borderless 08:30–21:00", "note": "Market休，部分餐飲和商店開"},
+      "2027-01-03": {"status": "special", "hours": "Borderless 08:30–21:00", "note": "Market休，部分餐飲和商店開"},
+      "2027-01-04": {"status": "open", "hours": "Borderless 08:30–21:00", "note": "Market通常10:00–20:00，各店另計"},
+      "2027-01-05": {"status": "open", "hours": "Borderless 08:30–21:00", "note": "Market通常10:00–20:00，各店另計"},
+    },
   },
 
   'tyo-roppongi-hills': {
-    verificationNote:
-      '已驗證（roppongihills.com 與 mori.art.museum 2026–2027 官方公告）：商場 12/31 與 1/2–1/3 11:00–19:00（1/1 休業）；展望台與森美術館全期無休（森美術館週二至 17:00）',
-    highlightTag: '展望台與森美術館元旦無休・週二（12/29、1/5）森美至 17:00',
-    floorNotes:
-      'Tokyo City View 展望台全期無休 10:00–22:00（最終入館 21:30）；森美術館（森萬里子展）10:00–22:00，但週二（12/29、1/5）僅至 17:00（最終入館 16:30）；商場與餐廳 1/1 原則休業（TOHO 影城與 ZARA 等例外）。',
-    schedule: mkVerified({ status: 'open', hours: '10:00–22:00', note: '展望台與森美術館 10:00–22:00；商場 11:00–20:00' }, {
-      '2026-12-29': { status: 'special', hours: '10:00–22:00', note: '週二：森美術館 17:00 閉館；展望台至 22:00' },
-      '2026-12-31': { status: 'short', hours: '10:00–22:00', note: '展望台與森美照常；商場 11:00–19:00、餐廳至 21:00' },
-      '2027-01-01': { status: 'special', hours: '商場休／展望台與森美 10:00–22:00', note: '展望台、森美術館與 TOHO 影城元旦開放' },
-      '2027-01-02': { status: 'special', hours: '10:00–22:00', note: '展望台與森美照常；商場 11:00–19:00、餐廳至 21:00' },
-      '2027-01-03': { status: 'special', hours: '10:00–22:00', note: '展望台與森美照常；商場 11:00–19:00、餐廳至 21:00' },
-      '2027-01-05': { status: 'special', hours: '10:00–22:00', note: '週二：森美術館 17:00 閉館；展望台至 22:00' },
-    }),
+    officialUrl: "https://www.mori.art.museum/jp/news/2026/12/9192/",
+    verificationNote: "森美術館、City View 2026年12/2官方年末告，兩者時刻不同。",
+    highlightTag: "City View 10:00–22:00；森美週二至17:00",
+    floorNotes: "展望台全期10:00–22:00（末21:30）；森美術館12/29與1/5週二10:00–17:00（末16:30），其餘10:00–22:00。森Arts Center Gallery10:00–20:00。",
+    insiderTip: "商場1/1主體休但展望台、美術館與影城開；獨立商戶另計。",
+    schedule: {
+      "2026-12-29": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美術館10:00–17:00（末16:30）"},
+      "2026-12-30": {"status": "open", "hours": "City View 10:00–22:00", "note": "森美術館10:00–22:00"},
+      "2026-12-31": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美照常；商場11:00–19:00"},
+      "2027-01-01": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美術館10:00–22:00；商場主體休"},
+      "2027-01-02": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美照常；商場11:00–19:00"},
+      "2027-01-03": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美照常；商場11:00–19:00"},
+      "2027-01-04": {"status": "open", "hours": "City View 10:00–22:00", "note": "森美術館10:00–22:00"},
+      "2027-01-05": {"status": "special", "hours": "City View 10:00–22:00", "note": "森美術館10:00–17:00（末16:30）"},
+    },
   },
 
   'tyo-tokyo-tower': {
+    officialUrl: "https://www.tokyotower.co.jp/event/hatsuhinokai2027/",
     verificationNote:
       '已驗證（tokyotower.co.jp 與 asoview.com 2026–2027 官方公告）：通常 09:00–23:00，2027/01/01 05:50–08:30 為完全預約制「東京タワー初日の会 2027」，09:00 起一般開館',
     highlightTag: '元旦 05:50–08:30 初日出專場・一般 09:00 起開館',
@@ -508,51 +565,61 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-tokyo-dome-city': {
-    verificationNote:
-      '已驗證（tokyo-dome.co.jp 2026–2027 官方公告）：12/31 遊樂園 11:00–19:00、FOOD STADIUM 部分延長至翌 03:00、Spa LaQua 至翌 09:00；1/1 遊樂園 11:00–20:00、LaQua 原則無休',
-    highlightTag: '跨年元旦無休・12/31 美食館部分至凌晨 03:00',
-    floorNotes:
-      '12/31 遊樂園 Attractions 11:00–19:00、LaQua 2F–4F 部分 11:00–19:00、Spa LaQua 11:00–翌 09:00、FOOD STADIUM TOKYO 部分店鋪延長至翌 03:00；1/1 遊樂園 11:00–20:00、1/2–3 10:00–20:00。',
-    schedule: mkVerified({ status: 'open', hours: '11:00–21:00', note: 'LaQua 商店通常時段；遊樂園依每日官網' }, {
-      '2026-12-31': { status: 'special', hours: '11:00–19:00', note: '遊樂園至 19:00；FOOD STADIUM 部分至翌 03:00；Spa 11:00–翌 09:00' },
-      '2027-01-01': { status: 'special', hours: '11:00–20:00', note: '遊樂園 11:00–20:00；LaQua 原則無休（部分專櫃休）' },
-      '2027-01-02': { status: 'special', hours: '10:00–20:00', note: '遊樂園 10:00–20:00；LaQua 商店 11:00–21:00' },
-      '2027-01-03': { status: 'special', hours: '10:00–20:00', note: '遊樂園 10:00–20:00；LaQua 商店 11:00–21:00' },
-    }),
+    officialUrl: "https://www.tokyo-dome.co.jp/schedule?date=2026-12-31",
+    verificationNote: "直接核對Tokyo Dome City每日營業表8日。遊樂園12/29–30及1/2–5 10:00–20:00，12/31 10:00–19:00，1/1 11:00–20:00。",
+    highlightTag: "巨蛋城遊樂園・LaQua・TeNQ時刻分開",
+    floorNotes: "LaQua商店12/31 11:00–19:00、其他7日11:00–21:00；餐11:00–22:00各店。TeNQ 12/29–30及1/2–3 10:00–21:00，12/31及1/1 10:00–19:00，1/4–5 11:00–21:00。Spa及個別餐飲另計。",
+    insiderTip: "遊樂園時間不等於商場或其他設施；每日官表可選日期。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ10:00–21:00"},
+      "2026-12-30": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ10:00–21:00"},
+      "2026-12-31": {"status": "short", "hours": "遊樂園 10:00–19:00", "note": "LaQua商店11:00–19:00、TeNQ10:00–19:00"},
+      "2027-01-01": {"status": "special", "hours": "遊樂園 11:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ10:00–19:00"},
+      "2027-01-02": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ10:00–21:00"},
+      "2027-01-03": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ10:00–21:00"},
+      "2027-01-04": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ11:00–21:00"},
+      "2027-01-05": {"status": "open", "hours": "遊樂園 10:00–20:00", "note": "LaQua商店11:00–21:00、TeNQ11:00–21:00"},
+    },
   },
 
   'tyo-ueno-park-zoo': {
-    verificationNote:
-      '已驗證（tokyo-zoo.net 2026–2027 官方開園日曆）：2026/12/28–2027/01/01 連休 5 日，1/2–1/3 開園（09:30–17:00），1/4 週一休園日',
-    highlightTag: '12/28–1/1 休園・1/2 開園・1/4 週一再休園',
-    schedule: mkVerified({ status: 'open', hours: '09:30–17:00', note: '最終入園 16:00' }, {
-      '2026-12-29': { status: 'closed', hours: '年末休園' },
-      '2026-12-30': { status: 'closed', hours: '年末休園' },
-      '2026-12-31': { status: 'closed', hours: '年末休園' },
-      '2027-01-01': { status: 'closed', hours: '元旦休園' },
-      '2027-01-02': { status: 'open', hours: '09:30–17:00', note: '新年開園首日・最終入園 16:00' },
-      '2027-01-04': { status: 'closed', hours: '週一休園日' },
-    }),
+    officialUrl: "https://www.tokyo-zoo.net/ueno/news/14309/index.html",
+    verificationNote: "動物園12/28–1/1休、1/2–3開、1/4週一休、1/5開；上野恩賜公園不是動物園。",
+    highlightTag: "動物園休園≠上野恩賜公園休園",
+    floorNotes: "此日表只指上野動物園，公園戶外步道及園內其他設施按各自規定。",
+    insiderTip: "勿按動物園休館時間判斷整個公園。",
+    schedule: {
+      "2026-12-29": {"status": "closed", "hours": "動物園休園", "note": "上野公園另計"},
+      "2026-12-30": {"status": "closed", "hours": "動物園休園", "note": "上野公園另計"},
+      "2026-12-31": {"status": "closed", "hours": "動物園休園", "note": "上野公園另計"},
+      "2027-01-01": {"status": "closed", "hours": "動物園休園", "note": "上野公園另計"},
+      "2027-01-02": {"status": "open", "hours": "動物園 09:30–17:00", "note": "最終入園16:00"},
+      "2027-01-03": {"status": "open", "hours": "動物園 09:30–17:00", "note": "最終入園16:00"},
+      "2027-01-04": {"status": "closed", "hours": "動物園週一休園", "note": "上野公園另計"},
+      "2027-01-05": {"status": "open", "hours": "動物園 09:30–17:00", "note": "最終入園16:00"},
+    },
   },
 
   'tyo-tokyo-national-museum': {
-    verificationNote:
-      '已驗證（tnm.jp 2026–2027 官方公告）：12/26–12/31 休館，2027/01/01 12:00–20:00「博物館初詣」特別開館，1/4（月）例行週一休館',
-    highlightTag: '1/1 中午 12:00 特別開館・注意 1/4 週一休館',
-    floorNotes:
-      '12/26–12/31 全館年末休館；1/1 中午 12:00–20:00（最終入館 19:30）特別開館「博物館に初もうで」；1/2–1/3 09:30–17:00；1/4 為非國定假日週一，全館休館。',
-    schedule: mkVerified({ status: 'open', hours: '09:30–17:00', note: '最終入館 16:30' }, {
-      '2026-12-29': { status: 'closed', hours: '年末休館' },
-      '2026-12-30': { status: 'closed', hours: '年末休館' },
-      '2026-12-31': { status: 'closed', hours: '年末休館' },
-      '2027-01-01': { status: 'special', hours: '12:00–20:00', note: '博物館初詣・最終入館 19:30' },
-      '2027-01-02': { status: 'special', hours: '09:30–17:00', note: '新春企劃展' },
-      '2027-01-03': { status: 'special', hours: '09:30–17:00' },
-      '2027-01-04': { status: 'closed', hours: '週一休館日', note: 'tnm.jp 官方公告休館' },
-    }),
+    officialUrl: "https://www.tnm.jp/modules/r_free_page/index.php?id=113+&lang=ja",
+    verificationNote: "官告12/26–31休，1/1 12:00–20:00；1/2週六09:30–20:00，1/3和1/5 09:30–17:00，1/4休。",
+    highlightTag: "1/1 12:00開・1/2夜間至20:00",
+    floorNotes: "元旦最終19:30；1/2週六通常夜間開館（末19:30）；特展時間另查。部分展示室臨時閉室。",
+    insiderTip: "入館安檢及行李限制以官網為準。",
+    schedule: {
+      "2026-12-29": {"status": "closed", "hours": "年末休館"},
+      "2026-12-30": {"status": "closed", "hours": "年末休館"},
+      "2026-12-31": {"status": "closed", "hours": "年末休館"},
+      "2027-01-01": {"status": "special", "hours": "12:00–20:00", "note": "最終19:30"},
+      "2027-01-02": {"status": "special", "hours": "09:30–20:00", "note": "週六夜間開館，最終19:30"},
+      "2027-01-03": {"status": "open", "hours": "09:30–17:00", "note": "末16:30"},
+      "2027-01-04": {"status": "closed", "hours": "週一休館"},
+      "2027-01-05": {"status": "open", "hours": "09:30–17:00", "note": "末16:30"},
+    },
   },
 
   'tyo-national-museum-western-art': {
+    officialUrl: "https://www.nmwa.go.jp/jp/visit/",
     verificationNote:
       '已驗證（nmwa.go.jp 與 artagenda.jp 2026–2027 官方休館日曆）：2026/12/28–2027/01/01 休館，1/2（土）09:30–20:00 開館，1/4（月）週一休館',
     highlightTag: '12/28–1/1 休館・1/2 週六開至 20:00・1/4 週一休館',
@@ -588,39 +655,44 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-zojoji-temple': {
-    verificationNote:
-      '已驗證（zojoji.or.jp 令和 8–9 年度官方公告）：除夜の鐘改為 12/31 21:45–23:00（不跨午夜）；三解脫門改修 12/31 19:00–1/3 17:00 禁止通行且封閉停車場',
-    highlightTag: '重大異動：除夜の鐘改 21:45 敲響・三門 12/31–1/3 禁行',
-    floorNotes:
-      '2026/12/31 20:00 淨焚會、21:30 除夜の鐘法要、21:45–23:00 敲鐘（鐘つき券事前頒布制），1/1 00:00 修正會；因三解脫門改修，12/31 19:00–1/3 17:00 禁行三門並改道，參拜者停車場亦封閉。',
-    insiderTip:
-      '2026 年度增上寺除夜の鐘改為晚間 21:45–23:00 舉行，不再跨午夜 0:00；欲拍攝東京鐵塔與敲鐘跨年者務必提早於 21:30 前抵達，並留意三門禁行改道指示。',
-    schedule: mkVerified({ status: 'open', hours: '06:00–17:30', note: '本堂通常參拜' }, {
-      '2026-12-31': { status: 'special', hours: '06:00–通宵開放', note: '21:45–23:00 除夜の鐘（不跨午夜）；19:00 起三門禁行' },
-      '2027-01-01': { status: 'special', hours: '00:00–17:30', note: '00:00 修正會；三門禁行改道、停車場封閉' },
-      '2027-01-02': { status: 'special', hours: '06:00–17:30', note: '三門禁行改道・停車場封閉' },
-      '2027-01-03': { status: 'special', hours: '06:00–17:30', note: '三門禁行與停車場封閉至 17:00' },
-    }),
+    officialUrl: "https://www.zojoji.or.jp/event/ev_hatsumoude.html",
+    verificationNote: "增上寺初詣官告：12/31除夜鐘21:45–約23:00，不跨午夜；三解脫門12/31 19:00–1/3 17:00通行禁止及停車管制。",
+    highlightTag: "除夜鐘21:45・三門封閉",
+    floorNotes: "12/31 20:00法要、21:30鐘法要、21:45起敲鐘；安國殿及札所12/31 22:00–1/1 18:00，境內和本堂門禁另計。",
+    insiderTip: "不要將授與所時間或祭典當作本堂全天開放證據；跟隨改道安排。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "年末年始本堂精確參拜時段未確認"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "年末年始本堂精確參拜時段未確認"},
+      "2026-12-31": {"status": "special", "hours": "敲鐘 21:45–約23:00", "note": "安國殿札所22:00起；19:00起三門封閉"},
+      "2027-01-01": {"status": "special", "hours": "札所至18:00", "note": "00:00修正會；三門及停車場封閉"},
+      "2027-01-02": {"status": "special", "hours": "初詣（本堂時刻另查）", "note": "三門封閉；祈願09:30–16:00"},
+      "2027-01-03": {"status": "special", "hours": "初詣（本堂時刻另查）", "note": "三門及停車場封閉至17:00；祈願09:30–16:00"},
+      "2027-01-04": {"status": "special", "hours": "祈願10:00–16:00", "note": "每小時；本堂另查"},
+      "2027-01-05": {"status": "special", "hours": "祈願10:00–16:00", "note": "每小時；本堂另查"},
+    },
   },
 
   'tyo-kanda-myojin': {
-    verificationNote:
-      '已驗證（kandamyoujin.or.jp 令和 8 年末〜令和 9 年始官方授與所時間表）：境內 24 小時開放，授與所 12/31 09:00–18:00、1/1 00:00–20:50、1/2 06:30–20:30、1/3 06:30–20:15',
-    highlightTag: '境內 24 小時・授與所 1/1 00:00–20:50 跨夜受理',
-    floorNotes:
-      '隨神門 1/1 00:00 開門迎初詣；文化交流館授與所每日時刻微調（1/4 06:40–20:15、1/5 06:55–20:15），昇殿祈禱 1/1 00:00–18:00、1/2–1/3 08:00–18:00、1/4 07:00–19:00。',
-    schedule: mkVerified({ status: 'open', hours: '24 小時開放', note: '授與所 09:00–18:00' }, {
-      '2026-12-31': { status: 'special', hours: '24 小時開放', note: '授與所 09:00–18:00；1/1 00:00 隨神門開門' },
-      '2027-01-01': { status: 'special', hours: '24 小時開放', note: '授與所 00:00–20:50；昇殿祈禱 00:00–18:00' },
-      '2027-01-02': { status: 'special', hours: '24 小時開放', note: '授與所 06:30–20:30；昇殿祈禱 08:00–18:00' },
-      '2027-01-03': { status: 'special', hours: '24 小時開放', note: '授與所 06:30–20:15；昇殿祈禱 08:00–18:00' },
-      '2027-01-04': { status: 'special', hours: '24 小時開放', note: '授與所 06:40–20:15；昇殿祈禱 07:00–19:00' },
-      '2027-01-05': { status: 'special', hours: '24 小時開放', note: '授與所 06:55–20:15；昇殿祈禱 07:00–18:00' },
-    }),
+    officialUrl: "https://www.kandamyoujin.or.jp/event/detail/?id=2",
+    verificationNote: "令和9年御神札、御守及文化交流館官方時刻；境內一般可自由參拜，但神門及授與另計。",
+    highlightTag: "授與所1/1 00:00–20:50",
+    floorNotes: "1/1神門00:00開門迎歲旦祭；授與與昇殿祈願各自時間。",
+    insiderTip: "不應把境內通常24h當作神門及授與所24h。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "當日特殊授與及開門時間未確認"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "當日特殊授與及開門時間未確認"},
+      "2026-12-31": {"status": "special", "hours": "授與所 09:00–18:00", "note": "年內祈願09:00–16:00"},
+      "2027-01-01": {"status": "special", "hours": "授與所 00:00–20:50", "note": "神門0時開；昇殿祈願00:00–18:00"},
+      "2027-01-02": {"status": "special", "hours": "授與所 06:30–20:30", "note": "昇殿祈願08:00–18:00"},
+      "2027-01-03": {"status": "special", "hours": "授與所 06:30–20:15", "note": "昇殿祈願08:00–18:00"},
+      "2027-01-04": {"status": "special", "hours": "授與所 06:40–20:15", "note": "昇殿祈願07:00–19:00"},
+      "2027-01-05": {"status": "special", "hours": "授與所 06:55–20:15", "note": "境內／神門時間另查"},
+    },
   },
 
   // ======================== 美食市場 ========================
   'tyo-toyosu-senkyaku': {
+    officialUrl: "https://www.toyosu-senkyakubanrai.jp/eventnews/2026nenmatsueigyou",
     verificationNote:
       '已驗證（toyosu-senkyakubanrai.jp 與 manyo.co.jp 2026–2027 官方公告）：12/29–31 09:00 提早開門歲末大賣出，元旦無休營業（萬葉俱樂部 24 小時無休）',
     highlightTag: '跨年元旦無休・12/29–31 09:00 開門＋24 小時萬葉俱樂部',
@@ -637,25 +709,26 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tyo-tsukiji-outer-market': {
-    verificationNote:
-      '已驗證（shijou.metro.tokyo.lg.jp 令和 8–9 年東京都中央卸売市場休市日曆與 tsukiji.or.jp）：12/31 及 1/1–1/4 市場休市（多數場外店休或半日），1/5 令和 9 年初市恢復',
-    highlightTag: '12/31 與 1/1–1/4 中央市場休市・1/5 初市恢復',
-    floorNotes:
-      '築地場外市場依循東京都中央卸売市場休市日曆運作：12/29–30 水產開市（12/30 僅青果休市）為年貨採買高峰；12/31 市場休市、場外多數店半日或售完即收；1/1–1/4 連續休市 4 日（僅少數餐飲自主營業）；1/5 初市全面恢復。',
+    officialUrl: "https://www.tsukiji.or.jp/calendar/",
+    verificationNote: "官網明確為東京都中央批發市場休市日曆：12/31及1/1–4休、1/5初市；築地場外各店另有營業時間。",
+    highlightTag: "批發市場休市≠築地場外全店休",
+    floorNotes: "12/29–30批發水產開市；12/31–1/4批發休；1/5初市只指批發，不能保證場外各店開門。",
+    insiderTip: "先核對擬前往的餐廳與零售商，9:00前是仕入人優先時間。",
     schedule: {
-      '2026-12-29': { status: 'special', hours: '市場開市・年末採買高峰', note: '中央批發市場水產開市；多數店家營業' },
-      '2026-12-30': { status: 'special', hours: '市場開市・年末採買高峰', note: '水產開市（青果休市）；年貨採買最高峰' },
-      '2026-12-31': { status: 'short', hours: '市場休市・部分店家半日', note: '中央市場休市日；場外多數店售完即收' },
-      '2027-01-01': { status: 'closed', hours: '市場正月休市（多數店休）', note: '僅極少數餐飲自主營業' },
-      '2027-01-02': { status: 'closed', hours: '市場正月休市（多數店休）', note: '中央市場休市日' },
-      '2027-01-03': { status: 'closed', hours: '市場正月休市（多數店休）', note: '中央市場休市日' },
-      '2027-01-04': { status: 'closed', hours: '市場正月休市（多數店休）', note: '明日 1/5 初市恢復' },
-      '2027-01-05': { status: 'special', hours: '令和 9 年初市・恢復營業', note: '東京都中央卸売市場新年首開市日' },
+      "2026-12-29": {"status": "special", "hours": "批發開市／場外各店另計"},
+      "2026-12-30": {"status": "special", "hours": "批發水產開市／場外各店另計"},
+      "2026-12-31": {"status": "special", "hours": "批發休市／場外各店未確認", "note": "各零售商獨立營業"},
+      "2027-01-01": {"status": "special", "hours": "批發休市／場外各店未確認", "note": "各零售商獨立營業"},
+      "2027-01-02": {"status": "special", "hours": "批發休市／場外各店未確認", "note": "各零售商獨立營業"},
+      "2027-01-03": {"status": "special", "hours": "批發休市／場外各店未確認", "note": "各零售商獨立營業"},
+      "2027-01-04": {"status": "special", "hours": "批發休市／場外各店未確認", "note": "各零售商獨立營業"},
+      "2027-01-05": {"status": "special", "hours": "批發初市／場外各店未確認"},
     },
   },
 
   // ======================== 藥妝家電 ========================
   'tyo-bic-camera-yurakucho': {
+    officialUrl: "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html",
     verificationNote:
       '已驗證（biccamera.co.jp 與 biccamera.com 2026–2027 官方公告）：12/31 與 1/1 10:00–19:00（元旦 10:00 新春福箱店頭開賣）、1/2–1/3 10:00–20:00、1/4 起恢復 10:00–22:00',
     highlightTag: '元旦無休 10:00–19:00・新春福箱店頭開賣',
@@ -669,27 +742,107 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
 
-  'tyo-donki-shibuya': {
-    verificationNote:
-      '已驗證（donki-global.com 官方店鋪資訊與 shibuyadogenzaka.com）：B1F–7F 全年無休 24 小時營業，12/31 與 1/1 跨年照常 24 小時開放與免稅',
-    highlightTag: '跨年元旦無休・24 小時營業與免稅',
-    floorNotes:
-      '路面旗艦店全年無休 24 小時營業；個別專櫃、部分醫藥品販售與服務櫃檯依現場公告為準，跨年夜澀谷周邊有交通管制。',
-    schedule: mkVerified({ status: 'open', hours: '24 小時營業', note: '年中無休' }, {
-      '2026-12-31': { status: 'open', hours: '24 小時營業', note: '大晦日照常 24 小時無休・周邊有跨年交管' },
-      '2027-01-01': { status: 'open', hours: '24 小時營業', note: '元旦照常 24 小時無休與免稅' },
-    }),
-  },
 
-  'tyo-donki-shinjuku': {
-    verificationNote:
-      '已驗證（donki-global.com 官方店鋪資訊）：全年無休 24 小時營業，12/31 與 1/1 跨年照常 24 小時開放',
-    highlightTag: '跨年元旦無休・24 小時營業',
-    floorNotes:
-      '新宿歌舞伎町核心據點全年無休 24 小時營業；部分醫藥品販售與專櫃服務時段依現場公告為準。',
-    schedule: mkVerified({ status: 'open', hours: '24 小時營業', note: '年中無休' }, {
-      '2026-12-31': { status: 'open', hours: '24 小時營業', note: '大晦日照常 24 小時無休' },
-      '2027-01-01': { status: 'open', hours: '24 小時營業', note: '元旦照常 24 小時無休' },
-    }),
+  'tokyo-sensoji': {
+    officialUrl: "https://www.senso-ji.jp/manager/wp-content/uploads/2026/11/kitoujikan2027.pdf",
+    verificationNote: "令和9年本堂祈禱官表列1/1零時首場及日別閉堂時間；1/2起06:30首場不等於開堂鐘點。",
+    highlightTag: "本堂1/1 00:00首場・20:30閉堂",
+    floorNotes: "本堂冬季通常06:30–17:00，境內各區、仲見世商店及御守授與獨立；勿假設除夕全夜開堂。https://www.senso-ji.jp/visit/",
+    insiderTip: "東京 Metro及都營地鐵不通宵，深夜參拜前查返程。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "本年度假期本堂特殊時刻未確認；冬季通常06:30–17:00"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "本年度假期本堂特殊時刻未確認；冬季通常06:30–17:00"},
+      "2026-12-31": {"status": "unverified", "hours": "未能驗證", "note": "本年度假期本堂特殊時刻未確認；冬季通常06:30–17:00"},
+      "2027-01-01": {"status": "special", "hours": "00:00 首場／閉堂20:30", "note": "本堂祈禱；仲見世各店另計"},
+      "2027-01-02": {"status": "special", "hours": "06:30 首場／閉堂19:30", "note": "首場不等於確切開堂時刻"},
+      "2027-01-03": {"status": "special", "hours": "06:30 首場／閉堂19:00", "note": "首場不等於確切開堂時刻"},
+      "2027-01-04": {"status": "special", "hours": "06:30 首場／閉堂18:30", "note": "首場不等於確切開堂時刻"},
+      "2027-01-05": {"status": "special", "hours": "06:30 首場／閉堂18:00", "note": "首場不等於確切開堂時刻"},
+    },
+  },
+  'tyo-shibuya-109': {
+    officialUrl: "https://shibuya109.jp/access/",
+    verificationNote: "官方一般元旦休館；2026/12/17公司公告1/2–11冬季SALE 10:00–21:00，個別店另計。",
+    highlightTag: "1/1休館・1/2–11 10:00–21:00",
+    floorNotes: "12/31特殊時段未確認，不套用MAGNET by SHIBUYA109另一館。官方冬季檔期公告：https://www.shibuya109.co.jp/wp-content/uploads/2026/12/261217%E3%80%90PressRelease%E3%80%91SHIBUYA109%C3%97Stray-_Kids_WINTER_SALE-CAMPAIGN_HP.pdf",
+    insiderTip: "請按渋谷店官頁查個別店舖。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "一般10:00–21:00；特別時刻未確認"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "一般10:00–21:00；特別時刻未確認"},
+      "2026-12-31": {"status": "unverified", "hours": "未能驗證", "note": "一般10:00–21:00；特別時刻未確認"},
+      "2027-01-01": {"status": "closed", "hours": "元旦休館"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "10:00–21:00"},
+      "2027-01-03": {"status": "hatsuuri", "hours": "10:00–21:00"},
+      "2027-01-04": {"status": "hatsuuri", "hours": "10:00–21:00"},
+      "2027-01-05": {"status": "hatsuuri", "hours": "10:00–21:00"},
+    },
+  },
+  'tyo-miyashita-park': {
+    officialUrl: "https://www.miyashita-park.tokyo/news",
+    verificationNote: "官方商場及市立宮下公園：屋頂公園與運動設施12/29–1/3閉園；商場12/31縮時，1/1休，1/2重開。",
+    highlightTag: "屋頂公園12/29–1/3休・商場1/2重開",
+    floorNotes: "商場12/31 11:00–18:00，1/2 11:00–21:00，1/3通常；公園及運動設施按其官網。飯店專用電梯、停車場獨立。https://www.seibu-la.co.jp/park/miyashita-park/about/",
+    insiderTip: "切勿把商場營業當作屋頂公園開放。",
+    schedule: {
+      "2026-12-29": {"status": "special", "hours": "屋頂公園休園", "note": "商場通常營業，個別店另查"},
+      "2026-12-30": {"status": "special", "hours": "屋頂公園休園", "note": "商場通常營業，個別店另查"},
+      "2026-12-31": {"status": "short", "hours": "商場 11:00–18:00", "note": "屋頂公園休園"},
+      "2027-01-01": {"status": "closed", "hours": "商場及屋頂公園休", "note": "飯店另走電梯"},
+      "2027-01-02": {"status": "hatsuuri", "hours": "商場 11:00–21:00", "note": "屋頂公園及運動設施仍休"},
+      "2027-01-03": {"status": "special", "hours": "商場通常營業", "note": "屋頂公園及運動設施仍休"},
+      "2027-01-04": {"status": "unverified", "hours": "未能驗證", "note": "商場特殊時刻未確認；公園1/4起按一般規則"},
+      "2027-01-05": {"status": "unverified", "hours": "未能驗證", "note": "商場特殊時刻未確認；公園1/4起按一般規則"},
+    },
+  },
+  'tyo-yodobashi-akiba': {
+    officialUrl: "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+    verificationNote: "Yodobashi官方年末表：Akiba12/31 09:30–21:00、1/1 08:00–21:00、1/2–3 09:30–21:00，1/4起通常09:30–22:00。",
+    highlightTag: "元旦08:00開門",
+    floorNotes: "家電店營業與網購店取24小時分開，其他租戶另查。",
+    insiderTip: "福袋與個別櫃檯時間另計。",
+    schedule: {
+      "2026-12-29": {"status": "open", "hours": "09:30–22:00"},
+      "2026-12-30": {"status": "open", "hours": "09:30–22:00"},
+      "2026-12-31": {"status": "short", "hours": "09:30–21:00"},
+      "2027-01-01": {"status": "hatsuuri", "hours": "08:00–21:00"},
+      "2027-01-02": {"status": "short", "hours": "09:30–21:00"},
+      "2027-01-03": {"status": "short", "hours": "09:30–21:00"},
+      "2027-01-04": {"status": "open", "hours": "09:30–22:00"},
+      "2027-01-05": {"status": "open", "hours": "09:30–22:00"},
+    },
+  },
+  'tyo-tokyo-ichibangai': {
+    officialUrl: "https://www.tokyoeki-1bangai.co.jp/news/detail/261211.html",
+    verificationNote: "東京站一番街12/25更新官方逐店PDF，不能用一個統一時間代表全站。",
+    highlightTag: "元旦部分商戶營業・請查分區官表",
+    floorNotes: "Character Street多數12/31 10:00–20:00，1/1部分10:00或11:00–18:00，1/2 10:00–20:00，1/3 10:00–20:30。六厘舍12/31–1/3 07:30–23:00；其他拉麵、手信及咖啡各店不同。",
+    insiderTip: "個別店按官表；不要依賴全館統一鐘點。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "各商戶特別時刻請查看店別官表"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "各商戶特別時刻請查看店別官表"},
+      "2026-12-31": {"status": "special", "hours": "各店特別營業", "note": "Character Street多數10:00–20:00；六厘舍07:30–23:00"},
+      "2027-01-01": {"status": "special", "hours": "各店特別營業", "note": "Character Street部分10:00或11:00–18:00；六厘舍07:30–23:00"},
+      "2027-01-02": {"status": "special", "hours": "各店特別營業", "note": "Character Street多數10:00–20:00；六厘舍07:30–23:00"},
+      "2027-01-03": {"status": "special", "hours": "各店特別營業", "note": "Character Street多數10:00–20:30；六厘舍07:30–23:00"},
+      "2027-01-04": {"status": "unverified", "hours": "未能驗證", "note": "各商戶特別時刻請查看店別官表"},
+      "2027-01-05": {"status": "unverified", "hours": "未能驗證", "note": "各商戶特別時刻請查看店別官表"},
+    },
+  },
+  'tyo-nezu-shrine': {
+    officialUrl: "https://nedujinja.or.jp/category/oshirase/",
+    verificationNote: "根津神社12/21令和9年初詣公告：唐門1/1 00:00–19:00、1/2起06:00–17:00。",
+    highlightTag: "元旦唐門00:00–19:00",
+    floorNotes: "1/1太鼓12:00及14:00（天氣容許）；1/1–3臨時授與所時刻未列。12/31大祓16:00不是門禁。",
+    insiderTip: "唐門、授與所及儀式分開。",
+    schedule: {
+      "2026-12-29": {"status": "unverified", "hours": "未能驗證", "note": "當日確切時刻未確認，請核對官網"},
+      "2026-12-30": {"status": "unverified", "hours": "未能驗證", "note": "當日確切時刻未確認，請核對官網"},
+      "2026-12-31": {"status": "unverified", "hours": "未能驗證", "note": "大祓16:00，唐門確切時間未確認"},
+      "2027-01-01": {"status": "special", "hours": "唐門 00:00–19:00", "note": "臨時授與所另查"},
+      "2027-01-02": {"status": "special", "hours": "唐門 06:00–17:00"},
+      "2027-01-03": {"status": "special", "hours": "唐門 06:00–17:00"},
+      "2027-01-04": {"status": "open", "hours": "唐門 06:00–17:00"},
+      "2027-01-05": {"status": "open", "hours": "唐門 06:00–17:00"},
+    },
   },
 }

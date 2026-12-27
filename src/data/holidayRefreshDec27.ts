@@ -4,6 +4,38 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  { city: 'tokyo', id: 'tyo-sky-shorten', operator: 'SHIBUYA SKY', route: '展望台縮時', from: '2027-01-02', to: '2027-01-03', ids: ['tokyo-shibuya-sky'], note: {
+    text: '1/2–3 SHIBUYA SKY官網宣布縮時，東急票商列10:00–11:20不可入；請以實際預約票面時刻與官網為準。',
+    sources: [source('SHIBUYA SKY票務','https://www.shibuya-scramble-square.com/sky/ticket/'), source('東急交通票券','https://www.q-skip.tokyu.co.jp/tickets/73')],
+  }},
+  { city: 'tokyo', id: 'tyo-takashimaya-branch', operator: '高島屋', route: '新宿／日本橋分店', from: '2027-01-03', to: '2027-01-03', ids: ['tokyo-takashimaya-shinjuku'], note: {
+    text: '1/3新宿高島屋09:30–18:30；日本橋本館10:00–19:00、南館10:30–19:00。兩個分店切勿混淆。',
+    sources: [source('新宿高島屋','https://www.takashimaya.co.jp/shinjuku/info/2_1_20261030132741/'), source('日本橋高島屋','https://www.takashimaya.co.jp/nihombashi/departmentstore/businesshours/')],
+  }},
+  { city: 'tokyo', id: 'tyo-borderless-market', operator: '麻布台之丘・teamLab Borderless', route: '商場與展覽分開', from: '2027-01-01', to: '2027-01-03', ids: ['tyo-azabudai-hills'], note: {
+    text: 'Market 1/1–3休館，但teamLab Borderless每日08:30–21:00，需指定時間預約；其他商店餐廳另計。',
+    sources: [source('麻布台年末年始官告','https://www.azabudai-hills.com/topics/202612/topic_0003.html?page=1&pagemax=30'), source('teamLab Borderless','https://www.teamlab.art/zh-hant/e/tokyo/')],
+  }},
+  { city: 'tokyo', id: 'tyo-shibuya-countdown', operator: '澀谷區・警視廳', route: '跨年倒數及站前交通', from: '2026-12-31', to: '2027-01-01', note: {
+    text: '澀谷跨年倒數活動取消；忠犬八公像預定12/31 06:00–1/1 01:00圍封，部分路段約21:00起交通管制，禁止公共場所飲酒時段18:00–05:00。不要為倒數擠入站前。',
+    sources: [source('澀谷區跨年公告', 'https://www.city.shibuya.tokyo.jp/kusei/hodo/hodo-2026/hodo_20261210.html'), source('警視廳道路管制', 'https://www.keishicho.metro.tokyo.lg.jp/about_mpd/shokai/ichiran/kankatsu/shibuya/about_ps/Shibuya_Station.html'), source('澀谷區交通及飲酒提示','https://www.city.shibuya.tokyo.jp/contents/koho-news/1626/20261215_special_mini.html')],
+  }},
+  { city: 'tokyo', id: 'tyo-airport-holiday', operator: '京急・東京Monorail・京成', route: '羽田／成田機場往返', from: '2026-12-30', to: '2027-01-03', note: {
+    text: '京急及東京Monorail 12/30–1/3採休日班表，部分路段末班或機場快速增班；京成跨年夜只在京成上野–京成成田及押上–京成金町指定區間通宵，不等於成田機場／Skyliner通宵。機場深夜抵達先核對所乘車站、末班及替代交通。',
+    sources: [source('京急假期公告','https://www.keikyu.co.jp/company/news/2026/20261130HP_26122RK.html'), source('東京Monorail班表','https://www.tokyo-monorail.co.jp/news/pdf/press_20261209.pdf'), source('京成營運方發布','https://prtimes.com/main/html/rd/p/000000109.000164008.html')],
+  }},
+  { city: 'tokyo', id: 'tyo-keio-overnight', operator: '京王電鐵・JR東日本', route: '指定跨年夜鐵道', from: '2026-12-31', to: '2027-01-01', note: {
+    text: '京王線新宿–高尾山口跨年通宵，另有4班迎春號指定席；JR東日本僅6條指定路線加班，不是全網。Tokyo Metro及都營地鐵不通宵。',
+    sources: [source('京王公告','https://www.keio.co.jp/news/update/news_release/news_release2026/pdf/nr20261210_syuuyaunntenn.pdf'), source('JR東日本官方公告','https://media.jreast.co.jp/articles/5331')],
+  }},
+  { city: 'tokyo', id: 'tyo-gotemba-holiday', operator: '御殿場 Premium Outlets', route: '接駁巴士・餐廳', from: '2026-12-31', to: '2027-01-03', ids: ['tokyo-gotemba-outlets'], note: {
+    text: '1/2–3御殿場站接駁巴士08:30起；12/31–1/3炭燒餐廳さわやか停店頭發號，只接受手機取號，節日交通繁忙。',
+    sources: [source('御殿場官告','https://www.premiumoutlets.co.jp/gotemba/information/info17721.html')],
+  }},
+  { city: 'tokyo', id: 'tyo-kisarazu-entrance', operator: '三井Outlet Park木更津', route: '開門／店舖時間', from: '2027-01-01', to: '2027-01-03', ids: ['tyo-mitsui-outlet-kisarazu'], note: {
+    text: '木更津Outlet元旦場區07:30開門、1/2–3 08:30開門，物販店1/1–3 09:00–20:00；場區開門不等於開始營業。',
+    sources: [source('木更津營業表','https://mitsui-shopping-park.com/mop/kisarazu/hour/')],
+  }},
   { city: 'fukuoka', id: 'fuk-airport-last', operator: '福岡機場・西鐵巴士', route: '國際線 → 國內線／博多', from: '2026-12-29', to: '2027-01-05', note: {
     text: '國際線→國內線免費接駁尾班23:21；國際線→博多站筑紫口直達巴士尾班21:00。西鐵年末年始共用班表另查；若錯過接駁或轉乘尾班，請安排計程車。',
     sources: [source('機場接駁', 'https://www.fukuoka-airport.jp/access/bus2.html'), source('西鐵直達巴士', 'https://www.nishitetsu.jp/userfiles/page_contents/2870e9f25916adb1d92af8328e6b4d89.pdf'), source('西鐵假期班表', 'https://www.nishitetsu.jp/userfiles/page_contents/d48afcea421d0a4f6cb80e33eece8e5c.pdf')],

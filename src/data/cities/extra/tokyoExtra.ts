@@ -513,7 +513,7 @@ const SEEDS: CompactVenueSeed[] = [
   },
   {
     id: 'tyo-ueno-park-zoo',
-    name: '上野恩賜公園＆上野動物園',
+    name: '上野動物園（上野恩賜公園內）',
     jpName: '上野恩賜公園・恩賜上野動物園',
     area: '淺草・上野',
     category: '景點設施',

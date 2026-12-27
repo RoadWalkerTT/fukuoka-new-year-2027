@@ -71,6 +71,26 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  'tyo-donki-shibuya': {
+    url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=442',
+    summary: '分店官頁通常24小時營業；未查獲本年度假日專表，不保證節日每個服務櫃檯都開。澀谷跨年倒數取消並有交通管制。',
+  },
+  'tyo-donki-shinjuku': {
+    url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=29',
+    summary: '分店官頁通常24小時營業；未查獲本年度假日專表，不保證節日每個服務櫃檯都開。',
+  },
+  'tyo-takeshita-street': {
+    url: 'https://www.takeshita-street.com/news.html',
+    summary: '商店街活動12/19–1/11；各商戶營業時間不同，沒有全街統一年末年始時刻。請核對個別店舖。',
+  },
+  'tyo-ameyoko': {
+    url: 'https://t-navi.city.taito.lg.jp/spot/1033',
+    summary: '阿美橫町沒有全街統一年末年始時刻；各店另查，Ameyoko Plaza一般10:00–20:00不代表全街。',
+  },
+  'tyo-akiba-radio-kaikan': {
+    url: 'https://akihabara-radiokaikan.co.jp/30730/',
+    summary: '會館各店時刻不同：4F AmiAmi 1/1–3 10:00–20:00，7F DOLK 12/30–1/1休、1/2 12:00–18:00；9F Card Labo 1/1 10:00–18:00。其他店及全館統一時刻未確認。',
+  },
   'fuk-donki-nakasu': {
     url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=278',
     summary: '分店官方通常24小時營業；尚未查獲2026–2027特別營業公告，節日出發前核對分店。',
