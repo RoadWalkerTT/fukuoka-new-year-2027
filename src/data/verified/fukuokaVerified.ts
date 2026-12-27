@@ -33,11 +33,12 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'amu-plaza-hakata': {
+    officialUrl: 'https://www.jrhakatacity.com/newsevent/detail/?cd=000904',
     verificationNote:
-      '已驗證（jrhakatacity.com 2026–2027 官方公告）：12/31（四）B1F–8F 10:00–18:00（9–10F くうてん 11:00–15:00）、1/1（五）1F–8F 與くうてん休館（B1F 部分休業）、1/2（六）初売り恢復通常營業',
+      '已驗證（jrhakatacity.com 2026–2027 官方公告）：12/31（四）B1F–8F 10:00–18:00（9–10F くうてん 11:00–15:00）、1/1（五）1F–8F 主樓及くうてん休館（B1F 部分休業、2F Starbucks 例外）、1/2（六）初売り恢復通常營業',
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00' }, {
       '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '9–10F くうてん 11:00–15:00' },
-      '2027-01-01': { status: 'closed', hours: '1F–8F 休館', note: '9–10F 休館、B1F 部分休業；DEITOS 另行營業' },
+      '2027-01-01': { status: 'closed', hours: '1F–8F 休館', note: '9–10F 休館；B1F McDonald 11:00–21:00 等指定店及 2F Starbucks 例外；DEITOS 另行營業' },
       '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '初売り（視人潮提前開門）' },
       '2027-01-03': { status: 'hatsuuri', hours: '10:00–20:00' },
     }),
@@ -53,13 +54,14 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'kitte-hakata': {
+    officialUrl: 'https://hakata.jp-kitte.jp/event/item_eventnews.jsp?id=211',
     verificationNote:
       '已驗證（0101.co.jp、jp-kitte.jp 2026–2027 官方公告）：博多丸井 12/31（四）10:00–18:30、1/1（五）全館休館、1/2（六）10:00–18:30 初売り縮時、1/3（日）起恢復 10:00–21:00（KITTE 餐廳與個別專櫃略有差異）',
-    floorNotes: '博多丸井 12/31 與 1/2 均營業至 18:30；1/1 全館休館（B1F 極少數獨立專櫃除外）；KITTE 餐飲樓層各店時刻依官網公告。',
+    floorNotes: '博多丸井 12/31 與 1/2 10:00–18:30；KITTE 12/31 最遲21:00，1/2餐飲樓層正常營業（各店另計）；1/1 全館休館。',
     schedule: mkVerified({ status: 'open', hours: '10:00–21:00', note: '餐飲至 23:00' }, {
-      '2026-12-31': { status: 'short', hours: '10:00–18:30', note: '博多丸井縮時至 18:30（部分餐廳至 21:00）' },
+      '2026-12-31': { status: 'short', hours: '丸井 10:00–18:30', note: 'KITTE 餐飲最遲21:00（各店另計）' },
       '2027-01-01': { status: 'closed', hours: '全館休館' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:00–18:30', note: '博多丸井初売り・提前於 18:30 閉館' },
+      '2027-01-02': { status: 'hatsuuri', hours: '丸井 10:00–18:30', note: 'KITTE 餐飲正常營業（各店另計）' },
       '2027-01-03': { status: 'hatsuuri', hours: '10:00–21:00', note: '恢復通常營業' },
     }),
   },
@@ -84,14 +86,16 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'daimaru-fukuoka': {
+    officialUrl: 'https://note.com/daimaru_fukuoka/n/nd0365cbd42ce',
+    floorNotes: '通常本館B2–1F、東館B2–2F至20:00；本館2–8F、東館3–5F至19:00；餐廳與個別專櫃另計。1/3、1/4本館8F催場休業。',
     verificationNote:
-      '已驗證（daimaru-fukuoka.jp、konohen.media、rec-coffee.com 2026–2027 公開資料）：12/31（四）10:00–18:00（食品 09:30 開）、1/1（五）與 1/2（六）連休兩日、1/3（日）09:00 初売り',
+      '已驗證（大丸福岡天神店 12/15 官方公告）：12/31（四）10:00–18:00（食品 09:30 開）、1/1（五）與 1/2（六）連休兩日、1/3（日）09:00 初売り',
     highlightTag: '1/1 與 1/2 全館休館・1/3 09:00 初売り',
-    schedule: mkVerified({ status: 'open', hours: '10:00–20:00' }, {
+    schedule: mkVerified({ status: 'open', hours: '10:00–19:00／20:00', note: '本館B2–1F、東館B2–2F至20:00；主要其他樓層至19:00' }, {
       '2026-12-31': { status: 'short', hours: '10:00–18:00', note: '本館・東館 B2 食品 09:30–18:00' },
       '2027-01-01': { status: 'closed', hours: '全館休館' },
       '2027-01-02': { status: 'closed', hours: '全館休館', note: '連休兩日・明日初売り' },
-      '2027-01-03': { status: 'hatsuuri', hours: '09:00–20:00', note: '新春初売り（提早 1 小時開門）' },
+      '2027-01-03': { status: 'hatsuuri', hours: '09:00–19:00／20:00', note: '本館B2–1F、東館B2–2F至20:00；其他主要樓層至19:00；本館8F催場休' },
     }),
   },
   'one-fukuoka': {
@@ -167,12 +171,15 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'teamlab-ezo': {
+    officialUrl: 'https://e-zofukuoka.com/news/info/2026113038695/',
     verificationNote:
-      '已驗證（e-zofukuoka.com 2026–2027 官方公告）：4F–RF 遊樂設施（含 teamLab Forest）12/31（四）09:00–18:00、1/1（五）11:00–18:00、1/2（六）至 1/4（一）10:00–19:00（旺季費率）；12/29、12/30、1/5 確切時刻待核對官網行事曆',
-    floorNotes: '12/31 09:00–18:00、1/1 11:00–18:00、1/2–1/4 10:00–19:00（RF 絕景三兄弟至 18:00）；1F 前廣場 1/1–1/4 舉辦新春列車活動 10:00–16:00；3F 餐飲與劇場另計。',
+      '已驗證（e-zofukuoka.com 2026–2027 官方公告）：4F–RF 遊樂設施（含 teamLab Forest）12/31（四）09:00–18:00、1/1（五）10:00–18:00、1/2（六）至 1/4（一）10:00–19:00（旺季費率）；12/29–30 09:00–19:00；1/5 不在特別公告範圍，請查行事曆',
+    floorNotes: '12/29–30 09:00–19:00、12/31 09:00–18:00、1/1 10:00–18:00、1/2–1/4 10:00–19:00（RF 絕景三兄弟至 18:00）；1F 前廣場 1/1–1/4 舉辦新春列車活動 10:00–16:00；3F 餐飲與劇場另計。',
     schedule: mkVerified(UV('當日確切時刻尚未公布，請核對官網'), {
+      '2026-12-29': { status: 'special', hours: '09:00–19:00', note: '4F–RF遊樂設施，RF至18:00' },
+      '2026-12-30': { status: 'special', hours: '09:00–19:00', note: '4F–RF遊樂設施，RF至18:00' },
       '2026-12-31': { status: 'short', hours: '09:00–18:00', note: '大晦日 09:00 開館・18:00 閉館（旺季費率）' },
-      '2027-01-01': { status: 'short', hours: '11:00–18:00', note: '元旦 11:00 開館・18:00 閉館（廣場新春活動 10:00–16:00）' },
+      '2027-01-01': { status: 'short', hours: '10:00–18:00', note: '元旦 10:00 開館・18:00 閉館（廣場新春活動 10:00–16:00）' },
       '2027-01-02': { status: 'special', hours: '10:00–19:00', note: 'RF 絕景三兄弟至 18:00・廣場新春活動' },
       '2027-01-03': { status: 'special', hours: '10:00–19:00', note: 'RF 絕景三兄弟至 18:00・廣場新春活動' },
       '2027-01-04': { status: 'special', hours: '10:00–19:00', note: 'RF 絕景三兄弟至 18:00・廣場新春活動最終日' },
@@ -281,6 +288,9 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'fuk-ming-hakata': {
+    officialUrl: 'https://ming.or.jp/news/detail395.html',
+    floorNotes: 'MING物販12/31 09:00–19:00，1/1休館，1/2 09:00–21:00。マイング橫丁各餐廳另查12/22公告。',
+    insiderTip: '1/1 買手信可改博多 DEITOS みやげもん市場；MING 1/2 09:00 初売り。',
     verificationNote:
       '已驗證（ming.or.jp 2026–2027 官方公告）：12/30（三）09:00–21:00、12/31（四）09:00–19:00、1/1（五）全館休館、1/2（六）09:00–21:00 初売り恢復通常營業',
     highlightTag: '12/31 至 19:00・1/1 全館休館・1/2 09:00 初売り',
@@ -302,24 +312,26 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'fuk-nagahama-fish-market': {
+    officialUrl: 'https://www.city.fukuoka.lg.jp/nosui/sengyo/life/sengyosijoukarenda_r9.html',
+    floorNotes: '市批發市場12/31–1/4休市、1/5初市；市場會館餐飲屬獨立店舖，假日營業時刻未確認。',
     verificationNote:
       '已驗證（fukuoka.lg.jp 福岡市中央批發市場鮮魚市場令和 8・9 年休場日公告）：2026/12/31（四）臨時休場日、2027/01/01（五）至 01/04（一）正月休市、1/5（二）新春初市開場（市場會館餐飲依個別店家為準）',
     highlightTag: '12/31–1/4 鮮魚市場休市・1/5 初市開場',
-    insiderTip: '批發拍賣區不開放一般採買（2027 年 1–3 月亦無市民感謝日）；市場會館 1F 餐飲（如おきよ食堂、市場ずし魚辰）多配合 12/31–1/3 或 1/4 公休，出發前務必核對各店公告。',
-    schedule: mkVerified({ status: 'closed', hours: '鮮魚市場休市', note: '市場會館餐飲多數休業，依各店公告' }, {
+    insiderTip: '一般市民不可購買批發水產；市場會館餐廳各自營業，請先確認欲前往之餐廳，不要將批發日曆當作全館營業時刻。',
+    schedule: mkVerified({ status: 'special', hours: '批發市場休市／餐飲未確認', note: '市場會館各店獨立營業' }, {
       '2026-12-29': { status: 'open', hours: '市場年末開場', note: '市場會館各餐飲依個別時段營業' },
-      '2026-12-30': { status: 'open', hours: '市場年末開場', note: '市場會館多營業至本日（售完為止）' },
-      '2026-12-31': { status: 'closed', hours: '市場臨時休場日', note: '令和 8 年公式臨時休場・市場會館多數休業' },
-      '2027-01-05': { status: 'special', hours: '新春初市開場', note: '市場恢復開場・市場會館陸續開工' },
+      '2026-12-30': { status: 'open', hours: '市場年末開場', note: '市場會館各餐飲依個別時段營業' },
+      '2026-12-31': { status: 'special', hours: '批發市場休市／餐飲未確認', note: '令和8年官方臨時休場，非市場會館全館休' },
+      '2027-01-05': { status: 'special', hours: '新春初市開場', note: '批發市場恢復開場；會館餐飲各店時段仍未確認' },
     }),
   },
   'fuk-maizuru-castle': {
     officialUrl: 'https://yokanavi.com/events/274536',
     verificationNote: '已驗證（福岡市官方觀光資訊）：戶外城跡步道開放，探訪館 12/29–1/3 休；付費 teamLab 福岡城跡光之祭 12/29–31 18:15–22:00、1/1–5 18:30–22:00（21:30 最終入場）。12/29–31、1/1–3 須預約指定時段票，售罄不售現場票。',
     highlightTag: '戶外步道與付費夜展分開・12/29–1/3 夜展需指定時段票',
-    floorNotes: '福岡城むかし探訪館 12/29–1/3 休、1/4 起 09:00–17:00。夜間展覽區另計；天氣可能影響作品展示。',
+    floorNotes: '福岡城むかし探訪館 12/29–1/3 休、1/4 起 09:00–17:00。天守台展望台12/29重開；當日1–4號停車場約13:00前停用；鴻臚館跡展示館裝修至2027年3月下旬休。夜展另計。',
     schedule: mkVerified({ status: 'special', hours: '戶外步道開放', note: '探訪館休館' }, {
-      '2026-12-29': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
+      '2026-12-29': { status: 'special', hours: '光之祭 18:15–22:00', note: '天守台展望台重開；1–4號停車場約13:00前停用；付費指定時段票，最終入場21:30' },
       '2026-12-30': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
       '2026-12-31': { status: 'special', hours: '光之祭 18:15–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
       '2027-01-01': { status: 'special', hours: '光之祭 18:30–22:00', note: '付費指定時段票；探訪館休；最終入場21:30' },
@@ -373,15 +385,16 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'fuk-sarakurayama': {
+    officialUrl: 'https://www.sarakurayama-cablecar.co.jp/news/jitan/',
     verificationNote:
-      '已驗證（sarakurayama-cablecar.co.jp、kitakyushu.lg.jp、crossroadfukuoka.jp 2026–2027 官方公告）：12/29（二）週二運休、12/31（四）10:00–17:00、1/1（五）04:30–17:00 初日出特別運行、1/2（六）起冬季通常 10:00–20:00（1/5 週二特別運行）',
+      '已驗證（sarakurayama-cablecar.co.jp、kitakyushu.lg.jp、crossroadfukuoka.jp 2026–2027 官方公告）：12/29（二）週二運休、12/31（四）10:00–17:00、1/1（五）04:30–17:00 初日出特別運行、1/2（六）起冬季通常 10:00–20:00；1/5 適逢週二例休，未確認特別運行',
     highlightTag: '1/1 04:30 初日出早朝運行・注意 12/29 週二運休',
-    insiderTip: '1/1 初日出特別運行（日出約 07:20）早朝售票時段 04:30–09:50 多僅收現金，山頂標高 622 公尺極寒務必做好防風保暖；強風濃霧時可能停駛。',
+    insiderTip: '1/1 初日出特別運行（日出約 07:20）早朝售票時段 04:30–09:50 只收現金，山頂標高 622 公尺極寒務必做好防風保暖；強風濃霧時可能停駛。',
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '冬季通常營業（上行末班 19:20）' }, {
       '2026-12-29': { status: 'closed', hours: '週二定休運休', note: '固定保養檢修運休日' },
       '2026-12-31': { status: 'short', hours: '10:00–17:00', note: '大晦日縮短營業（上行末班 16:20）' },
       '2027-01-01': { status: 'special', hours: '04:30–17:00', note: '初日出特別運行（上行末班 16:20；早朝售票多限現金）' },
-      '2027-01-05': { status: 'special', hours: '10:00–20:00', note: '逢週二但屬特別運行日（上行末班 19:20）' },
+      '2027-01-05': { status: 'closed', hours: '週二例休（未確認特別運行）', note: '營運方通常週二停駛，出發前查官方最新安排' },
     }),
   },
   'fuk-mojiko-kaikyo-plaza': {
@@ -451,6 +464,7 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
   'fuk-kamado-shrine': {
     officialUrl: 'https://kamadojinja.or.jp/information/1164/',
     verificationNote: '已驗證授與所（竈門神社 12/22 公告）：1/1 延續除夕開放至23:00；1/2 07:00–22:00；1/3 07:00–21:00；1/4 起通常08:30–18:00（因應人流調整）。不代表境內開閉門時段。',
+    insiderTip: '1/1–1/3 まほろば社區巴士停駛；請預先核對替代交通或步行上山，切勿依賴首班車。',
     highlightTag: '授與所特別延長開放・參拜時間另查',
     schedule: mkVerified(UV('參拜、授與所當日確切時間未確認'), {
       '2026-12-31': UV('授與所延續除夕至元旦，除夕開所時間未公布'),
@@ -459,6 +473,59 @@ export const FUKUOKA_VERIFIED: Record<string, VerifiedVenueRecord> = {
       '2027-01-03': { status: 'special', hours: '授與所 07:00–21:00', note: '時間預定，可能調整' },
       '2027-01-04': { status: 'special', hours: '授與所 08:30–18:00', note: '基本通常時間，視現場調整' },
       '2027-01-05': { status: 'special', hours: '授與所 08:30–18:00', note: '基本通常時間，視現場調整' },
+    }),
+  },
+
+  'fuk-hakata-ichibangai': {
+    officialUrl: 'https://hakata-1bangai.com/news/detail323.html',
+    verificationNote: '博多一番街 12/21 官方公告：12/30 通常營業，12/31 多數店至20:00，1/1 只有六間營業；1/2 恢復通常（各店另計）。',
+    highlightTag: '元旦只有六間餐廳營業',
+    floorNotes: '元旦：因幡烏龍09:00–19:30、龍虎11:00–18:00、百菜10:00–20:00、一幸舍10:00–17:00、かなや07:00–23:00、もつ鍋おおやま11:00–23:00。',
+    insiderTip: '先查個別餐廳營業時間。12/31 多數至20:00、第二一幸舍至22:00、かなや至23:00。',
+    schedule: mkVerified(UV('各店當日特別時刻未確認；通常範圍07:00–23:00'), {
+      '2026-12-30': { status: 'open', hours: '07:00–23:00（各店）' },
+      '2026-12-31': { status: 'short', hours: '多數餐廳至20:00', note: '第二一幸舍至22:00、かなや至23:00' },
+      '2027-01-01': { status: 'special', hours: '僅六間餐廳營業', note: '因幡09:00–19:30、龍虎11:00–18:00、百菜10:00–20:00、一幸舍10:00–17:00、かなや07:00–23:00、大山11:00–23:00' },
+      '2027-01-02': { status: 'open', hours: '07:00–23:00（各店）', note: '兩間店21:30閉店' },
+    }),
+  },
+  'fuk-yodobashi-hakata': {
+    officialUrl: 'https://www.yodobashi.com/ec/support/news/2612040033654/index.html',
+    verificationNote: 'Yodobashi 2026–2027 官方表：12/31 09:30–20:00；1/1 08:00–21:00；1/2–3 09:30–21:00；1/4起通常09:30–22:00。',
+    highlightTag: '元旦08:00開門・家電店營業',
+    floorNotes: '網購店取24小時與商店營業分開；Lopia及其他商戶另查。',
+    insiderTip: '元旦08:00家電店開門，其他樓層商戶時間不一。',
+    schedule: mkVerified({ status: 'open', hours: '09:30–22:00', note: '家電店通常營業；商場內其他店另計' }, {
+      '2026-12-31': { status: 'short', hours: '09:30–20:00' },
+      '2027-01-01': { status: 'hatsuuri', hours: '08:00–21:00' },
+      '2027-01-02': { status: 'short', hours: '09:30–21:00' },
+      '2027-01-03': { status: 'short', hours: '09:30–21:00' },
+    }),
+  },
+  'fuk-yanagibashi-market': {
+    officialUrl: 'https://yanagibashi-rengo.net/news/2026%E5%B9%B4%E6%9C%AB%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E3%81%97%E3%82%89%E3%81%9B/',
+    verificationNote: '柳橋連合市場協會12/24公告：年末營業至12/31，1/5新春初賣；1/1–4原則休市，店舖個別時刻不一。',
+    highlightTag: '年末至12/31・1/5初賣',
+    floorNotes: '各店開門及售罄時間另計。',
+    insiderTip: '海鮮採買建議12/29–30上午，1/5起再查各店。',
+    schedule: mkVerified({ status: 'closed', hours: '市場原則休市', note: '個別店另查' }, {
+      '2026-12-29': { status: 'open', hours: '年末營業（各店）' },
+      '2026-12-30': { status: 'open', hours: '年末營業（各店）' },
+      '2026-12-31': { status: 'special', hours: '年末最終營業日（各店）' },
+      '2027-01-05': { status: 'hatsuuri', hours: '新春初賣（各店）' },
+    }),
+  },
+  'fuk-outlets-kitakyushu': {
+    officialUrl: 'https://the-outlets-kitakyushu.aeonmall.com/news/detail/6847',
+    verificationNote: 'THE OUTLETS KITAKYUSHU 官方年末年始表：12/31物販/food court 10:00–18:00、餐廳11:00–18:00；1/1–3物販正常10:00–20:00、food court/餐廳10:00–21:00。',
+    highlightTag: '元旦10:00開門・初売り',
+    floorNotes: '1/1–3 Starbucks 09:00–21:00、Doutor 09:00–20:00。Space LABO 12/29–1/1休、THE SQUASH 12/29–1/2休、GLOBAL GATEWAY 12/28–1/4休。',
+    insiderTip: '注意北九州Outlet與相連AEON MALL元旦開門時間不同；先查所選店舖。',
+    schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '物販通常時間，餐廳各店另計' }, {
+      '2026-12-31': { status: 'short', hours: '10:00–18:00', note: 'food court10:00–18:00、餐廳11:00–18:00' },
+      '2027-01-01': { status: 'hatsuuri', hours: '10:00–20:00', note: 'food court/餐廳10:00–21:00；Space LABO與THE SQUASH休' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: 'food court/餐廳10:00–21:00；THE SQUASH休' },
+      '2027-01-03': { status: 'hatsuuri', hours: '10:00–20:00', note: 'food court/餐廳10:00–21:00' },
     }),
   },
 }

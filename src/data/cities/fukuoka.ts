@@ -43,7 +43,7 @@ export const FUKUOKA_CITY: CityConfig = {
       label: '元旦 1/1 照常開逛',
       tone: 'pine',
       title: '運河城・LaLaport・鳥栖',
-      body: '天神與博多百貨全休，請善用元旦營業據點與百道濱海灣線。',
+      body: '天神與博多主要百貨休館（指定店例外），請善用元旦營業據點與百道濱海灣線。',
     },
     {
       label: '跨年夜交通',

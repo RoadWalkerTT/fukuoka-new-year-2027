@@ -123,9 +123,9 @@ export const DAYS: DayMeta[] = [
     weekday: '五',
     jpLabel: '元旦',
     tag: '分流關鍵日',
-    headline: '天神・博多百貨全館休館，運河城・LaLaport・鳥栖開跑初売り',
+    headline: '天神・博多主要百貨休館（部分店例外），運河城・LaLaport・鳥栖開跑初売り',
     strategy:
-      '最容易踩雷的一天。博多阪急、AMU PLAZA（1F–8F）、岩田屋、三越、大丸、PARCO、天神地下街與 ONE FUKUOKA 均公休；請將購物集中於運河城、LaLaport、MARK IS 或鳥栖 Outlets，景點則選擇太宰府、福岡塔、海洋世界與 teamLab。',
+      '最容易踩雷的一天。博多阪急、AMU PLAZA 主商業區（指定店例外）、岩田屋、三越、大丸、PARCO、天神地下街與 ONE FUKUOKA 均公休；請將購物集中於運河城、LaLaport、MARK IS 或鳥栖 Outlets，景點則選擇太宰府、福岡塔、海洋世界與 teamLab。',
     crowdLevel: '極高',
   },
   {
@@ -136,7 +136,7 @@ export const DAYS: DayMeta[] = [
     tag: '全城福袋爆發日',
     headline: '天神與博多兩大商圈 10:00 同步開戰，部分商場縮短至 18:00',
     strategy:
-      '博多阪急、AMU PLAZA、KITTE、岩田屋、三越、PARCO、SOLARIA 與 ONE FUKUOKA 全數啟動新年初売り，人潮達全年峰值。熱門品牌福袋現今多採線上預購，建議提前 45 分鐘排隊入場並留意 18:00 提前打烊場館。',
+      '博多阪急、AMU PLAZA、KITTE（丸井縮時）、岩田屋、三越、PARCO、SOLARIA 與 ONE FUKUOKA 全數啟動新年初売り，人潮達全年峰值。熱門品牌福袋現今多採線上預購，建議提前 45 分鐘排隊入場並留意 18:00 提前打烊場館。',
     crowdLevel: '極高',
   },
   {
@@ -167,9 +167,9 @@ export const DAYS: DayMeta[] = [
     weekday: '二',
     jpLabel: '通常營業',
     tag: '全館恢復常態',
-    headline: '福岡市美術館重新開館，全城商業與文化設施全面回歸正常',
+    headline: '福岡市美術館重新開館，部分商業與文化設施恢復正常',
     strategy:
-      '所有休館設施全面重開，博多站前「光の街・博多」15 週年燈飾仍持續點燈至 1 月 11 日，是兼顧低人潮與冬季氛圍的理想尾聲日。',
+      '多處休館設施重開，皿倉山纜車週二例休（未確認特殊運行），博多站前「光の街・博多」15 週年燈飾仍持續點燈至 1 月 11 日，是兼顧低人潮與冬季氛圍的理想尾聲日。',
     crowdLevel: '平緩',
   },
 ]
@@ -948,7 +948,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     timeText: '展望室 09:30–22:00（最遲 21:30 入場）；外牆點燈 1/1 00:00–00:30，及 1/1–1/11 每晚 17:00–23:00（日本時間）',
     location: '福岡塔南側廣場 / BOSS E・ZO FUKUOKA 周邊',
     summary:
-      '百道濱海灣區為元旦重要觀光娛樂聚落。福岡塔 2027 年官方公告不舉辦早朝初日出營業，維持 09:30–22:00 正常開館並於 1/1–1/11 點亮「祝 2027」新年點燈；BOSS E・ZO 於 1/1 營業 11:00–18:00 並舉辦新春鐵道樂園。',
+      '百道濱海灣區為元旦重要觀光娛樂聚落。福岡塔 2027 年官方公告不舉辦早朝初日出營業，維持 09:30–22:00 正常開館並於 1/1–1/11 點亮「祝 2027」新年點燈；BOSS E・ZO 4F–RF 於 1/1 營業 10:00–18:00 並舉辦新春鐵道樂園。',
     highlights: [
       '福岡塔 1/1–1/11 晚間點亮「祝 2027」限定塔身燈飾（注意：今年無早朝初日出開放）',
       '福岡塔南側廣場冬季限定「Seaside Momochi ICE SKATING PARK」',
@@ -995,7 +995,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
       '福岡新年折扣呈現鮮明三階段：1/1 由大型商場與 Outlets 領跑，1/2 天神與博多百貨全面開戰，1/3 則由大丸福岡天神店常態錯峰接棒。',
     highlights: [
       '第一波（1/1）：鳥栖 Outlets（09:00 開）、博多運河城、LaLaport 福岡、MARK IS',
-      '第二波（1/2）：博多阪急、AMU PLAZA、KITTE、岩田屋、三越、PARCO、SOLARIA、天神地下街、ONE FUKUOKA',
+      '第二波（1/2）：博多阪急、AMU PLAZA、KITTE（丸井縮時）、岩田屋、三越、PARCO、SOLARIA、天神地下街、ONE FUKUOKA',
       '第三波（1/3）：大丸福岡天神店 09:00 初売り（1/1–2 休業）',
     ],
     tip: '近年熱門日本服飾與美妝福袋多轉為 12 月中旬前線上預購或抽選，現場搶購請鎖定食品、伴手禮與冬季服飾 3 至 5 折現貨折扣。',

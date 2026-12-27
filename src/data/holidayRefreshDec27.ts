@@ -12,6 +12,18 @@ const rules: Rule[] = [
     text: '太宰府市社區巴士「まほろば號」1/1–3停駛；不要依賴此車前往竈門神社。先核對替代交通。',
     sources: [source('太宰府官方觀光公告', 'https://dazaifu.org/events/event5692/')],
   }},
+  { city: 'fukuoka', id: 'fuk-itoshima-bus', operator: '昭和巴士', route: '糸島海岸交通', from: '2026-12-30', to: '2027-01-03', ids: ['fuk-itoshima-futamigaura'], note: {
+    text: '12/30–1/3 糸島サンセットライン全部停駛，西の浦線快速全停；普通班採特別班表，出發前核對站名及方向。二見浦（月と太陽糸島茶房前）返九大學研都市末18:26，PALM BEACH末18:27。',
+    sources: [source('昭和巴士假期公告', 'https://www.showa-bus.jp/2026/12/17/newyear_202526/'), source('西の浦線普通班時刻表', 'https://www.showa-bus.jp/wp-content/uploads/2026/12/3_16_nishinoura_newyearholidayseason2_20261230.pdf')],
+  }},
+  { city: 'fukuoka', id: 'fuk-maizuru-reopening', operator: '舞鶴公園', route: '城跡展望台・停車場', from: '2026-12-29', to: '2026-12-29', ids: ['fuk-maizuru-castle'], note: {
+    text: '福岡城天守台展望台12/29重開；當日1–4號停車場約13:00前停用，鴻臚館跡展示館裝修至2027年3月下旬休館。夜展另計。',
+    sources: [source('舞鶴公園管理公告', 'https://www.midorimachi.jp/park/info.php?code=302001'), source('探訪館利用案內', 'https://fukuokajyo.com/facility/mukashi-tanboukan/')],
+  }},
+  { city: 'fukuoka', id: 'fuk-mojiko-retro-line', operator: '門司港觀光列車', route: '潮風號', from: '2026-12-29', to: '2027-01-05', ids: ['mojiko-retro','fuk-mojiko-kaikyo-plaza'], note: {
+    text: '門司港懷舊觀光列車潮風號2026/12/27後停運，2027/1/9才重開；門司港展望室與海峽廣場各自營業。',
+    sources: [source('潮風號官方公告', 'https://www.retro-line.net/blog/6371/')],
+  }},
   { city: 'oita', id: 'oit-kuju-road', operator: '九重滑雪場', route: '冬季道路', from: '2026-12-29', to: '2027-01-05', ids: ['oit-kuju-ski-resort'], note: {
     text: '12/27官方道路狀況：普通輪胎不能通行，需冬胎或金屬防滑鏈；屬當日路況，出發前再確認道路、雪況及纜車。',
     sources: [source('九重營業公告', 'https://www.kujyuski.co.jp/media-contents/165'), source('12/27 道路公告', 'https://www.kujyuski.co.jp/media-contents/166')],

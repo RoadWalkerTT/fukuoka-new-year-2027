@@ -71,6 +71,30 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  'fuk-donki-nakasu': {
+    url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=278',
+    summary: '分店官方通常24小時營業；尚未查獲2026–2027特別營業公告，節日出發前核對分店。',
+  },
+  'fuk-donki-tenjin': {
+    url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=461',
+    summary: '分店官方通常24小時營業；尚未查獲2026–2027特別營業公告，節日出發前核對分店。',
+  },
+  'fuk-itoshima-futamigaura': {
+    url: 'https://kanko-itoshima.jp/spot/sakuraihutamigaura/',
+    summary: '戶外海岸無統一營業時間，餐廳及停車場另查；12/30–1/3 糸島サンセットライン及西の浦線快速全部停駛，普通班特別時刻表另查。',
+  },
+  'fuk-kawabata-shotengai': {
+    url: 'https://hakata.or.jp/news/70761/',
+    summary: '商店街協會事務所12/26–1/3休，不是各店集體休業；各店假日營業時間未確認。',
+  },
+  'fuk-jotenji-temple': {
+    url: 'https://yokanavi.com/features/120388',
+    summary: '庭園一般不向公眾開放，特殊公開活動除外；2026–2027初詣開門未確認。',
+  },
+  'fuk-atago-shrine': {
+    url: 'https://gofukuoka.jp/zh-tw/events/detail/258e309f-4b99-401f-8a2e-a471cae0c897',
+    summary: '市官方觀光確認1/1 03:00祭典；非全天開門或授與所時段證明，參拜時刻未確認。',
+  },
   'fuk-miyajidake-shrine': {
     url: 'https://www.miyajidake.or.jp/news/topics/%E5%88%9D%E8%A9%A3%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-2',
     summary: '交通管制已公布；參拜時間未確認。1/1–3 10:00–16:00 JR福間站↔消防會館免費送迎；1/4 08:30–19:00 西鐵1-1改道不停宮地嶽神社前，改消防會館前下車。',
@@ -81,7 +105,7 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
   },
   'fuk-nokonoshima-island': {
     url: 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html',
-    summary: '公園正月特殊時段尚未確認；能古島往姪浜1/1–3市營渡船特別班表：1/1–2末班20:45、1/3末班21:45；公園本身時段另查。',
+    summary: '公園正月特殊時段尚未確認；12/7起園內烏冬店停業，部分菜式轉其他餐廳。能古島往姪浜1/1–3市營渡船特別班表：1/1–2末班20:45、1/3末班21:45；公園本身時段另查。',
   },
 
   "oit-amu-plaza-oita": {
