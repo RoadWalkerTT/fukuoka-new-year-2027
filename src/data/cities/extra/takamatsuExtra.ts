@@ -170,7 +170,7 @@ const SEEDS: CompactVenueSeed[] = [
   },
   {
     id: 'tak-donki-takamatsu',
-    name: '唐吉訶德高松店',
+    name: '唐吉訶德 PAW 高松店',
     jpName: 'ドン・キホーテ パウ高松店',
     area: '高松市內',
     category: '藥妝家電',
@@ -180,7 +180,7 @@ const SEEDS: CompactVenueSeed[] = [
     transit: '琴電「三條站」步行 18 分鐘，或從高松站搭計程車約 12 分鐘（鄰近國道 11 號）',
     tip: '元旦當日照常營業至深夜，適合自駕或晚間搭計程車與 YouMe Town 高松串聯掃貨，免稅櫃檯齊全且停車免費。',
     floor: '大型郊區規格賣場，完整涵蓋藥妝、四國零食、日用品、家電與行李箱。',
-    url: 'https://www.donki.com/store/shop_detail.php?shop_id=266',
+    url: 'https://www.donki-global.com/zhtw/store/shop_list.php?pid=41',
     confirmed: true,
     pop: 87,
   },

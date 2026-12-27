@@ -4,6 +4,212 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  // Takamatsu: 2026–27 individual operator notices
+    {
+      "city": "takamatsu",
+      "id": "tak-city-bus",
+      "operator": "琴電巴士",
+      "route": "市區及屋島",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "note": {
+        "text": "12/29–1/3休日班表（部分路線有例外）；1/1市中心直行及Loop停駛，1/1屋島額外兩對（JR屋島05:43/08:17出發，山上回07:42/08:54），12/31–1/2沒有夜間車。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.kotoden.co.jp/publichtm/bus/new/2026/nenmatsunenshi2026/index.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-kotohira-shrine",
+      "operator": "金刀比羅宮",
+      "route": "參拜及交通",
+      "from": "2026-12-31",
+      "to": "2027-01-05",
+      "ids": [
+        "takamatsu-kotohiragu"
+      ],
+      "note": {
+        "text": "大門12/31 06:00→1/3 20:00連續；本宮御扉12/31 07:00→1/1 19:00，1/2–3 06:00–18:00，1/4–5 07:00–17:00。授與／祈禱另計。12/30–1/17一般車禁止進境內，1/1–3神椿車場不可用。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.konpira.or.jp/articles_2026/20261206_HNY/article.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-takaya-access",
+      "operator": "觀音寺市觀光協會",
+      "route": "高屋神社",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "ids": [
+        "tak-takaya-shrine"
+      ],
+      "note": {
+        "text": "09:00–17:30僅接駁巴士，其他車須09:00前下山；有明運動場09:00起現場先到先得，現金往返成人¥2000，不可預約。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://kanonji-kanko.jp/news/%E3%80%902026-12-26%EF%BD%9E2027-1-3%E3%80%91%E9%AB%98%E5%B1%8B%E7%A5%9E%E7%A4%BE%E3%82%B7%E3%83%A3%E3%83%88%E3%83%AB%E3%83%90%E3%82%B9%E3%81%AE%E9%81%8B%E8%A1%8C%E3%83%BB%E3%83%81%E3%82%B1%E3%83%83/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-chichibu-bus",
+      "operator": "三豐市／琴平夕陽接駁",
+      "route": "父母之濱",
+      "from": "2026-12-30",
+      "to": "2027-01-03",
+      "ids": [
+        "tak-chichibugahama"
+      ],
+      "note": {
+        "text": "社區巴士12/30–1/3停駛，琴平夕陽車12/7–2/28全停。回程先確認其他交通，日落不代表低潮。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.mitoyo-kanko.com/chichibugahama/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-chichibu-winter",
+      "operator": "琴平夕陽接駁",
+      "route": "父母之濱",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "tak-chichibugahama"
+      ],
+      "note": {
+        "text": "琴平夕陽接駁冬季全線停駛（12/7–2/28）。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://kotobus-express.jp/timetable/chichibugahama/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-art-sea",
+      "operator": "四國汽船／豐島渡輪",
+      "route": "瀨戶內高速船",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "tak-chichu-art-museum",
+        "tak-art-house-project",
+        "tak-teshima-art-museum",
+        "tak-benesse-house",
+        "tak-naoshima-pumpkins"
+      ],
+      "note": {
+        "text": "12/27已發生強風高速船取消（非本期停航預測），先查當日及返程。高松–宮浦普通渡輪及高松–家浦直航與高速船不同；先到先得。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://shikokukisen.com/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-shodo-bus",
+      "operator": "小豆島觀光協會",
+      "route": "小豆島路線巴士",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "ids": [
+        "tak-angel-road",
+        "tak-kankakei-ropeway",
+        "tak-olive-park",
+        "tak-24-eyes-movie-studio"
+      ],
+      "note": {
+        "text": "12/29–1/3 Olive Bus休日班；土庄案內12/31–1/3休、池田12/29–1/3休。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://shodoshima.or.jp/new-year-holiday-hours-2026-2027/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-movie-boat",
+      "operator": "電影村渡船",
+      "route": "小豆島橄欖海灘–電影村",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "tak-24-eyes-movie-studio"
+      ],
+      "note": {
+        "text": "渡船12/1–3/12冬停，電影村仍開，請走陸路。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.24hitomi.or.jp/tw/access/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-manno-shuttle",
+      "operator": "滿濃公園",
+      "route": "琴平往返燈會",
+      "from": "2027-01-02",
+      "to": "2027-01-03",
+      "ids": [
+        "tak-manno-park"
+      ],
+      "note": {
+        "text": "1/2–3指定日收費接駁，1/4平日沒有活動接駁，先查返程。16:30後只有點燈區及停車場。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://sanukimannopark.jp/archives/39376"
+          }
+        ]
+      }
+    },
+    {
+      "city": "takamatsu",
+      "id": "tak-udon-list",
+      "operator": "香川縣觀光協會",
+      "route": "年末年始烏龍麵",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "tak-sanuki-udon-zone"
+      ],
+      "note": {
+        "text": "官方逐店假期表，1/5另查，售罄會提早休；不應假設店舖或整個區都開。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.my-kagawa.jp/news/2461"
+          }
+        ]
+      }
+    },
+
     {
       "city": "hiroshima",
       "id": "hij-holiday-tram",

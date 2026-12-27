@@ -71,6 +71,778 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Takamatsu: individual venue and transport audit, 2026-12-27.
+    "takamatsu-ritsurin": {
+      "url": "https://www.pref.kagawa.lg.jp/ritsurin/oshougatsuyotei.html",
+      "summary": "12–1月07–17全年無休；1/1免費；1/2 09:30甘酒先着100，1/3 11/14演奏；園內茶屋另計。",
+      "dates": {
+        "2027-01-01": {
+          "hours": "07:00–17:00 免費",
+          "status": "special",
+          "note": "元旦免入園費"
+        }
+      }
+    },
+    "takamatsu-mitsukoshi": {
+      "url": "https://www.mitsukoshi.mistore.jp/takamatsu.html",
+      "summary": "12/31 B1–1F及別館/壹番街10–18；本館2–7F新館2–5F10–17。1/1休，1/2重開；10–18已見直接租戶，勿稱全館。通常10–19部分例外。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–17:00／18:00",
+          "status": "short",
+          "note": "樓層各異"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "1/2 初売り，樓層各異",
+          "status": "hatsuuri",
+          "note": "部分店10–18；未見統一閉店公告"
+        }
+      }
+    },
+    "takamatsu-youmetown": {
+      "url": "https://www.izumi.jp/opentime2026_2027",
+      "summary": "12/29–30 專門10–21、直營/食品09:30–21:30；12/31 專門10–20、食品09:30–20；1/1 專門09:30–21、1/2–3 10–21，食品09:30–21；餐廳11點起。1/4–5按一般資訊另核。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "1/4–5假期專頁未列；普通專門店10–21"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "專門店10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "專門店10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "專門店10:00–20:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "專門店09:30–21:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-02": {
+          "hours": "專門店10:00–21:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "專門店10:00–21:00",
+          "status": "special"
+        }
+      }
+    },
+    "takamatsu-kotohiragu": {
+      "url": "https://www.konpira.or.jp/articles_2026/20261206_HNY/article.html",
+      "summary": "大門12/31 06至1/3 20連續；御本宮御扉12/31 07至1/1 19、1/2–3 06–18、1/4–5 07–17；授與12/31 08:30起連續，祈禱09起，1/4 07、1/5 08開始；奧社道12/31 09至1/1 19:30；1/2–3 09–17:30，1/4–5 09–16:30。12/30–1/17車禁入；1/1–3神椿停車場關。",
+      "dates": {
+        "2026-12-29": {
+          "status": "unverified",
+          "hours": "未能驗證",
+          "note": "一般時刻另確認"
+        },
+        "2026-12-30": {
+          "status": "unverified",
+          "hours": "未能驗證",
+          "note": "12/30起一般車禁入；門時刻另確認"
+        },
+        "2026-12-31": {
+          "hours": "本宮07:00起，跨年連續",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "本宮00:00–19:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "本宮06:00–18:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "本宮06:00–18:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "本宮07:00–17:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "本宮07:00–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "tak-marugamemachi-green": {
+      "url": "https://mgreen.jp/event/9456",
+      "summary": "12/31物販11–18飲食11–20；1/1休；1/2物販10–20飲食11–22；1/3通常物販11–20飲食11–22，個別例外。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "物販11:00–20:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "物販11:00–20:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "物販11:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "物販10:00–20:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "物販11:00–20:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "物販11:00–20:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "物販11:00–20:00",
+          "status": "open"
+        }
+      }
+    },
+    "tak-marugamemachi-arcade": {
+      "url": "https://www.kame3.jp/",
+      "summary": "獨立商店，Schule963 1/2 11首賣，10發整理券，不是街區統一。"
+    },
+    "tak-kawaramachi-flag": {
+      "url": "https://www.k-flag.jp/news/11427.html",
+      "summary": "12/31 18閉、1/1休、1/2–3 19閉；各店時段異，普通1–5F10–20。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "一般1–5樓10–20，個別店不同"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "18:00閉店",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "元旦休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "19:00閉店",
+          "status": "short"
+        },
+        "2027-01-03": {
+          "hours": "19:00閉店",
+          "status": "short"
+        }
+      }
+    },
+    "tak-takamatsu-orne": {
+      "url": "https://takamatsu-orne.jp/event/detail/360?hold_calendar=26-12-31~&publish_begin=26-12-21&publish_end=27-01-03",
+      "summary": "12/31北館18閉（Ace One等例外）；1/1北館閉，1F Harenohiya08–20、觀光案內09–20，南館部分營業（Kiosk06:30–22:30、Lotteria07–21:15、便當07:20–20）；1/2起通常，勿稱全館休。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "北館18:00閉（例外）",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "北館休／南館部分營業",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "通常營業，各店異",
+          "status": "open"
+        }
+      }
+    },
+    "tak-symbol-tower": {
+      "url": "https://www.symboltower.com/event/entry-3893.html",
+      "summary": "1/2–3 11–15 New Year Party；普通展望10–20天候依附，商場10–22商店各異，未確認全期特別鐘；4–5F施工注意。"
+    },
+    "tak-kitahama-alley": {
+      "url": "https://www.kitahama-alley.com/post/2026-%E5%8C%97%E6%B5%9Calley%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%90%84%E5%BA%97%E8%88%97%E3%81%AE%E5%96%B6%E6%A5%AD%E6%97%A5%E6%99%82%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+      "summary": "umie 12/30–1/2休、blue stories 12/29–1/2休、Rag/depot/Hazuki 12/31–1/2休、Aura/i am cafe 12/28–1/3休；1/1 element休，公園24h另計。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "各店2026–27公告不同；公園24小時，非商店"
+      }
+    },
+    "tak-hyogomachi": {
+      "url": "https://www.hyougomachi.com/about/about.html",
+      "summary": "獨立商戶，無統一假期鐘。"
+    },
+    "tak-minamishinmachi": {
+      "url": "https://www.ms-machi.com/info.php",
+      "summary": "資料舊期活動，無2027整街開關時間。"
+    },
+    "tak-kataharamachi": {
+      "url": "https://www.kataharamachi.com/",
+      "summary": "西部商店街各店獨立，無統一鐘。"
+    },
+    "tak-tamachi": {
+      "url": "https://machi.takexp.com/tamachi/",
+      "summary": "商戶名錄，無整街日曆。"
+    },
+    "tak-lion-dori": {
+      "url": "https://www.lion-douri-shoutengai.com/concept/",
+      "summary": "食肆各異，無整街2027鐘。"
+    },
+    "tak-donki-takamatsu": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_list.php?pid=41",
+      "summary": "PAW高松店（上天神町536）通常09:00–翌03:00，年末年始特殊時段未確認；丸龜町與屋島分店不可混淆。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "PAW高松店通常09–翌03；假期特殊鐘未確認"
+      }
+    },
+    "tak-aeon-takamatsu": {
+      "url": "https://www.aeon.jp/sc/takamatsu/event/detail/26to27eigyojikan-info.html/link_file2/af439f23-a8e1-4503-8f2c-c815324515ae.pdf",
+      "summary": "12/31專門10–20，直營1F07–22、2–3F09–21；1/1專門09–21、直營1F08–22、2–3F08–21；服務/飲食例外，1/1高松站07:20加巴士。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "日期特殊鐘未確認；店舖各異"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "專門店10:00–20:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "專門店09:00–21:00",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "tak-aeon-ayagawa": {
+      "url": "https://www.aeon.jp/sc/ayagawa/event/26to27eigyojikan-info.html",
+      "summary": "官方1/1初賣，專門店時間個別異；1/2通常10–21、1/1星巴克09–22，假期專頁全文暫不可取；勿以高松店時間替代。",
+      "dates": {
+        "2027-01-01": {
+          "status": "unverified",
+          "hours": "未能驗證",
+          "note": "元旦初賣，個別店不同；Starbucks 09–22"
+        },
+        "2027-01-02": {
+          "hours": "專門店通常10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "專門店通常10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "專門店通常10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "專門店通常10:00–21:00",
+          "status": "open"
+        }
+      }
+    },
+    "tak-ks-denki": {
+      "url": "https://www.ksdenki.co.jp/store/detail/?code=3097&prefectureCode=37",
+      "summary": "一般10–20，公司年內營業、新年初賣1/2一般例外，無本店假期確認。"
+    },
+    "tak-tamamo-park": {
+      "url": "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shisetsu/park/tamamo/tamamo_kaihou.html",
+      "summary": "12/29–31休，1/1–3 07–17免費，部分樓內公開；1/4–5普通。"
+    },
+    "tak-art-museum": {
+      "url": "https://www.city.takamatsu.kagawa.jp/museum/takamatsu/info/gaiyou.html",
+      "summary": "年度規則12/29–1/3休、星期一1/4休，1/5普通09:30–17最後30分鐘。"
+    },
+    "tak-kagawa-museum": {
+      "url": "https://www.pref.kagawa.lg.jp/documents/65143/20261211_sengo.pdf",
+      "summary": "本年度展覽休12/21–31、1/1，1/2–5含週一開09–17最後16:30。"
+    },
+    "tak-yashimaji": {
+      "url": "https://www.yashima-navi.jp/jp/yashimaru/",
+      "summary": "屋島寺、山上戶外、交流中心各自；通常交流中心09–17週二休，金土祝前21，2027特別時刻未證；1/1早班兩對，12/31–1/2無夜班。"
+    },
+    "tak-shikokumura": {
+      "url": "https://www.shikokumura.or.jp/news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%A8%E9%A7%90%E8%BB%8A%E5%A0%B4%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85/",
+      "summary": "12/23–1/4連續09:30–17，入村16:30，1/5休。12/25–1/7高松站直達接駁每天但以假期巴士公告為準。"
+    },
+    "tak-new-yashima-aquarium": {
+      "url": "https://r.goope.jp/new-yashima-aq/",
+      "summary": "改建全期休館，預定2027春重開，勿當已開。"
+    },
+    "tak-busshozan-onsen": {
+      "url": "https://busshozan.com/",
+      "summary": "直接2026–27圖表12/29、1/5休；12/30–31、1/4 11起，1/1–3 09起；網站一般至24，最後23。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "週二休",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "11:00–24:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "11:00–24:00",
+          "status": "open"
+        },
+        "2027-01-01": {
+          "hours": "09:00–24:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "09:00–24:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "09:00–24:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "11:00–24:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "週二休",
+          "status": "closed"
+        }
+      }
+    },
+    "tak-iwaseo-hachimangu": {
+      "url": "https://iwaseo.com/new_year2027.php",
+      "summary": "12/31 23:30招待至派完；1/1授與00–19、1/2–3 08–18、1/4+08–17；祈禱08:30–16末受付15:45，1/4–6團體已滿建議避開。12/31–1/3原停車場停用、免費新春接駁。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "參拜開門鐘未確認；授與與祈禱另計"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "23:30招待（派完即止）",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "授與00:00–19:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "授與08:00–18:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "授與08:00–18:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "授與08:00–17:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "授與08:00–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "tak-tamura-shrine": {
+      "url": "https://tamurajinja.com/pray/",
+      "summary": "原有精確1/1及1/2–5鐘未見當年直告，降為未驗；普通祈禱09–17祭事例外，12/23–2/3印章紙本。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "一般祈禱09–17，祭事例外；本年度特殊門/授與未確認"
+      }
+    },
+    "tak-konzoji": {
+      "url": "https://www.kagawa-konzouji.or.jp/gyoji/shushoe.html",
+      "summary": "一般年度12/31約23:50法會1/1–3修正會，不是2027確切門/授與鐘。"
+    },
+    "tak-zentsuji": {
+      "url": "https://zentsuji.com/news/%E5%88%9D%E8%A9%A3%E4%BA%A4%E9%80%9A%E8%A6%8F%E5%88%B6%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-2/",
+      "summary": "當年交通規制及臨時泊車公布，非整寺開門時鐘；1/1修正會，殿/寶物館另核。"
+    },
+    "tak-marugame-castle": {
+      "url": "https://www.city.marugame.lg.jp/site/castle/7454.html",
+      "summary": "一般天守09–16:30最後16，舊2026元旦活動非2027；不保證日出時開天守。"
+    },
+    "tak-chichibugahama": {
+      "url": "https://www.mitoyo-kanko.com/chichibugahama/",
+      "summary": "戶外海岸潮/風影響；1/1–5低潮窗依日期，倒影不保證，勿涉水。社區巴士12/30–1/3停駛；琴平夕陽接駁12/7–2/28全停。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "戶外海岸，早段低潮窗",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "戶外海岸，社區巴士停",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "戶外海岸，社區巴士停",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "低潮窗09:00–14:30",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "低潮窗10:30–15:30",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "低潮窗12:00–17:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "低潮窗13:00–17:15",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "低潮窗14:00–17:15",
+          "status": "special"
+        }
+      }
+    },
+    "tak-takaya-shrine": {
+      "url": "https://kanonji-kanko.jp/news/%E3%80%902026-12-26%EF%BD%9E2027-1-3%E3%80%91%E9%AB%98%E5%B1%8B%E7%A5%9E%E7%A4%BE%E3%82%B7%E3%83%A3%E3%83%88%E3%83%AB%E3%83%90%E3%82%B9%E3%81%AE%E9%81%8B%E8%A1%8C%E3%83%BB%E3%83%81%E3%82%B1%E3%83%83/",
+      "summary": "12/26–1/3 09–17:30車限接駁，其他車09前下山；12/29–1/3有明運動場09起當日先着現金往返¥2000/1000。1/4–5另查一般規制。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "09:00–17:30 僅接駁車",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "未能驗證",
+          "note": "一般交通規制另核"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "未能驗證",
+          "note": "一般交通規制另核"
+        }
+      }
+    },
+    "tak-zenigata-sunae": {
+      "url": "https://kanonji-kanko.jp/news/%E3%80%90%E9%81%93%E3%81%AE%E9%A7%85%E3%81%93%E3%81%A8%E3%81%B2%E3%81%8D%E3%80%91%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-3/",
+      "summary": "公園24h；12/28–1/3綠燈17–翌06；普通日落–22；夜路暗，會館/店另。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "公園24小時／點燈17–翌06",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "公園24小時",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "公園24小時",
+          "status": "open"
+        }
+      }
+    },
+    "tak-seto-ohashi-park": {
+      "url": "https://www.setoohhashi.com/news/entry-581.html",
+      "summary": "戶外公園全期開；紀念館12/28–1/1休，1/2–3 09–17，1/4普通週一休，1/5 09–17；停車場另。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "公園開／紀念館休",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "公園開／紀念館休",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "公園開／紀念館休",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "公園開／紀念館休",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "紀念館09:00–17:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "紀念館09:00–17:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "公園開／紀念館週一休",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "紀念館09:00–17:00",
+          "status": "open"
+        }
+      }
+    },
+    "tak-shikoku-aquarium": {
+      "url": "https://shikoku-aquarium.jp/schedule/",
+      "summary": "全年09–18最後17:30，唯一公布2月保養；12/18–1/24生肖特展。"
+    },
+    "tak-utazu-rinkai-park": {
+      "url": "https://www.town.utazu.lg.jp/page/1173.html",
+      "summary": "12/7更正海ホタルCafe預定2027春開，不可推薦已營業；公園戶外與會館年末休不同，地區精確休館日未得。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "戶外公園／會館分開；Cafe預定2027春開"
+      }
+    },
+    "tak-kanamaruza": {
+      "url": "https://www.town.kotohira.kagawa.jp/soshiki/27/1270.html",
+      "summary": "一般金丸座09–17最後16:30年中無休，3/23–4/28公演閉；溫泉各旅館，無2027日期特別。"
+    },
+    "tak-manno-park": {
+      "url": "https://sanukimannopark.jp/event/winter-fantasy2026",
+      "summary": "12/29–1/1休、1/2–3 09:30–21、1/4 14–21、1/5休；16:30後僅燈區/車場；接駁1/2–3，不是1/4。"
+    },
+    "tak-yadon-park": {
+      "url": "https://www.town.ayagawa.lg.jp/docs/2023032300021/",
+      "summary": "市町普通開07–20，沒有另發2027日曆。"
+    },
+    "tak-chichu-art-museum": {
+      "url": "https://benesse-artsite.jp/news/20261222-3703.html",
+      "summary": "12/29–30 10–17、12/31 10–15最後14、1/1及1/4閉，1/2–3/1/5通常。12/21庫存非實時；新票當日、已購QR有效。 開館日10:00起現場售票，已購QR有效。"
+    },
+    "tak-benesse-house": {
+      "url": "https://benesse-artsite.jp/art/benessehouse-museum.html",
+      "summary": "一般美術館08–21最後20年中無休，非所有Benesse館/餐廳；當年獨立精確特別日沒找到。"
+    },
+    "tak-naoshima-pumpkins": {
+      "url": "https://benesse-artsite.jp/",
+      "summary": "紅黃戶外作品不同位置，天候/維護/海浪影響，無共同開放鐘。"
+    },
+    "tak-art-house-project": {
+      "url": "https://benesse-artsite.jp/news/nenmatsunenshi_2026_27.pdf",
+      "summary": "12/29–31南寺開，1/1/4閉；きんざ12/29–1/1維修，1/2–3截至12/21已售罄，庫存可變，勿用大部分屋開放代表全部。1/5部分一般開，きんざ勿依賴。南寺新票暫停網售，開館日09:30起本村 Lounge & Archive 即日購票；已購QR有效，額滿即止；個別館及開館日依官曆再核。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "南寺開／きんざ休",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "南寺開／きんざ休",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "南寺開／きんざ休",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "元旦各屋休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "南寺開／きんざ售罄（12/21）",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "南寺開／きんざ售罄（12/21）",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "週一休館",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "部分館一般10:00–16:30",
+          "status": "open"
+        }
+      }
+    },
+    "tak-teshima-art-museum": {
+      "url": "https://benesse-artsite.jp/news/20261222-3703.html",
+      "summary": "12/29–1/1休，1/2–4 10–16（普通冬季），1/5休；1/2票緊截至12/21，巴士12/29–1/3停。 開館日10:00起現場售票；已購QR有效，額滿即止。"
+    },
+    "tak-angel-road": {
+      "url": "https://www.shikokuferry.com/angel",
+      "summary": "露出預測依每日潮表，潮位與天候可使沙路不出現。勿涉水，避免入私人島地；案內/商店另有休業。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "05:47–11:47／19:04–翌01:04",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2026-12-30": {
+          "hours": "06:41–12:41／19:57–翌01:57",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2026-12-31": {
+          "hours": "07:40–13:40／20:51–翌02:51",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2027-01-01": {
+          "hours": "08:56–14:56",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2027-01-02": {
+          "hours": "00:00–03:47／10:28–16:28",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2027-01-03": {
+          "hours": "00:00–04:44／12:00–18:00",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2027-01-04": {
+          "hours": "00:00–05:37／13:05–19:05",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        },
+        "2027-01-05": {
+          "hours": "00:23–06:23／13:51–19:51",
+          "status": "special",
+          "note": "預測露出時段；受潮位風浪影響，非安全通行保證"
+        }
+      }
+    },
+    "tak-kankakei-ropeway": {
+      "url": "https://www.kankakei.co.jp/ropeway/",
+      "summary": "年末年始確認開, 冬08:30–16:30始發08:36，末班不可往返，天氣停運。"
+    },
+    "tak-olive-park": {
+      "url": "https://www.olive-pk.jp/",
+      "summary": "年末年始照常，普通08:30–17；建物/餐飲獨立，非Olive Navi。"
+    },
+    "tak-24-eyes-movie-studio": {
+      "url": "https://shodoshima.or.jp/new-year-holiday-hours-2026-2027/",
+      "summary": "電影村09–17正常年末年始，但Olive Beach到電影村的船12/1–3/12冬停；陸路替代。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "電影村渡船冬停，走陸路"
+      }
+    },
+    "tak-ogijima-megijima": {
+      "url": "https://www.onigasima.jp/tour",
+      "summary": "洞窟普通08:35–16:55末16:40全年無休，與戶外兩島不同；通常渡輪時刻，未查到新年特殊，先查回程/天候。"
+    },
+    "tak-sanuki-udon-zone": {
+      "url": "https://www.my-kagawa.jp/news/2461",
+      "summary": "官方逐店當年表12/29–31、1/1–4，非所有店；たも屋本店12/29–31 08–15、松下製麵12/29 07–15、12/30–31休，售罄早收；1/5各店。",
+      "base": {
+        "status": "unverified",
+        "hours": "未能驗證",
+        "note": "各店公告，無統一開放時間"
+      }
+    },
+    "tak-ikkaku-takamatsu": {
+      "url": "https://ikkaku.co.jp/timetable.pdf",
+      "summary": "鍛冶屋町高松店12/29 17–23、12/30 11–23、12/31休、1/1–4 11–23、1/5休；綠日不接受訂位，末點30分鐘前。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "17:00–23:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "11:00–23:00",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "大晦日休業",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "11:00–23:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "11:00–23:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "11:00–23:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "11:00–23:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "休業",
+          "status": "closed"
+        }
+      }
+    },
+
   // Hiroshima: individual operator and government checks 2026-12-27.
     "hiroshima-fukuya": {
       "url": "https://www.fukuya-dept.co.jp/honten/information/",
@@ -4900,27 +5672,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
         "status": "closed",
         "hours": "元旦休館"
       }
-    }
-  },
-  "tak-chichu-art-museum": {
-    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
-    "summary": "1/1、1/4 休館；12/31 15:00 關（14:00 最後入館）。截至 12/23 網上新票暫停，開館日 10:00 起現場售票，額滿即止；已購票 QR 仍有效，復原後按官網預約。",
-    "dates": {
-      "2027-01-01": { "status": "closed", "hours": "元旦休館" }
-    }
-  },
-  "tak-art-house-project": {
-    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
-    "summary": "各屋 1/1、1/4 休；12/29–31、1/5 きんざ休，1/2–3 截至 12/21 公告已售罄。南寺網上新票暫停期間開館日 09:30 起於本村 Lounge & Archive 即日售票，額滿即止；其他各屋按官曆。",
-    "dates": {
-      "2027-01-01": { "status": "closed", "hours": "元旦各屋休館" }
-    }
-  },
-  "tak-teshima-art-museum": {
-    "url": "https://benesse-artsite.jp/news/20261222-3703.html",
-    "summary": "12/29–1/1、1/5 休館；1/2–4 開館。網上新票暫停期間開館日 10:00 起現場售票，額滿即止。12/29–1/3 町營巴士終日停駛，部分單車租借休業，先確認島內交通。",
-    "dates": {
-      "2027-01-01": { "status": "closed", "hours": "元旦休館" }
     }
   },
   "kmj-zoo-botanical": {
