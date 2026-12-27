@@ -71,6 +71,891 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Hiroshima: individual operator and government checks 2026-12-27.
+    "hiroshima-fukuya": {
+      "url": "https://www.fukuya-dept.co.jp/honten/information/",
+      "summary": "兩館官方年度表：八丁堀12/29–30 10:30–19:30，站前10–20；除夕均10–18；1/1均休，1/2八丁堀仍休、站前10–19；1/3八丁堀09:30–19:30、站前10–20。",
+      "base": {
+        "hours": "八丁堀10:30–19:30／站前10:00–20:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "兩館10:00–18:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "兩館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "八丁堀休館／站前10:00–19:00",
+          "note": "1/2八丁堀本店仍休，不能去本店初賣",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "八丁堀09:30–19:30／站前10:00–20:00",
+          "note": "",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "hiroshima-mitsukoshi-sogo": {
+      "url": "https://www.mitsukoshi.mistore.jp/hiroshima/news_list/news_detail072111.html",
+      "summary": "官方兩店時段：三越除夕09:30–18、1/2 09–18；SOGO除夕10–18（B1/B2食品09–18）、1/2 09–19、1/3 10–19；元旦均休。",
+      "base": {
+        "hours": "三越10:30–19:30／SOGO10:00–19:30",
+        "note": "SOGO B2/B1/1F至20，餐廳另",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "三越09:30–18:00／SOGO10:00–18:00",
+          "note": "SOGO食品09–18，餐廳11起",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "兩館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "三越09:00–18:00／SOGO09:00–19:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "三越10:30–19:30／SOGO10:00–19:00",
+          "note": "",
+          "status": "special"
+        }
+      }
+    },
+    "hiroshima-the-outlets": {
+      "url": "https://www.the-outlets-hiroshima.com/news/detail/12400?t=info",
+      "summary": "兩商場不同位置，不可共用時刻。12/26 Outlet公告除夕10–18，1/1–3 09–20；AEON府中除夕10–20，1/1 09–21、1/2恢復10–21。Outlet餐飲1/1–3 10–21。",
+      "base": {
+        "hours": "Outlet10:00–20:00／AEON府中10:00–21:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "Outlet10:00–18:00／AEON府中10:00–20:00",
+          "note": "Outlet food court10–18、餐廳11–18；府中另表",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "Outlet09:00–20:00／AEON府中09:00–21:00",
+          "note": "Outlet餐飲10–21；府中AEON直營08–23",
+          "status": "hatsuuri"
+        },
+        "2027-01-02": {
+          "hours": "Outlet09:00–20:00／AEON府中10:00–21:00",
+          "note": "",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "Outlet09:00–20:00／AEON府中10:00–21:00",
+          "note": "",
+          "status": "special"
+        }
+      }
+    },
+    "hiroshima-peace-museum": {
+      "url": "https://www.city.hiroshima.lg.jp/faq/atomicbomb-peace/1001613/1002380.html",
+      "summary": "市政府：12/30–31年末休館；冬季07:30–18:00末17:30，07:30–08:30及16:30–17:30常設展入場需網上預約。1/1開，室外公園另。",
+      "base": {
+        "hours": "07:30–18:00",
+        "note": "末17:30；07:30–08:30／16:30–17:30需網上預約",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "年末休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末休館",
+          "note": "",
+          "status": "closed"
+        }
+      }
+    },
+    "hiroshima-miyajima": {
+      "url": "https://www.itsukushimajinja.jp/en/admission.html",
+      "summary": "12月冬季06:30–17（12/29、30也至17）；1/1 00–18:30、1/2–3 06:30–18:30、1/4+06:30–17:30。鎮火祭18:00另行，不等同夜間神社開門。潮汐是廣島港預測，低於100cm/高於250cm才可能有相應景象，以現場安全為準。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "06:30–17:00",
+          "note": "廣島港預測低潮07:10 28cm、高13:39 327cm；實際水位另確認",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "06:30–17:00",
+          "note": "廣島港預測低潮07:56 65cm、高14:22 307cm；實際水位另確認",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "06:30–17:00",
+          "note": "廣島港預測低潮08:45 105cm、高15:05 287cm；鎮火祭另18:00",
+          "status": "open"
+        },
+        "2027-01-01": {
+          "hours": "00:00–18:30",
+          "note": "廣島港預測日間低潮09:51 140cm、高16:01 267cm；日間不可保證步近鳥居",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "06:30–18:30",
+          "note": "低潮11:20 163cm、高17:05 254cm，非保證步近",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "06:30–18:30",
+          "note": "低潮12:49 164cm、高06:59 269cm，非保證步近",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "06:30–17:30",
+          "note": "低潮13:54 155cm、高07:57 287cm，非保證步近",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "06:30–17:30",
+          "note": "低潮14:41 142cm、高08:43 304cm，非保證步近",
+          "status": "open"
+        }
+      }
+    },
+    "hij-ekie": {
+      "url": "https://www.minamoa-ekie.jp/event/?id=43332",
+      "summary": "官網2026–27海報：食堂、伴手禮、食品區、Pokemon分區；1/1食品區KITCHEN及Pokemon休，但餐廳與伴手禮開，不能與minamoa同一休館。",
+      "base": {
+        "hours": "伴手禮08:00–21:00／餐飲11:00–22:30",
+        "note": "1F餐飲一般至22，1F KITCHEN10–21",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "伴手禮08:00–20:00／餐飲11:00–20:00",
+          "note": "KITCHEN10–20，Pokemon10–19；味彩通08–20",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "伴手禮09:00–21:00／餐飲11:00–20:00",
+          "note": "KITCHEN及Pokemon休；味彩通08–20",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "伴手禮08:00–21:00／餐飲11:00–22:30",
+          "note": "KITCHEN10–21、Pokemon10–20；餐飲部分10:30開",
+          "status": "special"
+        }
+      }
+    },
+    "hij-minamoa": {
+      "url": "https://www.minamoa-ekie.jp/event/?id=43332",
+      "summary": "官方海報1/1、1/2 B1/2F東北/3–6F休，1F與7F電影院開（店別例外）；2F西1/2開；1/3恢復通常。",
+      "base": {
+        "hours": "主要專櫃10:00–20:00",
+        "note": "6F餐飲11–22；1F/2F西等別",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "多數專櫃10:00–19:00",
+          "note": "1F／2F西10–20，6F餐廳11–20，7F電影正常",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "B1/2F/3–6F多數休",
+          "note": "1F和7F電影正常；2F北西Starbucks另",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "B1/2F東北/3–6F休",
+          "note": "1F、2F西及7F電影正常，個別店休",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "主要專櫃10:00–20:00",
+          "note": "",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "hij-parco": {
+      "url": "https://hiroshima.parco.jp/info",
+      "summary": "官網通用館別營運，2026–27年度公告社交平台未能獨立讀取，不把舊時刻作為已核實；1/1勿依賴。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "通常10:00–20:30；2027年度特別時段未確認",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "未能驗證",
+          "note": "勿依賴元旦開館，請核對官方社交公告",
+          "status": "unverified"
+        }
+      }
+    },
+    "hij-hondori": {
+      "url": "https://dive-hiroshima.com/explore/3502/",
+      "summary": "官方觀光約200店的商業街，店別日期決定；無全街新年門時。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "商戶個別營業事先查",
+        "status": "unverified"
+      }
+    },
+    "hij-shareo": {
+      "url": "https://www.shareo.net/news?b_id=330&detail=1&r_id=334",
+      "summary": "12/24年度海報：12/31 10–17、1/1全館休、1/2及1/3 10–20，1/4正常；個別食肆例外。",
+      "base": {
+        "hours": "10:00–20:00",
+        "note": "部分店異",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–17:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "note": "",
+          "status": "open"
+        }
+      }
+    },
+    "hij-orizuru-tower": {
+      "url": "https://www.orizurutower.jp/events/2402/",
+      "summary": "12/31一般展望台10–18，跨年另票20–翌01（末23:45），折紙投放至18；1/1–3一般10–18末17:30。",
+      "base": {
+        "hours": "10:00–18:00",
+        "note": "展望台末17:30",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00／20:00–翌01:00",
+          "note": "跨年活動須另票；末23:45，折紙投放18止",
+          "status": "special"
+        }
+      }
+    },
+    "hij-aqua-center": {
+      "url": "https://www.aqa-hc.com/topics/page.php?id=2455",
+      "summary": "官方R9表：除夕物販10–18餐10:30–18，元旦休，1/2–3物販10–19餐10:30–19；1/2 1F兩化妝品店09–19。正常4–6F10–19:30，1F至20，7F至22。",
+      "base": {
+        "hours": "4–6F10:00–19:30",
+        "note": "1F10–20、7F10:30–22",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "note": "餐飲10:30–18",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "10:00–19:00",
+          "note": "1F兩指定化妝品09–19，餐飲10:30–19",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "note": "餐飲10:30–19",
+          "status": "short"
+        }
+      }
+    },
+    "hij-bic-camera": {
+      "url": "https://www.biccamera.co.jp/shopguide/news/newyear/2026-2027/index.html",
+      "summary": "年度全國門店表：廣島站前店除夕及元旦10–19，其他10–20。",
+      "base": {
+        "hours": "10:00–20:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        }
+      }
+    },
+    "hij-edion-honten": {
+      "url": "https://search.edion.com/e_store/spot/detail?code=0000000101",
+      "summary": "官方搜尋索引廣島本店12/31 10–18、1/2 10–20；其餘普通10–20，元旦精確時段未核實。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "普通10–20，節日特別待核實",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "note": "",
+          "status": "special"
+        }
+      }
+    },
+    "hij-donki-hatchobori": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=301",
+      "summary": "正確八丁堀店301，一般10–翌05；八丁堀西店718 09–23:45是不同分店，年度特殊未核實。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般10:00–翌05:00，非24h；年末特別時段未核實",
+        "status": "unverified"
+      }
+    },
+    "hij-okonomimura": {
+      "url": "https://www.okonomimura.jp/",
+      "summary": "場內每間店獨立排期。桃太郎12/30提早、12/31休，不能當作全棟時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各家店年末年始個別開休",
+        "status": "unverified"
+      }
+    },
+    "hij-ekie-okonomiyaki": {
+      "url": "https://www.minamoa-ekie.jp/event/?id=43332",
+      "summary": "ekie 1F/2F餐飲區官方海報除夕/元旦11–20、1/2 11–22:30（部分10:30開）；各廣島燒店另確認，非整館一致。",
+      "base": {
+        "hours": "餐飲區11:00–22:30",
+        "note": "1F一般22，2F22:30，個別店異",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "餐飲區11:00–20:00",
+          "note": "個別店另查",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "餐飲區11:00–20:00",
+          "note": "個別店另查",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "餐飲區11:00–22:30",
+          "note": "部分10:30開，個別店另查",
+          "status": "special"
+        }
+      }
+    },
+    "hij-hiroshima-castle": {
+      "url": "https://hiroshimacastle.jp/news/news-3288/",
+      "summary": "12/24城方：天守2026/3/22閉城；二之丸12/29–31休、1/1正常；12/31–1/3光雕及天守／表御門一般燈均熄，1/4恢復。三之丸商業設施另表。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "二之丸休／17:30–21:00 光雕",
+          "note": "天守不開",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "二之丸休／17:30–21:00 光雕",
+          "note": "天守不開",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "二之丸休館（光雕休催）",
+          "note": "天守及表御門平常亮燈也熄",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "二之丸 09:00–16:30（免費）",
+          "note": "光雕及普通亮燈皆停",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "二之丸 09:00–16:30（免費）",
+          "note": "光雕及普通亮燈皆停",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "二之丸 09:00–16:30（免費）",
+          "note": "光雕及普通亮燈皆停",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "二之丸09:00–16:30／17:30–21:00光雕",
+          "note": "",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "二之丸09:00–16:30／17:30–21:00光雕",
+          "note": "",
+          "status": "special"
+        }
+      }
+    },
+    "hij-shukkeien": {
+      "url": "https://shukkeien.jp/wp-content/uploads/2026/12/kawaraban2701s.pdf",
+      "summary": "R9一月園方簡報：12/29–31休，1/1起正常冬季09–17末16:30；不等同縣立美術館。",
+      "base": {
+        "hours": "09:00–17:00",
+        "note": "末入16:30",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "年末休園",
+          "note": "",
+          "status": "closed"
+        },
+        "2026-12-30": {
+          "hours": "年末休園",
+          "note": "",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "年末休園",
+          "note": "",
+          "status": "closed"
+        }
+      }
+    },
+    "hij-atomic-dome-park": {
+      "url": "https://www.city.hiroshima.lg.jp/faq/community/1001651/1028195/1002556.html",
+      "summary": "廣島市公式：戶外平和公園24小時自由出入，原爆圓頂外部觀看，室內資料館開放另表；請尊重紀念場所。",
+      "base": {
+        "hours": "戶外公園24小時",
+        "note": "圓頂只外觀，資料館12/30–31休",
+        "status": "open"
+      }
+    },
+    "hij-hiroshima-art-museum": {
+      "url": "https://www.hiroshima-museum.jp/guide/index.html",
+      "summary": "營運者特別展12/29–1/2休，1/3–5 09–17末16:30（特展期間週一也開）。"
+    },
+    "hij-prefectural-art-museum": {
+      "url": "https://www.hpam.jp/museum/exhibitions/fukutomi",
+      "summary": "當期福富太郎特別展明列12/25–1/1休，其餘09–17末16:30，1/4週一按特展日期而非平常休館。",
+      "dates": {
+        "2027-01-04": {
+          "hours": "09:00–17:00",
+          "note": "特別展期間，末16:30",
+          "status": "open"
+        }
+      }
+    },
+    "hij-moca-hiroshima": {
+      "url": "https://www.hiroshima-moca.jp/topics/18318",
+      "summary": "年度館方12/27–1/1閉，1/2、1/3、1/5 10–17末16:30，1/4週一閉。"
+    },
+    "hij-mazda-museum": {
+      "url": "https://www.mazda.com/ja/experience/museum/",
+      "summary": "官方12/26–1/5上午休，1/5下午才恢復，完全預約制，不收現場訪客。",
+      "dates": {
+        "2027-01-05": {
+          "hours": "下午場起恢復開館",
+          "note": "完全預約制，未保證剩餘名額",
+          "status": "special"
+        }
+      }
+    },
+    "hij-asa-zoo": {
+      "url": "https://www.city.hiroshima.lg.jp/faq/fukushi/1001579/1028093/1002200.html",
+      "summary": "市政府年度規則12/29–1/1休，1/2起09–16:30末16；動物展示依身體與天氣變動。"
+    },
+    "hij-aeon-gion": {
+      "url": "https://hiroshimagion.aeonmall.jp/news/mallnews/d72e31a8-7c08-469d-a734-cad69aa2cb92",
+      "summary": "營運者年度12/31 10–20、元旦09–21、1/2+正常10–21；餐廳11–20/21/22分別，食品直營另表。",
+      "base": {
+        "hours": "10:00–21:00",
+        "note": "餐廳11–22",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11–20、食品07–22",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "09:00–21:00",
+          "note": "餐廳11–21、食品08–22",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "hij-lect": {
+      "url": "https://lect.izumi.jp/service/index.html",
+      "summary": "官方12/31–1/3專門店10–20、食閣10–20、餐廳11–21、超市09–21；蔦屋/Starbucks 12/31 08–21、1/1–3 10–21；1/4常規。",
+      "base": {
+        "hours": "10:00–21:00",
+        "note": "餐區11–21",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11–21、食品09–21；T-SITE逐店另表",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11–21、食品09–21；T-SITE逐店另表",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11–21、食品09–21；T-SITE逐店另表",
+          "status": "short"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11–21、食品09–21；T-SITE逐店另表",
+          "status": "short"
+        }
+      }
+    },
+    "hij-toshogu": {
+      "url": "https://www.hiroshima-toshogu.or.jp/gokigan/hatsumode.html",
+      "summary": "R9授與1/1 00–02／07–19、1/2–3 09–18、1/4 09–17、1/5 09–16；1/4–5祈禱受理12–13:30及13:30–14:50。不是神社門時；1/1–3停車場不可用。",
+      "dates": {
+        "2027-01-04": {
+          "hours": "授與所09:00–17:00",
+          "note": "祈禱受理12–13:30／13:30–14:50",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "授與所09:00–16:00",
+          "note": "祈禱受理12–13:30／13:30–14:50",
+          "status": "open"
+        }
+      }
+    },
+    "hij-gokoku-shrine": {
+      "url": "https://www.h-gokoku.or.jp/info/2026/12/3288/",
+      "summary": "R9公告參拜/授與1/1 00–23、1/2–3 08–22、1/4–7 08–18；祈禱1/1 00–18、1/2–7 08–18。境內無車場，臨時停車另。"
+    },
+    "hij-hijiyama-park": {
+      "url": "https://www.city.hiroshima.lg.jp/minamiku/shoukai/1027623/1007379.html",
+      "summary": "市政府比治山Skywalk 11–1月一般08:30–18、年中無休；戶外公園、美術館及移動步道為不同設施。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "比治山Skywalk一般08:30–18:00，戶外公園另；年度異常未核實",
+        "status": "unverified"
+      }
+    },
+    "hij-nigitsu-shrine": {
+      "url": "https://www.nigitsu.jp/",
+      "summary": "12/23官方授與09–17，元旦從00:00起；初詣祈禱至1/5免預約、1/6起預約，書置御朱印。門時不同。",
+      "base": {
+        "hours": "授與所09:00–17:00",
+        "note": "神社門及其他服務另查",
+        "status": "open"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "授與所00:00起",
+          "note": "閉所依一般公告17:00；神社門時未另證",
+          "status": "special"
+        }
+      }
+    },
+    "hij-miyajima-senjokaku": {
+      "url": "https://www.miyajima.or.jp/sightseeing/ss_goju.html",
+      "summary": "千疊閣一般08:30–16:30；五重塔修繕至2026/12暫不能欣賞，1月重開未核實、內部不能參觀，不應合併營業鐘點。",
+      "base": {
+        "hours": "千疊閣08:30–16:30",
+        "note": "一般；五重塔外觀施工，1月實際重開未知",
+        "status": "open"
+      }
+    },
+    "hij-miyajima-omotesando": {
+      "url": "https://www.miyajima.or.jp/sightseeing/ss_street.html",
+      "summary": "宮島觀光協會：店舖各自營業，無整條商店街年度時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "店別年末詳情各自查",
+        "status": "unverified"
+      }
+    },
+    "hij-miyajima-ropeway": {
+      "url": "https://miyajima-ropeway.info/",
+      "summary": "2027縣觀光案內列1/1 05:00開始，但營運者未獨立刊新年早班；通常上行09–16、下行09:20–16:30，現行無指定預約日期，臨時變動另查。1/18–3/1全線檢修（不在此次日期）。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般上行09:00–16:00／下行09:20–16:30；年度特殊未核實",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "05:00 初日出運行（觀光公告）",
+          "note": "營運方未獨立發布早班，需查天氣與實際運行；非保證",
+          "status": "special"
+        }
+      }
+    },
+    "hij-miyajima-aquarium": {
+      "url": "https://miyajima-aqua.jp/info/oshirase/81219331.html",
+      "summary": "市與館方明示2026/12/1–2027/3/31長期設備修繕休館；所有8日不可安排。"
+    },
+    "hij-daishoin": {
+      "url": "https://daisho-in.com/schedule_2701.html",
+      "summary": "大聖院1月曆1/1初祈禱祭，無特殊門時；一般08–17、每月1日通常05:30–17（島觀光表）、朱印至16。新年精確門時未確認。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般08:00–17:00（每月1日05:30–17、非年度保證）",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "初祈禱祭（時段待確認）",
+          "note": "每月1日普通05:30–17，年度開門未獨立核實",
+          "status": "special"
+        }
+      }
+    },
+    "hij-momijidani-park": {
+      "url": "https://www.miyajima.or.jp/sightseeing/ss_momiji.html",
+      "summary": "觀光協會戶外山谷公園，紅葉季11月而非正月；冬季路面、天候、纜車另查。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "戶外山谷步道，無具體年度開閉鐘點",
+        "status": "unverified"
+      }
+    },
+    "hij-etto-miyajimaguchi": {
+      "url": "https://etto-hiroden.com/",
+      "summary": "營運者首頁公告年末年始無休；商業施設1F一般10–18、2F11–19，個別店及年度時間未獨立確認；旅客航廈/渡輪各自。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般1F10–18／2F11–19；營運方稱年末無休，各店時段待查",
+        "status": "unverified"
+      }
+    },
+    "hij-yamato-museum": {
+      "url": "https://yamato-museum.com/info/2026%E5%B9%B4-2027%E5%B9%B4%E3%80%80%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E9%96%8B%E9%A4%A8%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC/",
+      "summary": "年度公告12/29–1/4無休09–18末17:30，1/5週二閉；主館與12/20已結束的衛星館不同。",
+      "dates": {
+        "2027-01-05": {
+          "hours": "週二休館日",
+          "note": "",
+          "status": "closed"
+        }
+      }
+    },
+    "hij-iron-whale": {
+      "url": "https://www.jmsdf-kure-museum.go.jp/guide/",
+      "summary": "年度規則12/29–1/3閉、1/4 10–18末17:30、1/5週二閉；與大和博物館不同。"
+    },
+    "hij-senkoji-ropeway": {
+      "url": "https://mt-senkoji-rw.jp/schedule/gt-schedule/",
+      "summary": "2027元旦06:30早班，日出通常07:10天候待查，山頂展望台電梯08:30前停止。纜車與寺院各自時刻。",
+      "dates": {
+        "2027-01-01": {
+          "hours": "06:30–17:15",
+          "note": "山頂展望台電梯08:30前停用；初日出看天氣",
+          "status": "special"
+        }
+      }
+    },
+    "hij-onomichi-hondori": {
+      "url": "https://onomichi-hondoori.jp/faq/",
+      "summary": "商店街官方店舖無統一休業，1/2–3絵のまち市集11–17惡劣天氣中止；11–20車輛管制（尾道通り除外）。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "商戶個別營業時段",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "市集11:00–17:00",
+          "note": "絵のまち市集，天候待查，個別店異",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "市集11:00–17:00",
+          "note": "絵のまち市集，天候待查，個別店異",
+          "status": "special"
+        }
+      }
+    },
+    "hij-neko-no-hosomichi": {
+      "url": "https://ihatov.in/cattrail/",
+      "summary": "官方貓之細道路徑為陡坡及石階，店舖/美術館不同；2024年度舊公告不作2027去處時段保證。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "戶外小路及個別店，不同開放規則",
+        "status": "unverified"
+      }
+    },
+    "hij-onomichi-u2": {
+      "url": "https://onomichi-u2.com/",
+      "summary": "營運者11/27公告2026–27 12/30–1/3年度特別晚餐需預約；其他店鋪/酒店時段不同，未確認全館年度時間。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店/旅館個別營業；12/30–1/3特別晚餐按預約",
+        "status": "unverified"
+      }
+    },
+    "hij-kousanji": {
+      "url": "https://www.kousanji.or.jp/info.html",
+      "summary": "營運者一般全年09–17末16:30，未有另外年末公告；出發前留意臨時變更。",
+      "base": {
+        "hours": "09:00–17:00",
+        "note": "普通全年開館，末16:30；年度臨時另查",
+        "status": "open"
+      }
+    },
+    "hij-okunoshima": {
+      "url": "https://www.qkamura.or.jp/ohkuno/access/",
+      "summary": "休暇村12/30–1/2假日班、1/3週日；載車船回忠海16:06，休暇村旅客船回忠海19:15，盛港16:39。毒氣資料館12/29–1/3閉；1/4起09–16末15:40。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "戶外島嶼需依船班；資料館另",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館休；載車船16:06、盛港16:39；12/30–1/2假日表",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館09–16末15:40；載車船16:06、盛港16:39",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "船班另查（忠海旅客船末19:15）",
+          "note": "毒氣資料館09–16末15:40；載車船16:06、盛港16:39",
+          "status": "special"
+        }
+      }
+    },
+    "hij-kintaikyo": {
+      "url": "https://kintaikyo.iwakuni-city.net/summary.html",
+      "summary": "岩國市通常24h有料通行（22:00熄燈，夜間投費箱），風雨升水可封，2026/9/1新橋費。",
+      "base": {
+        "hours": "24小時有料通行",
+        "note": "22:00熄燈；雨雪濕滑、惡劣天氣可能關閉",
+        "status": "open"
+      }
+    },
+    "hij-iwakuni-castle": {
+      "url": "https://kankou.iwakuni-city.net/ropeway.html",
+      "summary": "纜車12/31 09–14、元旦06:30–17，天守1/1 06:45–16:45末16:30；紅葉谷公園至岩國城登山道因2026/6/25山泥傾瀉仍封閉，必須改乘纜車。",
+      "base": {
+        "hours": "纜車09:00–17:00",
+        "note": "登山道封閉；天守另時段",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "纜車09:00–14:00",
+          "note": "元旦準備；登山道封閉",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "纜車06:30–17:00",
+          "note": "天守06:45–16:45末16:30；登山道封閉",
+          "status": "special"
+        }
+      }
+    },
+    "hij-tomonoura": {
+      "url": "https://tomo-rekimin.org/site/%EF%BC%91%EF%BC%92%E6%9C%88%E3%81%AE%E4%BC%91%E9%A4%A8%E6%97%A5%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "summary": "鞆之浦歷史民俗資料館12/29–1/3年末閉，1/4週一休、1/5–8空調工程閉；全部8日期不去資料館。戶外港町、其他商戶分開。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "戶外港町可看；歷史民俗資料館全8日休館",
+        "status": "unverified"
+      }
+    },
+    "hij-fukuyama-castle": {
+      "url": "https://fukuyamajo.jp/event/4356/",
+      "summary": "福山城博物館特別展2026/11/27–2027/1/24：12/29–31閉，1/1–3 09–17末16:30，1/4週一休、1/5正常。"
+    },
+    "hij-mononoke-museum": {
+      "url": "https://miyoshi-mononoke.jp/?p=5759",
+      "summary": "12/6年度公告12/26–1/1閉；1/2 09:30–17末16:30及店舖先開，HANAUTA餐區1/3預定恢復。",
+      "dates": {
+        "2027-01-02": {
+          "hours": "09:30–17:00",
+          "note": "館及商店開，HANAUTA餐區1/3預定開；末16:30",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "09:30–17:00",
+          "note": "末16:30，餐區預定恢復",
+          "status": "open"
+        }
+      }
+    },
+    "hij-sera-kogen": {
+      "url": "https://sera.ne.jp/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E4%BC%91%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "summary": "12/8世羅高原營運者所有2026花田活動已結束，下一季3月下旬；本旅程8日不安排花田或燭光夜。其他世羅區商戶另。",
+      "base": {
+        "hours": "花田冬季休業",
+        "note": "2026活動結束；下一季2027/3月下旬",
+        "status": "closed"
+      }
+    },
+
   // Sendai: individual operator and government checks 2026-12-27.
     "sendai-mitsukoshi": {
       "url": "https://www.mitsukoshi.mistore.jp/sendai/news_list/news_detail05.html",

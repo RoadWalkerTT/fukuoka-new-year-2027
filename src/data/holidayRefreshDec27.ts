@@ -5,6 +5,332 @@ type Rule = { city: CityId; id: string; operator: string; route: string; from: D
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
     {
+      "city": "hiroshima",
+      "id": "hij-holiday-tram",
+      "operator": "廣島電鐵",
+      "route": "年末年始路面電車・巴士",
+      "from": "2026-12-29",
+      "to": "2027-01-03",
+      "note": {
+        "text": "12/29–30土休日、12/31年末特別、1/1–3年始特別；3號線僅早班，7號線部分折返，宮島線1/1–3日間約5分鐘；1/1唯一臨時早班商工中心入口05:34→廣電宮島口06:01。巴士依線別，查官方。",
+        "sources": [
+          {
+            "label": "廣電年末年始",
+            "url": "https://www.hiroden.co.jp/topics/2026/1211-endandnew.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-tide-low-dec",
+      "operator": "宮島觀光協會",
+      "route": "大鳥居潮汐12月",
+      "from": "2026-12-29",
+      "to": "2026-12-31",
+      "ids": [
+        "hiroshima-miyajima"
+      ],
+      "note": {
+        "text": "廣島港預測12/29低07:10 28cm、12/30 07:56 65cm、12/31 08:45 105cm；低於100cm才可能步近，高於250cm才像浮在海上。嚴島實際潮況可能稍早，勿在水位上升或天黑時冒險。",
+        "sources": [
+          {
+            "label": "12月潮汐",
+            "url": "https://www.miyajima.or.jp/sio/sio12.php"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-tide-jan",
+      "operator": "宮島觀光協會",
+      "route": "大鳥居潮汐1月",
+      "from": "2027-01-01",
+      "to": "2027-01-05",
+      "ids": [
+        "hiroshima-miyajima"
+      ],
+      "note": {
+        "text": "1/1日間低09:51 140cm，高潮16:01 267cm；1/2低11:20 163cm、1/3低12:49 164cm、1/4低13:54 155cm、1/5低14:41 142cm。日間低潮都不低過100cm，不保證步近鳥居；切勿依賴夜間潮位。",
+        "sources": [
+          {
+            "label": "1月潮汐",
+            "url": "https://miyajima.or.jp/sio/2027/sio01.php"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-fukuya-shops",
+      "operator": "福屋・三越・SOGO",
+      "route": "初売り分店時刻",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "ids": [
+        "hiroshima-fukuya",
+        "hiroshima-mitsukoshi-sogo"
+      ],
+      "note": {
+        "text": "1/2福屋八丁堀本店仍休館，站前店10–19；三越09–18，SOGO09–19。八丁堀店1/3 09:30才初賣。",
+        "sources": [
+          {
+            "label": "福屋八丁堀",
+            "url": "https://www.fukuya-dept.co.jp/honten/information/"
+          },
+          {
+            "label": "福屋站前",
+            "url": "https://www.fukuya-dept.co.jp/ekimae"
+          },
+          {
+            "label": "SOGO",
+            "url": "https://www.sogo-seibu.jp/hiroshima/topics/nenmatsunenshi-2026-2027"
+          },
+          {
+            "label": "三越",
+            "url": "https://www.mitsukoshi.mistore.jp/hiroshima/news_list/news_detail072111.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-outlet-shuttle",
+      "operator": "廣電・THE OUTLETS・AEON府中",
+      "route": "元旦購物巴士",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "hiroshima-the-outlets"
+      ],
+      "note": {
+        "text": "元旦廣島站新幹線口08:10赴Outlet、08:30 AEON府中臨時班；兩處不是同一商場，Outlet09–20、AEON府中09–21，勿混淆末班。",
+        "sources": [
+          {
+            "label": "廣電特別班",
+            "url": "https://www.hiroden.co.jp/topics/2026/1211-endandnew.html"
+          },
+          {
+            "label": "Outlet",
+            "url": "https://www.the-outlets-hiroshima.com/news/detail/12400?t=info"
+          },
+          {
+            "label": "AEON府中",
+            "url": "https://hiroshimafuchu.aeonmall.jp/event/cfb2a901-a137-4a75-9b10-6b21ba4eb523"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-ekie-minamoa",
+      "operator": "廣島站商場",
+      "route": "館別假期",
+      "from": "2027-01-01",
+      "to": "2027-01-02",
+      "ids": [
+        "hij-ekie",
+        "hij-ekie-okonomiyaki",
+        "hij-minamoa"
+      ],
+      "note": {
+        "text": "1/1 ekie餐飲區11–20、伴手禮09–21；KITCHEN及Pokemon休。minamoa 1F/7F電影院1/1開，2F西1/2開，主區1/3開。兩館分開。",
+        "sources": [
+          {
+            "label": "商場官方年度圖表",
+            "url": "https://www.minamoa-ekie.jp/event/?id=43332"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-castle-lights",
+      "operator": "廣島城",
+      "route": "光雕及常規亮燈",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "hij-hiroshima-castle"
+      ],
+      "note": {
+        "text": "12/31–1/3光雕休催，天守與表御門常規燈亦熄；二之丸1/1正常重開，天守持續閉城。",
+        "sources": [
+          {
+            "label": "城方熄燈公告",
+            "url": "https://hiroshimacastle.jp/news/news-3241/"
+          },
+          {
+            "label": "年末年始",
+            "url": "https://hiroshimacastle.jp/news/news-3288/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-peace-museum-booking",
+      "operator": "廣島市",
+      "route": "和平資料館預約",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "hiroshima-peace-museum"
+      ],
+      "note": {
+        "text": "12/30–31館休；其餘冬季07:30–18、末17:30。07:30–08:30和16:30–17:30常設展示室需網上預約，不等同戶外公園。",
+        "sources": [
+          {
+            "label": "市政府官方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/atomicbomb-peace/1001613/1002380.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-toshogu-prayer",
+      "operator": "廣島東照宮",
+      "route": "1/4及1/5特殊祈禱",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "hij-toshogu"
+      ],
+      "note": {
+        "text": "1/4授與所09–17、1/5 09–16。祈禱受理12–13:30（13:50）或13:30–14:50（15:15），不等於全天神社開門。",
+        "sources": [
+          {
+            "label": "東照宮",
+            "url": "https://www.hiroshima-toshogu.or.jp/gokigan/hatsumode.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-ropeway-january",
+      "operator": "宮島纜車",
+      "route": "元旦早班",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "hij-miyajima-ropeway"
+      ],
+      "note": {
+        "text": "縣觀光2027案內早班05:00，但營運者未獨立公布特別早班；出發前查即時風浪及實際運行。一般上行09–16、下行09:20–16:30，不可保證日出。",
+        "sources": [
+          {
+            "label": "觀光2027指南",
+            "url": "https://dive-hiroshima.com/feature/feature-55456/"
+          },
+          {
+            "label": "纜車營運者",
+            "url": "https://miyajima-ropeway.info/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-okunoshima-ferry",
+      "operator": "休暇村大久野島",
+      "route": "不同營運者回程末班",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "hij-okunoshima"
+      ],
+      "note": {
+        "text": "12/30–1/2假日船表；回忠海載車船末16:06、休暇村旅客船末19:15（19:30到忠海），往盛港載車船末16:39。船班天候變更，勿把載車船16:06當成全部船末班；毒氣資料館12/29–1/3休。",
+        "sources": [
+          {
+            "label": "休暇村交通",
+            "url": "https://www.qkamura.or.jp/ohkuno/access/"
+          },
+          {
+            "label": "假日船表",
+            "url": "https://qkamura.or.jp/ohkuno/access/images/tem_time.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-iwakuni-safety",
+      "operator": "岩國市",
+      "route": "岩國城登山道及纜車",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "hij-iwakuni-castle"
+      ],
+      "note": {
+        "text": "岩國紅葉谷至山頂的登山道自2026/6/25山泥傾瀉後仍封閉；勿徒步登山，使用纜車。12/31至14，1/1 06:30–17；天守1/1 06:45–16:45末16:30。",
+        "sources": [
+          {
+            "label": "岩國市年度公告",
+            "url": "https://kankou.iwakuni-city.net/events/2027%E5%B2%A9%E5%9B%BD%E5%9F%8E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A8%E3%83%BC%E3%83%BB%E5%88%9D%E6%97%A5%E3%81%AE%E5%87%BA%E9%81%8B%E8%BB%A2"
+          },
+          {
+            "label": "纜車普通表",
+            "url": "https://kankou.iwakuni-city.net/ropeway.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-onomichi-holiday",
+      "operator": "おのみちバス",
+      "route": "年末年始改班",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "ids": [
+        "hij-senkoji-ropeway",
+        "hij-onomichi-hondori",
+        "hij-neko-no-hosomichi",
+        "hij-onomichi-u2",
+        "hij-kousanji"
+      ],
+      "note": {
+        "text": "尾道巴士1/1–3正月特別班，千光寺公園線等停駛；元旦纜車06:30開始但山頂展望台電梯08:30前停用，日出看天氣。",
+        "sources": [
+          {
+            "label": "尾道巴士",
+            "url": "https://onomichibus.jp/info/30573/"
+          },
+          {
+            "label": "千光寺纜車",
+            "url": "https://mt-senkoji-rw.jp/schedule/gt-schedule/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "hiroshima",
+      "id": "hij-airport-times",
+      "operator": "廣島空港",
+      "route": "機場利木津巴士",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "note": {
+        "text": "廣島空港站前及巴士中心2026/12/23–2027/1/31新時刻已發布，往廣島站約50–55分鐘，公路擁擠、延誤或滿座時需預留後備班。",
+        "sources": [
+          {
+            "label": "廣島駅新幹線口",
+            "url": "https://www.hij.airport.jp/access/timetable/2.html"
+          },
+          {
+            "label": "廣島巴士中心",
+            "url": "https://www.hij.airport.jp/access/timetable/1.html"
+          }
+        ]
+      }
+    },
+
+    {
       "city": "sendai",
       "id": "sdj-subway-holiday",
       "operator": "仙台市交通局",
