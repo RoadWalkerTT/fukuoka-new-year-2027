@@ -1,3 +1,4 @@
+import { extraHolidayAdvisories } from '../holidayRefreshDec27'
 import type { CityConfig, CityId, DateKey, DaySchedule, Venue } from '../../types/almanac'
 import { FUKUOKA_CITY } from './fukuoka'
 import { NAGOYA_CITY, OKINAWA_CITY, OSAKA_CITY, SAPPORO_CITY, TOKYO_CITY } from './majorHubs'
@@ -190,21 +191,25 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     }
   },
   "kmj-aso-nakadake-crater": {
-    "url": "https://www.aso-volcano.jp/info/",
-    "summary": "截至 12/16：中岳第一火口約 1 公里範圍管制（警戒 2 級）。並非整個阿蘇封閉；跨年出發前再查。",
+    "url": "https://aso-volcano.jp/info/index.cgi",
+    "summary": "截至 12/27：中岳第一火口約 1 公里範圍管制（警戒 2 級）。並非整個阿蘇封閉；跨年出發前再查。",
     "base": {
       "status": "unverified",
       "hours": "跨年通行未確認",
-      "accessWarning": "截至 2026/12/16，噴火警戒 2 級：中岳第一火口約 1 公里範圍禁止進入。只限火口周邊；跨年出發前再查。"
+      "accessWarning": "截至 2026/12/27，噴火警戒 2 級：中岳第一火口約 1 公里範圍禁止進入。只限火口周邊；跨年出發前再查。"
     }
   },
   "oit-kuju-ski-resort": {
-    "url": "https://www.kujyuski.co.jp/media-contents/157",
-    "summary": "12/20 官方宣布預定 12/23 開季；跨年各日實際營業時間、雪道及纜車未確認。出發前查雪況、開放設施及道路。",
-    "base": {
-      "status": "unverified",
-      "hours": "預定 12/23 開季；跨年時段待確認",
-      "note": "勿視為保證開放的替代行程；確認實際營業及雪況後再出發。"
+    "url": "https://www.kujyuski.co.jp/media-contents/165",
+    "summary": "12/26官方公告：12/29–31 08:30–17:30；1/1–3 08:30–20:00（夜滑），假日費率；1/4–5不在公告內。12/27道路普通輪胎不能通行，須冬胎或金屬防滑鏈（當日路況，出發前再確認）。",
+    "base": { "status": "unverified", "hours": "1/4–5 未在公告內", "note": "先核對最新營業、雪道、纜車與道路。" },
+    "dates": {
+      "2026-12-29": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
+      "2026-12-30": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
+      "2026-12-31": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
+      "2027-01-01": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" },
+      "2027-01-02": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" },
+      "2027-01-03": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" }
     }
   },
   "oit-yabakei-aonodomon": {
@@ -488,6 +493,7 @@ function buildCity(city: CityConfig, extra: Venue[]): CityConfig {
   return {
     ...city,
     venues,
+    transitAdvisories: [...extraHolidayAdvisories(city.id), ...city.transitAdvisories],
   }
 }
 

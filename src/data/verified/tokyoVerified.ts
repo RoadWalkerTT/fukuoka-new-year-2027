@@ -400,13 +400,14 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   },
 
   'tokyo-shibuya-sky': {
+    officialUrl: 'https://www.shibuya-scramble-square.com/sky/sunrise/',
     verificationNote:
-      '已驗證（shibuya-scramble-square.com 與 prtimes.jp 2026–2027 官方公告）：12/31 展望台 10:00–21:00（商場至 18:00）、1/1 全館休館（僅 05:30–08:30 330 張專票）、1/2 恢復開館',
+      '已驗證（shibuya-scramble-square.com 與 prtimes.jp 2026–2027 官方公告）：12/31 展望台 10:00–21:00（商場至 18:00）、1/1 全館休館（僅 05:30–08:30 330 張先到先得專票，06:30最後入場）、1/2 恢復開館',
     floorNotes:
-      '12/31 商店 10:00–18:00、12–13F 餐廳 11:00–18:00、SHIBUYA SKY 10:00–21:00（最終入場 20:00）；1/1 全館休館（僅 330 張金王八幡宮新春祈願初日出專票）；1/2 商場部分縮短營業，展望台恢復預約入場。',
+      '12/31 商店 10:00–18:00、12–13F 餐廳 11:00–18:00、SHIBUYA SKY 10:00–21:00（最終入場 20:00）；1/1 全館休館（僅 330 張先到先得金王八幡宮新春祈願初日出專票，06:30最後入場）；1/2 商場部分縮短營業，展望台恢復預約入場。',
     schedule: mkVerified({ status: 'open', hours: '10:00–22:30', note: '最終入場 21:20' }, {
       '2026-12-31': { status: 'short', hours: '10:00–21:00', note: '展望台最終入場 20:00；商場與餐廳至 18:00' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '僅 05:30–08:30 限量 330 張初日出專票' },
+      '2027-01-01': { status: 'closed', hours: '全館休館', note: '僅 05:30–08:30 限量 330 張先到先得初日出專票，06:30 最後入場（無一般入場）' },
       '2027-01-02': { status: 'special', hours: '10:00–22:30', note: '展望台恢復預約開館；商場部分縮時' },
     }),
   },
@@ -570,6 +571,7 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
 
   // ======================== 神社寺廟 ========================
   'tokyo-meiji-jingu': {
+    officialUrl: 'https://www.meijijingu.or.jp/hatsumoude/',
     verificationNote:
       '已驗證（meijijingu.or.jp 與 activityjapan.com 2026–2027 令和 9 年初詣開門表）：12/31 終夜不閉門、1/1 至 18:30、1/2–1/3 至 18:00、1/4 至 17:30、1/5 起 16:20',
     highlightTag: '12/31 終夜不閉門・1/1 至 18:30・1/4 延長至 17:30',

@@ -59,7 +59,7 @@ export const TOKYO_CITY: CityConfig = {
     badge: '2026–2027 東京關鍵變化',
     title: '東京百貨正式邁入「1/2 與 1/3 雙派分流」時代，SHIBUYA SKY 元旦不設一般入場',
     description:
-      '2026–2027 跨年規劃東京購物切勿沿用舊印象：新宿高島屋、日本橋高島屋與松屋銀座傾向連休 1/1、1/2 兩日，於 1/3 才展開初売り；而澀谷 SHIBUYA SKY 元旦僅限 330 張抽選初日出票入場。善用本頁 8 日矩陣即可零踩雷串聯兩波折扣。',
+      '2026–2027 跨年規劃東京購物切勿沿用舊印象：新宿高島屋、日本橋高島屋與松屋銀座傾向連休 1/1、1/2 兩日，於 1/3 才展開初売り；而澀谷 SHIBUYA SKY 元旦僅限 330 張先到先得初日出票（05:30–08:30，最終入場06:30）入場。善用本頁 8 日矩陣即可零踩雷串聯兩波折扣。',
     bestWindowLabel: 'TOP JAN 1 PICK',
     bestWindowValue: '東京晴空塔城（08:00 起）＋御殿場 Outlets',
     accessLabel: 'KEY WARNING',
@@ -666,13 +666,13 @@ export const SAPPORO_CITY: CityConfig = {
   heroSubtitle: '營業時刻與新春誌',
   heroBannerTag: '第 46 屆札幌白色燈樹節 · 駅前通亮燈至 2027.02.11',
   heroSummary:
-    '粉雪季節直飛新千歲！2026–2027 官方驗證多項重大休館：札幌 Stellar Place 因基幹系統更新連休 12/31 與 1/1、藻岩山纜車 12/31–1/1 休館、札幌電視塔 1/1 設備檢修休館、大丸札幌與白色戀人公園連休 1/1–1/2。切勿依往年經驗跑空。',
+    '粉雪季節直飛新千歲！2026–2027 官方驗證多項重大休館：札幌 Stellar Place 主體因基幹系統更新連休 12/31 與 1/1（指定店舖例外）、藻岩山纜車 12/31–1/1 休館、札幌電視塔 1/1 設備檢修休館、大丸札幌與白色戀人公園連休 1/1–1/2。切勿依往年經驗跑空。',
   highlightCards: [
     {
       label: '2026–2027 重大休館',
       tone: 'vermilion',
-      title: 'Stellar Place 12/31–1/1 全休',
-      body: '因系統更新 12/31 即休館；札幌電視塔 1/1 檢修休館、藻岩山 12/31–1/1 休館。',
+      title: 'Stellar Place 12/31–1/1 主體休館（部分店舖例外）',
+      body: '因系統更新 12/31 主體休館，部分餐飲及商店例外；札幌電視塔 1/1 檢修休館、藻岩山 12/31–1/1 休館。',
     },
     {
       label: '百貨與園區休館',
@@ -691,7 +691,7 @@ export const SAPPORO_CITY: CityConfig = {
     badge: '2026–2027 札幌官方實況',
     title: '札幌 12/31–1/2 多處地標休館預警：Stellar Place 系統更新、電視塔元旦檢修',
     description:
-      '經 2026–2027 官方公告查核：札幌 Stellar Place 與藻岩山纜車皆連休 12/31 與 1/1，札幌電視塔於 1/1 設備點檢全館休館，大丸札幌與白色戀人公園則連休 1/1 與 1/2 至 1/3 重開。規劃跨年行程務必優先檢視「已驗證」項目。',
+      '經 2026–2027 官方公告查核：札幌 Stellar Place 主體（指定店舖例外）與藻岩山纜車皆連休 12/31 與 1/1，札幌電視塔於 1/1 設備點檢全館休館，大丸札幌與白色戀人公園則連休 1/1 與 1/2 至 1/3 重開。規劃跨年行程務必優先檢視「已驗證」項目。',
     bestWindowLabel: 'SNOW ILLUMINATION',
     bestWindowValue: '每日 16:30–22:00（駅前通・赤磚廳免費）',
     accessLabel: 'VERIFIED REOPEN',
@@ -701,13 +701,13 @@ export const SAPPORO_CITY: CityConfig = {
   },
   dayStrategies: {
     '2026-12-31': {
-      headline: '札幌 Stellar Place（系統更新）與藻岩山纜車除夕即全館休館！',
-      strategy: '大丸札幌 1–8F 營業至 17:00（B1 至 18:00）、白色戀人公園至 17:00、電視塔至 22:00；切勿前往 12/31 休館的 Stellar Place 與藻岩山。',
+      headline: '札幌 Stellar Place 主體及藻岩山纜車除夕休館（部分店舖例外）',
+      strategy: '大丸札幌 1–8F 營業至 17:00（B1 至 18:00）、白色戀人公園至 17:00、電視塔至 22:00；Stellar Place 主體與藻岩山休館；JR Tower 部分餐飲、便利店營業，參閱 12/26 官方例外表。',
       crowdLevel: '極高',
     },
     '2027-01-01': {
-      headline: '大丸、Stellar Place、電視塔、藻岩山與白色戀人全數休館',
-      strategy: '本日為札幌商業與地標休館最高峰，其餘未驗證據點出發前務必點選官網確認，避免在零下低溫撲空。',
+      headline: '大丸、Stellar Place 主體、電視塔、藻岩山與白色戀人休館（JR Tower 指定店例外）',
+      strategy: '本日為札幌商業與地標休館最高峰，APIA／Stellar Place 有指定餐飲及商店營業例外；其餘未驗證據點出發前務必點選官網確認，避免在零下低溫撲空。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
@@ -768,16 +768,16 @@ export const SAPPORO_CITY: CityConfig = {
       jpName: '札幌ステラプレイス / JRタワー展望室T38',
       area: '札幌站',
       category: '商場百貨',
-      highlightTag: '1/2 商場初売り・T38 展望室元旦開館',
+      highlightTag: '1/2 商場初売り・T38 展望室元旦休館',
       transit: 'JR「札幌站」直結',
       verificationLevel: 'unverified',
-      verificationNote: '商場 1/1 多休館、1/2 初売り；T38 高空展望室元旦通常照常開放（早朝初日出另設專場）',
+      verificationNote: '商場 1/1 多休館、1/2 初売り；T38 元旦休館；指定店舖例外',
       officialUrl: 'https://www.stellarplace.net/',
       floorNotes: '日系年輕品牌與人氣迴轉壽司「根室花丸」所在地；1/2 根室花丸排隊極長，務必 10:00 抽號碼牌。',
       insiderTip: '元旦若在札幌站附近找去處，可直接登 T38 俯瞰 360 度雪白札幌夜景。',
       schedule: makeSchedule('10:00–21:00', {
         '2026-12-31': { status: 'short', hours: '10:00–18:00' },
-        '2027-01-01': { status: 'closed', hours: '商場休館', note: 'T38 展望室元旦開放' },
+        '2027-01-01': { status: 'closed', hours: '商場休館', note: 'T38 展望室元旦休館；指定店舖例外' },
         '2027-01-02': { status: 'hatsuuri', hours: '09:00–21:00', note: '初売り提前開門' },
       }),
     },
@@ -883,7 +883,7 @@ export const SAPPORO_CITY: CityConfig = {
       id: 'sapporo-p1',
       title: '1/2 札幌已驗證重開精華線',
       dateKey: '2027-01-02',
-      subtitle: 'Stellar Place 初売り＋札幌電視塔＋藻岩山纜車夜景',
+      subtitle: 'Stellar Place 主入口 10:00 初売り＋札幌電視塔＋藻岩山纜車夜景',
       venueIds: ['sapporo-stellar', 'spk-tv-tower', 'spk-moiwa-ropeway'],
     },
     {
@@ -1109,7 +1109,7 @@ export const NAGOYA_CITY: CityConfig = {
       route: '熱田神宮周邊管制與跨年運行',
       period: '2026/12/31 – 2027/01/05',
       frequency: '12/30–1/3 套用土休日時刻表',
-      details: '中部國際機場搭名鐵 μ-SKY 僅 28 分鐘直達名鐵名古屋站；跨年夜地下鐵多維持延長或臨時班次便利赴熱田神宮。',
+      details: '中部國際機場搭名鐵 μ-SKY 僅 28 分鐘直達名鐵名古屋站；12/31夜至1/1清晨地下鐵除上飯田線外通宵約30分鐘一班；鶴舞線不直通名鐵。',
       warning: '熱田神宮境內停車場於跨年期間完全關閉，自駕旅客請將車輛停放於名駅或榮再轉電車。',
     },
   ],
@@ -1331,8 +1331,8 @@ export const OKINAWA_CITY: CityConfig = {
       operator: '沖繩都市單軌電車（Yui-Rail）＆ 租車提醒',
       route: '那霸機場 ↔ 國際通 ↔ 首里城',
       period: '2026/12/29 – 2027/01/05',
-      frequency: '約 8 至 15 分鐘一班（12/30–1/3 假日時刻）',
-      details: '那霸市內景點靠單軌即可輕鬆覆蓋；欲前往美麗海水族館或來客夢則建議至少提前 1 個月預訂跨年租車，元旦檔期車輛極度緊俏。',
+      frequency: '12/31–1/3 假日增班，依官方班表',
+      details: '那霸市內景點可乘單軌；跨年1/1 00:00僅一班機場往牧志，並非通宵；欲前往美麗海水族館或來客夢則建議至少提前 1 個月預訂跨年租車，元旦檔期車輛極度緊俏。',
       warning: '牧志公設市場多數攤販於 1/1–1/3 休市，想吃現煮海鮮請安排在 12/29–30 或 1/4 後。',
     },
   ],

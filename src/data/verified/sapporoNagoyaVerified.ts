@@ -106,17 +106,18 @@ export const SAPPORO_NAGOYA_VERIFIED: Record<string, VerifiedVenueRecord> = {
     ),
   },
   'spk-apia': {
+    officialUrl: 'https://www.jr-tower.jp/topics/20261218_02.html',
     verificationNote:
-      '已驗證（jr-tower.jp 暨 apiadome.com 2026–2027 官方公告）：JR Tower 全館（含 APIA 地下街）2026/12/31（四）與 2027/01/01（五）連續兩日全館休業',
-    highlightTag: '重大注意：12/31 與 1/1 連休兩日',
+      '已驗證（jr-tower.jp 暨 apiadome.com 2026–2027 官方公告）：JR Tower 主體（含 APIA 地下街）2026/12/31（四）與 2027/01/01（五）兩日主體休業；12/26公告指定餐飲／商店例外',
+    highlightTag: '重大注意：12/31 與 1/1 主體休業（指定店舖除外）',
     insiderTip:
-      'JR Tower 集團（APIA、Stellar Place、T38）於除夕與元旦兩日同步全館休業，12/31 切勿安排札幌站地下街逛街用餐。',
+      'JR Tower 集團（APIA、Stellar Place、T38）主體休業，但 APIA Lawson 07:00–23:00、Starbucks 07:00–22:00兩日均開；1/1 なか卯 07:00–23:00、吉野家09:00–22:00，其他例外請查官網。',
     schedule: mkVerified(
       { status: 'open', hours: '10:00–20:00', note: '物販通常時段；餐飲依店鋪異' },
       {
-        '2026-12-31': { status: 'closed', hours: '全館休業', note: 'JR Tower 除夕全館公休' },
-        '2027-01-01': { status: 'closed', hours: '全館休業', note: '元旦全館公休' },
-        '2027-01-02': UV('1/2 起新年營業，確切初売り開店時刻請核對官網'),
+        '2026-12-31': { status: 'closed', hours: '主體休業', note: '指定餐飲及商店例外' },
+        '2027-01-01': { status: 'closed', hours: '主體休業', note: '指定餐飲及商店例外' },
+        '2027-01-02': { status: 'hatsuuri', hours: '10:00 起', note: '主入口B1／1F 10:00；各店例外詳見公告' },
       },
     ),
   },

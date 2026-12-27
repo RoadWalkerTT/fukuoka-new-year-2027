@@ -374,6 +374,7 @@ export const OKINAWA_SENDAI_HIROSHIMA_VERIFIED: Record<string, VerifiedVenueReco
     }),
   },
   'hiroshima-peace-museum': {
+    officialUrl: 'https://www.city.hiroshima.lg.jp/faq/atomicbomb-peace/1001613/1002380.html',
     verificationNote:
       '已驗證（hpmmuseum.jp 與 peace-tourism.com 官方資訊）：年末年始僅 12/30 與 12/31 兩日休館，元旦 1/1 照常開館；冬期（12–2 月）07:30–18:00（最終入館 17:30，07:30–08:30 與 16:30–17:30 須線上預約）',
     highlightTag: '12/30–12/31 休館・1/1 元旦照常開館（07:30–18:00）',
@@ -381,10 +382,11 @@ export const OKINAWA_SENDAI_HIROSHIMA_VERIFIED: Record<string, VerifiedVenueReco
     schedule: mkVerified({ status: 'open', hours: '07:30–18:00', note: '最終入館 17:30・早晚時段須預約' }, {
       '2026-12-30': { status: 'closed', hours: '年末休館', note: '全年唯二休館日' },
       '2026-12-31': { status: 'closed', hours: '年末休館' },
-      '2027-01-01': { status: 'open', hours: '07:30–18:00', note: '元旦照常開館（最終入館 17:30）' },
+      '2027-01-01': { status: 'open', hours: '07:30–18:00', note: '元旦照常開館（最終入館 17:30）；07:30–08:30及16:30–17:30須預約' },
     }),
   },
   'hiroshima-miyajima': {
+    officialUrl: 'https://www.itsukushimajinja.jp/en/admission.html',
     verificationNote:
       '已驗證（itsukushimajinja.jp 與 miyajima.or.jp 官方公告）：12/31 06:30–17:00（一度閉門、18:00 鎮火祭）、1/1 00:00–18:30（00:00 御神衣獻上式、05:00 歲旦祭舞樂）、1/2–3 06:30–18:30、1/4 起 06:30–17:30',
     highlightTag: '1/1 00:00 跨年開門至 18:30・05:00 歲旦祭舞樂',

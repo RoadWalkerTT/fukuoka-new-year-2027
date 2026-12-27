@@ -5,10 +5,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { outputFiles } = buildSync({
-  stdin: { contents: "export { CITY_MAP } from './src/data/cities/index'; export { holidayItineraryNotes } from './src/data/holidayTransitTokyoSendai'", resolveDir: root, loader: 'ts' },
+  stdin: { contents: "export { CITY_MAP } from './src/data/cities/index'; export { holidayItineraryNotes } from './src/data/holidayTransitTokyoSendai'; export { extraHolidayNotes } from './src/data/holidayRefreshDec27'", resolveDir: root, loader: 'ts' },
   bundle: true, format: 'esm', platform: 'node', write: false,
 })
-const { CITY_MAP, holidayItineraryNotes } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'))
+const { CITY_MAP, holidayItineraryNotes, extraHolidayNotes } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'))
 const venue = (city, id) => CITY_MAP[city].venues.find(v => v.id === id)
 
 test('Osaka effective shrine dates, restrictions and transport advice agree', () => {
@@ -107,4 +107,53 @@ test('Fukuoka itinerary notices distinguish special late trains, ferry and ticke
   assert.equal(holidayItineraryNotes('fukuoka','2027-01-04',['fuk-maizuru-castle']).length,0)
   assert.ok(CITY_MAP.fukuoka.events.find(e=>e.id==='canal-new-year-2027'))
   assert.equal(CITY_MAP.fukuoka.venues.length,57)
+})
+
+
+test('Kuju actual dates survive the strict audit overlay, Jan4–5 remain unknown', () => {
+  const v = venue('oita','oit-kuju-ski-resort')
+  assert.equal(v.verificationLevel,'verified')
+  assert.equal(v.schedule['2026-12-29'].hours,'08:30–17:30')
+  assert.equal(v.schedule['2027-01-01'].hours,'08:30–20:00')
+  assert.equal(v.schedule['2027-01-03'].hours,'08:30–20:00')
+  assert.equal(v.schedule['2027-01-04'].status,'unverified')
+  assert.match(v.verificationNote,/12\/27道路普通輪胎不能通行/)
+  assert.ok(extraHolidayNotes('oita','2027-01-01',[v.id]).some(n=>n.sources.some(s=>s.url.endsWith('/166'))))
+})
+
+test('JR Tower exceptions do not imply T38 open; Shuri and Tokyo booking hours', () => {
+  for (const id of ['sapporo-stellar','spk-apia']) {
+    const v = venue('sapporo',id)
+    assert.equal(v.schedule['2027-01-01'].status,'closed')
+    assert.match(v.schedule['2027-01-01'].note,/例外/)
+    assert.match(v.schedule['2027-01-02'].note,/10:00/)
+  }
+  assert.match(venue('okinawa','okinawa-shurijo').schedule['2027-01-03'].note,/10:00／11:00／12:00/)
+  assert.match(venue('tokyo','tokyo-shibuya-sky').schedule['2027-01-01'].note,/06:30/)
+  assert.equal(venue('tokyo','tokyo-meiji-jingu').schedule['2027-01-04'].hours,'06:40–17:30')
+  assert.equal(venue('hiroshima','hiroshima-miyajima').schedule['2026-12-31'].hours,'06:30–17:00')
+})
+
+test('dated new transport warnings are scoped and source-linked for all changed cities', () => {
+  const checks = [
+    ['fukuoka','dazaifu-tenmangu',/23:21/],
+    ['oita','oita-beppu-hells',/08:00–19:00/],
+    ['hiroshima','hiroshima-miyajima',/22:14/],
+    ['nagoya','nagoya-atsuta',/上飯田線/],
+    ['okinawa','okinawa-shurijo',/00:00/],
+    ['sapporo','sapporo-stellar',/四季Marche/],
+    ['sendai','sdj-aoba-castle',/19:30/],
+    ['takamatsu','takamatsu-kotohiragu',/04:26/],
+    ['komatsu','komatsu-kenrokuen',/日祝日班表/],
+    ['kumamoto','kumamoto-castle',/特別班表/],
+    ['kagoshima','kagoshima-amu',/22:40/],
+  ]
+  for(const [city,id,pattern] of checks) {
+    const notes=extraHolidayNotes(city,'2027-01-01',[id])
+    assert.ok(notes.some(n=>pattern.test(n.text)),city)
+    assert.ok(notes.every(n=>n.sources.length && n.sources.every(s=>s.url.startsWith('https://'))),city)
+    assert.ok(CITY_MAP[city].transitAdvisories.some(a=>pattern.test(a.details)),city)
+  }
+  assert.equal(extraHolidayNotes('hiroshima','2027-01-02',['hiroshima-miyajima']).length,0)
+  assert.equal(extraHolidayNotes('nagoya','2027-01-01',[]).length,0)
 })

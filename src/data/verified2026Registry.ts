@@ -31,15 +31,16 @@ const BASE_TEN_CITIES_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'sapporo-stellar': {
+    officialUrl: 'https://www.jr-tower.jp/topics/20261218_02.html',
     verificationNote:
-      '已驗證（jr-tower.jp / stellarplace.net 2026–2027 官方公告）：因基幹系統更新，12/31 與 1/1 兩日全館休館，1/2 起初売り',
-    highlightTag: '重大注意：12/31 與 1/1 連休兩日（系統更新）',
+      '已驗證（jr-tower.jp / stellarplace.net 2026–2027 官方公告）：因基幹系統更新，12/31 與 1/1 主體休館，12/26公布指定店營業例外；1/2主入口B1／1F 10:00',
+    highlightTag: '重大注意：12/31 與 1/1 主體休館（指定店舖除外）',
     insiderTip:
-      '2026 年除夕切勿前往！因進行基幹系統替換，Stellar Place 連休 12/31 與 1/1 兩天，1/2 起才開放初売り。',
+      'T38及商場主體休館；Stellar B1 7-Eleven 07:00–22:00、1F Starbucks 07:00–22:00兩日均開，北海道四季Marche 12/31 09:00–18:00、1/1 10:00–18:00；其他店詳見12/26公告。',
     schedule: mkVerified({ status: 'open', hours: '10:00–20:00', note: '餐飲至 23:00' }, {
-      '2026-12-31': { status: 'closed', hours: '全館休館', note: '基幹系統更新休業' },
-      '2027-01-01': { status: 'closed', hours: '全館休館', note: '元旦休館' },
-      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '新春初売り' },
+      '2026-12-31': { status: 'closed', hours: '主體休館', note: '指定店舖營業例外；T38休' },
+      '2027-01-01': { status: 'closed', hours: '主體休館', note: '指定店舖營業例外；T38休' },
+      '2027-01-02': { status: 'hatsuuri', hours: '10:00–20:00', note: '主入口B1／1F 10:00，新春初売り；店舖例外另查' },
     }),
   },
   'spk-tv-tower': {
@@ -163,12 +164,13 @@ const BASE_TEN_CITIES_VERIFIED: Record<string, VerifiedVenueRecord> = {
     }),
   },
   'okinawa-shurijo': {
+    officialUrl: 'https://oki-park.jp/shurijo/events/detail/11583',
     verificationNote:
-      '已驗證（oki-park.jp 2026–2027 官方公告）：冬季收費區 08:30–18:00、免費區 08:00–18:30，1/1–1/3 舉辦「新春の宴」',
+      '已驗證（oki-park.jp 2026–2027 官方公告）：冬季收費區 08:30–18:00、免費區 08:00–18:30，1/1–1/3 舉辦「新春の宴」；正殿內部須指定時段預約，付費園區無須預約',
     schedule: mkVerified({ status: 'open', hours: '08:30–18:00' }, {
-      '2027-01-01': { status: 'special', hours: '08:30–18:00', note: '新春の宴' },
-      '2027-01-02': { status: 'special', hours: '08:30–18:00', note: '新春の宴' },
-      '2027-01-03': { status: 'special', hours: '08:30–18:00', note: '新春の宴最終日' },
+      '2027-01-01': { status: 'special', hours: '08:30–18:00', note: '10:00 朝拜御規式・正殿內部須預約' },
+      '2027-01-02': { status: 'special', hours: '08:30–18:00', note: '10:00 朝拜御規式・正殿內部須預約' },
+      '2027-01-03': { status: 'special', hours: '08:30–18:00', note: '國王儀式 10:00／11:00／12:00・正殿內部須預約' },
     }),
   },
   'oka-makishi-market': {

@@ -855,10 +855,17 @@ export const REGIONAL_WEST_SOUTH_VERIFIED: Record<string, VerifiedVenueRecord> =
     schedule: mkVerified({ status: 'open', hours: '08:30–17:00', note: '售票至 16:30・強風大雪可能臨時管制' }, {}),
   },
   'oit-kuju-ski-resort': {
-    officialUrl: 'https://www.kujyuski.co.jp/media-contents/157',
-    verificationNote: '12/20 館方宣布預定 12/23 開季；跨年各日營業時間、雪道與纜車實況未確認。',
-    highlightTag: '預定 12/23 開季・跨年實況待確認',
-    schedule: mkVerified(UV('預定 12/23 開季；跨年時段、雪道與纜車須查官網'), {}),
+    officialUrl: 'https://www.kujyuski.co.jp/media-contents/165',
+    verificationNote: '12/26官方公告：12/29–31 08:30–17:30；1/1–3 08:30–20:00（夜滑）、假日費率；1/4–5不在公告內。12/27普通輪胎不能通行，須冬胎或金屬防滑鏈；出發前複核路況與雪況。',
+    highlightTag: '12/29–31 08:30–17:30・1/1–3 夜滑至 20:00',
+    schedule: mkVerified(UV('1/4–5未在公告內，查最新營業與路況'), {
+      '2026-12-29': { status: 'open', hours: '08:30–17:30', note: '假日費率' },
+      '2026-12-30': { status: 'open', hours: '08:30–17:30', note: '假日費率' },
+      '2026-12-31': { status: 'open', hours: '08:30–17:30', note: '假日費率' },
+      '2027-01-01': { status: 'special', hours: '08:30–20:00', note: '夜滑・假日費率' },
+      '2027-01-02': { status: 'special', hours: '08:30–20:00', note: '夜滑・假日費率' },
+      '2027-01-03': { status: 'special', hours: '08:30–20:00', note: '夜滑・假日費率' },
+    }),
   },
   'oit-kuju-flower-park': {
     verificationNote: '已驗證（大分縣公式觀光 visit-oita.jp / hanakoen.com）：每年 12/01 至隔年 2 月底為冬季全面休園期，2026–2027 跨年期間全園關閉無法入園賞花',
