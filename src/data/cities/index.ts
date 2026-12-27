@@ -71,6 +71,530 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Sapporo and Hokkaido: individual operator checks 2026-12-27.
+
+  "sapporo-mitsukoshi": {
+    "url": "https://www.mitsukoshi.mistore.jp/sapporo/news/news_detail0411.html",
+    "summary": "三越12/31本館10–17、丸井今井大通館10:30–17；兩家B1/B2 09–18、12/30 10–19:30，1/1休、1/2 10–18，餐廳另表。",
+    "dates": {
+      "2026-12-30": {
+        "hours": "本館10:00–19:00",
+        "note": "兩館B1/B2 10:00–19:30",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "三越10:00–17:00／丸井今井10:30–17:00",
+        "note": "兩館B1/B2 09:00–18:00",
+        "status": "short"
+      },
+      "2027-01-02": {
+        "hours": "10:00–18:00",
+        "note": "丸井今井餐廳11:00–18:00",
+        "status": "short"
+      }
+    }
+  },
+  "sapporo-shiroi-koibito": {
+    "url": "https://www.shiroikoibitopark.jp/information/uploads/a24bc4a731fc1cdad93b7b2df0570023.pdf",
+    "summary": "白戀官網普通10–19、有料末入16:30；12/31及1/3 10–17有料末入15:30、再入16；1/1–2閉。各工房/咖啡早收。",
+    "base": {
+      "hours": "10:00–19:00",
+      "note": "付費區末入16:30；工房餐飲個別時間",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–17:00",
+        "note": "付費區末入15:30、再入至16:00，部分展區16:30閉",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "休館",
+        "note": "",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "10:00–17:00",
+        "note": "付費區末入15:30、再入16:00",
+        "status": "short"
+      }
+    }
+  },
+  "sapporo-hokkaido-jingu": {
+    "url": "https://www.sapporo.travel/spot/facility/hokkaido_shrine/",
+    "summary": "市觀光年度時段與一般時間；原公告暫未能直接讀取。1/4–5開門06／07時資料不一致，建議07:00後，16:00閉；授與所1/2–3 06:30、1/4–7 07:00起。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "07:00–16:00",
+        "note": "市觀光一般時間",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "07:00–16:00",
+        "note": "市觀光一般時間",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "07:00–17:00",
+        "note": "市觀光年度時段；原公告暫未能直接讀取",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "00:00–18:00",
+        "note": "市觀光年度時段；授與所00:00起",
+        "status": "open"
+      },
+      "2027-01-02": {
+        "hours": "06:00–18:00",
+        "note": "授與所06:30起",
+        "status": "open"
+      },
+      "2027-01-03": {
+        "hours": "06:00–18:00",
+        "note": "授與所06:30起",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "開門未確認／16:00閉",
+        "note": "06／07時來源不一致，建議07:00後到，16:00閉；授與所07:00起",
+        "status": "unverified"
+      },
+      "2027-01-05": {
+        "hours": "開門未確認／16:00閉",
+        "note": "06／07時來源不一致，建議07:00後到，16:00閉；授與所07:00起",
+        "status": "unverified"
+      }
+    }
+  },
+  "spk-cocono-susukino": {
+    "url": "https://cocono-susukino.jp/information/detail/87",
+    "summary": "COCONO官方圖片12/31 B2–2F 10–17、3–4F 11–17（多餐廳14或15收）；1/1主體休但Lawson、TOHO影院、飯店通常；1/2通常。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "B2–2F 10:00–17:00／3–4F 11:00–17:00",
+        "note": "多間餐廳14–16時提早關門",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "主體休館",
+        "note": "主體休；Lawson、TOHO影院、Sapporo Stream Hotel一般營業",
+        "status": "closed"
+      }
+    }
+  },
+  "spk-moyuk-aoao": {
+    "url": "https://aoao-sapporo.blue/",
+    "summary": "AOAO水族館12/31 10–16末入14:30、1/1閉、1/2通常10–22末21；商場各租戶分開，不可將水族館時刻當全商場。",
+    "base": {
+      "hours": "水族館10:00–22:00",
+      "note": "末入21:00；商場各租戶另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "水族館10:00–16:00",
+        "note": "末入14:30；商場分店另查",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "水族館休館",
+        "note": "僅水族館閉，商場各店另查",
+        "status": "closed"
+      }
+    }
+  },
+  "spk-mega-donki-tanukikoji": {
+    "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=555",
+    "summary": "MEGA狸小路本店正確官方店號555，通常24小時；沒有獨立今年日期公告，別館非24h。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常24小時，2026–27各日特別營業未確認；別館不同",
+      "status": "unverified"
+    }
+  },
+  "spk-yodobashi": {
+    "url": "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+    "summary": "Yodobashi札幌官方12/31 09:30–20、1/1 08–20、1/2–3 09:30–21、通常09:30–22；24h自提非店內開放。",
+    "base": {
+      "hours": "09:30–22:00",
+      "note": "24小時自提不等於實體店",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "09:30–20:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "08:00–20:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-02": {
+        "hours": "09:30–21:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-03": {
+        "hours": "09:30–21:00",
+        "note": "",
+        "status": "short"
+      }
+    }
+  },
+  "spk-hitsujigaoka": {
+    "url": "https://www.hitsujigaoka.jp/business_information/?lang=zh_TW",
+    "summary": "羊之丘一般09–17末入16:45；官方12/30–1/1餐廳Rest House休，めえCafé09–16、軟雪糕09–16:45，展望台仍通常。",
+    "dates": {
+      "2026-12-30": {
+        "hours": "09:00–17:00",
+        "note": "末入16:45；Rest House餐廳休，めえCafé09–16、軟雪糕09–16:45",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "09:00–17:00",
+        "note": "末入16:45；Rest House餐廳休，めえCafé09–16、軟雪糕09–16:45",
+        "status": "open"
+      },
+      "2027-01-01": {
+        "hours": "09:00–17:00",
+        "note": "末入16:45；Rest House餐廳休，めえCafé09–16、軟雪糕09–16:45",
+        "status": "open"
+      }
+    }
+  },
+  "spk-beer-museum": {
+    "url": "https://www.sapporo.travel/spot/facility/sapporo_beer_garden/",
+    "summary": "博物館12/31及1/1休（市觀光官網，營運方主頁維護重導）；啤酒園一般11:30–21僅12/31休，Poplar 1/1新開，兩者不能合為11–18。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "休館",
+        "note": "博物館及啤酒園休",
+        "status": "closed"
+      },
+      "2027-01-01": {
+        "hours": "博物館休／啤酒園11:30–21:00",
+        "note": "Poplar館元旦重開；詳細餐廳另查",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "未能驗證",
+        "note": "博物館本日未獨立確認；啤酒園一般11:30–21:00",
+        "status": "unverified"
+      }
+    }
+  },
+  "spk-moerenuma-park": {
+    "url": "https://moerenumapark.jp/20261225-2/",
+    "summary": "12/25新公告玻璃金字塔12/28–1/4休（原1/4開錯），1/1起僅餐廳側洗手間09–17；南門12/29–1/3閉、東門07–22（末入21）；越野滑雪與雪鞋租借1/5起、天氣許可。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休",
+        "status": "open"
+      },
+      "2027-01-01": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休，餐廳側洗手間09–17",
+        "status": "open"
+      },
+      "2027-01-02": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休",
+        "status": "open"
+      },
+      "2027-01-03": {
+        "hours": "東門07:00–22:00",
+        "note": "末入21:00；南門及玻璃金字塔休",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "東門07:00–22:00",
+        "note": "玻璃金字塔休至1/4",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "東門07:00–22:00",
+        "note": "雪鞋／越野滑雪租借1/5起，須視天氣",
+        "status": "open"
+      }
+    }
+  },
+  "spk-jozankei-onsen": {
+    "url": "https://hoheikyo.co.jp/",
+    "summary": "豐平峽官方全年無休通常10–22:30末入21:45，不是整個定山溪溫泉區；各旅館日歸及足湯不一。新雪燈路1/20才開始；巴士縮時。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "溫泉區無統一時段；豐平峽溫泉一般10:00–22:30（末入21:45），各旅館另查",
+      "status": "unverified"
+    }
+  },
+  "spk-teine-ski": {
+    "url": "https://sapporo-teine.com/snow/news/32734",
+    "summary": "手稻普通Highland09–16、Olympia夜滑至20；12/31 Olympia至18，1/1 Summit Express06:30初日出專票（須著滑雪板/單板，非步行），12/27已開但天氣令個別滑道變。",
+    "base": {
+      "hours": "Highland 09:00–16:00／Olympia夜滑至20:00",
+      "note": "各纜車、滑道及天氣另查",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "Highland 09:00–16:00／Olympia夜滑至18:00",
+        "note": "12/31縮時",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "初日出06:30專票／一般09:00起",
+        "note": "Summit Express須著滑雪板或單板，禁止步行或登山；當日營運視天氣",
+        "status": "open"
+      }
+    }
+  },
+  "spk-sakaimachi-st": {
+    "url": "https://otaru-sakaimachi.com/new-year-hours-2026-2027/",
+    "summary": "堺町協會12/27更新Excel核對66家之營業列表，12/26–1/5各店不同，各日精確來源可下載，不填全街統一時間。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "堺町協會12/27更新66家店逐日Excel；全街無統一時段，點官網下載",
+      "status": "unverified"
+    }
+  },
+  "spk-letao-main": {
+    "url": "https://otaru-sakaimachi.com/new-year-hours-2026-2027/",
+    "summary": "堺町協會12/27 Excel本店12/29 09–18、12/30–31 09–17、1/1 10–17、1/2–3 09–17，1/4–5欄空，不確認（店方一般09–18）；本店和其他LeTAO分館不同。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "09:00–18:00",
+        "note": "",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "09:00–17:00",
+        "note": "",
+        "status": "short"
+      },
+      "2026-12-31": {
+        "hours": "09:00–17:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "10:00–17:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-02": {
+        "hours": "09:00–17:00",
+        "note": "咖啡末點16:30",
+        "status": "short"
+      },
+      "2027-01-03": {
+        "hours": "09:00–17:00",
+        "note": "咖啡末點16:30",
+        "status": "short"
+      },
+      "2027-01-04": {
+        "hours": "未能驗證",
+        "note": "年度表空白，通常09:00–18:00",
+        "status": "unverified"
+      },
+      "2027-01-05": {
+        "hours": "未能驗證",
+        "note": "年度表空白，通常09:00–18:00",
+        "status": "unverified"
+      }
+    }
+  },
+  "spk-sankaku-market": {
+    "url": "https://otaru.gr.jp/wp-content/uploads/2026/12/e4be018eb5ba2e501d0bddbf60c6dffa-1.pdf",
+    "summary": "最新小樽旅遊協會12/25公告、PDF視覺表12/20：12/29–30 06–17、12/31 07–16、1/1休、1/2 08–16、1/3–5 06–17；小樽市12/10寫全年無休06–17餐飲07，本年特別資料互相有差異，不保證元旦開；店舖另查。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "06:00–17:00",
+        "note": "",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "06:00–17:00",
+        "note": "",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "07:00–16:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "年度表列休市",
+        "note": "較新觀光協會年度表列休；市政府概覽全年無休，勿依賴元旦市場，個別店另查",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "08:00–16:00",
+        "note": "",
+        "status": "short"
+      },
+      "2027-01-03": {
+        "hours": "06:00–17:00",
+        "note": "",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "06:00–17:00",
+        "note": "",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "06:00–17:00",
+        "note": "",
+        "status": "open"
+      }
+    }
+  },
+  "spk-cts-terminal": {
+    "url": "https://www.hokkaido-airports.com/en/new-chitose/info/20261109-7624.html",
+    "summary": "機場航廈普通05–23:30非商舖；哆啦A夢樂園2025/7/14結束（原營運公告不再可達、同期報導與目前清單佐證）。3F連接通道2026/9/2至2027/6末預定不可跨國內國際；ROYCE店08–19、工房08:30–17:30一般，假日及天氣另查。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "航廈一般05:00–23:30非商舖時段；ROYCE一般店08–19、工房08:30–17:30，節日／天氣另查；3F不能跨航廈，改其他樓層",
+      "status": "unverified"
+    }
+  },
+  "spk-cts-onsen": {
+    "url": "https://www.new-chitose-airport-onsen.com/",
+    "summary": "機場溫泉普通10–翌09（末入07:30，非24h），12/27公告雪害人手不足開門未定，非12/29–1/5已確定停業；出發前核對，不保證全天。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般10:00–翌日09:00，末入07:30；12/27公告雪害人手不足開門未定，旅行日須重新查當日營運",
+      "status": "unverified"
+    }
+  },
+  "spk-tanukikoji": {
+    "url": "https://tanukikoji.or.jp/event-calendar/",
+    "summary": "商店街一般1/2初狸祭，店舖時間無統一年度表。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常1/2初狸祭；無統一商店時段",
+      "status": "unverified"
+    }
+  },
+  "spk-ramen-yokocho": {
+    "url": "https://www.ganso-yokocho.com/official_info/",
+    "summary": "拉麵橫丁官網公告年末年始各店自報，不能一概營業；商店名單有各自休業、售完即止。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "各店自報，無統一時間",
+      "status": "unverified"
+    }
+  },
+  "spk-nijo-market": {
+    "url": "https://nijomarket.mom/about",
+    "summary": "二條市場一般07–17各店不同；大磯官方12/30–1/2只有本店開，元旦照常，非全市場。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "市場通常07–17各店不同；大磯本店元旦仍開，勿當全市場",
+      "status": "unverified"
+    }
+  },
+  "spk-jogai-market": {
+    "url": "https://www.jyogaishijyo.com/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F",
+    "summary": "場外市場一般06–17，15後逐店閉，全年無休原則並不是2027每店公告；批發市場本體不同。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "市場通常06–17，15後各店收；批發本體不同",
+      "status": "unverified"
+    }
+  },
+  "spk-suwa-shrine": {
+    "url": "https://www.sapporo-suwajinja.com/",
+    "summary": "諏訪神社官方沒有當年特別時刻；縣觀光一般社務所09–17、12月當年採訪媒體授與時間12/31 09–18、1/1 00–21、2日08–20、3日08–19、4–5 09–18（非直接確認，不能當門時間）。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "社務所一般09–17，本年直接公告待確認",
+      "status": "unverified"
+    }
+  },
+  "spk-gokoku-shrine": {
+    "url": "https://sapporo-gokoku.jp/",
+    "summary": "護國神社新官網通常開門07–16、參拜受付至15:45；本年特別開閉門未直接確認；年始特別朱印另查。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常07–16，參拜受付至15:45，年度特別時間未確認",
+      "status": "unverified"
+    }
+  },
+  "spk-iyahiko-shrine": {
+    "url": "https://www.iyahiko.or.jp/question.html",
+    "summary": "彌彥神社官方FAQ例年元旦00–02:30及08–20，1/2 08–19，1/3 08–18，1/4+09–17；本年未核對是否例外，不標明確年度驗證。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "官網例年元旦00–02:30及08–20，1/2 08–19，1/3 08–18，1/4後09–17；本年未獨立確認",
+      "status": "unverified"
+    }
+  },
+  "spk-fushimi-inari": {
+    "url": "https://fushimiinari.or.jp/",
+    "summary": "伏見稻荷直接官網未見2027特別表；近期採訪媒體12/31 08–24，1/1 00–19，2–3 08–19，4–6 08–17，祈禱09–16另計；非直接確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "本年官網特別開閉門未確認；媒體採訪僅供參考",
+      "status": "unverified"
+    }
+  },
+  "spk-shikotsu-onsen": {
+    "url": "https://www.mizunouta.com/daytrip/",
+    "summary": "支笏湖溫泉區各酒店不同；水之謌日歸2026/4–2027/3只週末節日（需確認假日），休暇村一般火水休，沒有統一年末年始精確公告；1/1回程空4最後15:45，17:45元旦取消。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "各酒店及日歸浴場另查，1/1最後回程巴士15:45",
+      "status": "unverified"
+    }
+  },
+  "spk-parco": {
+    "url": "https://sapporo.parco.jp/info/",
+    "summary": "PARCO官網通常10–20，年末年始另計；最新租戶Global Style 12/31至17，1/1休、1/2營業；官方館級最新表未獨立讀到，不把租戶等同全館。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "Global Style租戶至17:00，非整館時刻",
+        "status": "unverified"
+      }
+    }
+  },
+  "spk-ramen-republic": {
+    "url": "https://www.jrhokkaido.co.jp/construction/pdf/information20230315.pdf",
+    "summary": "JR北海道及札幌站開發2023公告ESTA 8/31全館閉，10F拉麵共和國永久停；不是JR Tower或拉麵橫丁。"
+  },
+  "spk-otaru-canal": {
+    "url": "https://otaru.cc/news/34949/",
+    "summary": "官告12/31–1/1停船、1/2售票09:30始發10起；運河步道仍可到，出航依天氣，勿混港口其他航線。"
+  },
+  "spk-odori-park": {
+    "url": "https://www.city.sapporo.jp/s394/240429.html",
+    "summary": "大通戶外開放；本年大通3–5丁目燈12/25結束，駅前通、南一條、赤磚及其他場地另有日期；中島公園1/9–28不在旅行範圍。"
+  },
+  "spk-nakajima-park": {
+    "url": "https://www.s-hoheikan.jp/information/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E4%BC%91%E9%A4%A8%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+    "summary": "豐平館12/29–1/3閉、1/4重開普通09–17末16:30；中島公園戶外獨立，新燈飾1/9起。"
+  }
+,
+
   // Osaka, Kyoto, Nara and Kobe: 2026-12-27 individual operator checks.
 
   "osaka-takashimaya": {

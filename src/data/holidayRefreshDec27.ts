@@ -4,6 +4,309 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  {
+    city: 'sapporo', id: 'spk-chikaho', operator: '札幌駅前通地下廣場', route: '地下通道使用時間',
+    from: '2026-12-29', to: '2027-01-05',
+    note: { text: 'Chi-Ka-Ho札幌站至大通一般05:45–翌00:30；薄野方向另經Pole Town，通道與商舖入口各自開閉，不保證深夜全程通行。',
+      sources: [source('地下廣場營運方','https://www.sapporo-chikamichi.jp/about/')] }
+  },
+
+  {
+    "city": "sapporo",
+    "id": "spk-ny-city-transport",
+    "operator": "札幌市交通局・札幌市電",
+    "route": "地下鐵・市電年末年始",
+    "from": "2026-12-29",
+    "to": "2027-01-03",
+    "note": {
+      "text": "地下鐵12/29–1/3假日時刻；市電12/31–1/3特別時刻（日間約10–12分），不設通宵；暴雪可能臨時停駛。",
+      "sources": [
+        {
+          "label": "市交通局",
+          "url": "https://www.city.sapporo.jp/s014/242541.html"
+        },
+        {
+          "label": "市電",
+          "url": "https://www.stsp.or.jp/newyear-2027/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-jr-snow",
+    "operator": "JR北海道",
+    "route": "冬季計畫停駛及機場",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "note": {
+      "text": "JR北海道冬季計畫減班：1/2起札幌23:34千歲、23:38當別、23:59あいの里公園取消；千歲23:59仍排定，學園都市線末班23:08。12/25–26實際暴雪曾停駛，不表示旅行日必然停駛；搭機請查當日JR及機場。",
+      "sources": [
+        {
+          "label": "JR冬季公告",
+          "url": "https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261118_KO_winter.pdf"
+        },
+        {
+          "label": "JR即時",
+          "url": "https://www3.jrhokkaido.co.jp/webunkou/area_doo.html"
+        },
+        {
+          "label": "機場公告",
+          "url": "https://www.hokkaido-airports.com/ja/new-chitose/info/index_2.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-central-bus",
+    "operator": "北海道中央巴士",
+    "route": "札幌・小樽年末年始",
+    "from": "2026-12-29",
+    "to": "2027-01-03",
+    "note": {
+      "text": "12/29–30假日時刻；12/31及1/2–3一般始發站07:00–17:59範圍，1/1 09:00–16:59；個別路線例外，勿當目的地最後到站時間。",
+      "sources": [
+        {
+          "label": "札幌表",
+          "url": "https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/sapporo.pdf"
+        },
+        {
+          "label": "小樽表",
+          "url": "https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/otaru.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-outlet-bus",
+    "operator": "北海道中央巴士",
+    "route": "北廣島Outlet回程",
+    "from": "2026-12-31",
+    "to": "2027-01-03",
+    "ids": [
+      "sapporo-mitsui-outlet"
+    ],
+    "note": {
+      "text": "Outlet→大谷地12/31及1/1–3臨時表最晚18:40，商場開至20:00不代表回程巴士到20時；元旦17:10／17:40／18:40加班。",
+      "sources": [
+        {
+          "label": "中央巴士札幌表",
+          "url": "https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/sapporo.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-beer-bus",
+    "operator": "北海道中央巴士",
+    "route": "啤酒園東61",
+    "from": "2027-01-01",
+    "to": "2027-01-03",
+    "ids": [
+      "spk-beer-museum"
+    ],
+    "note": {
+      "text": "啤酒園東61路線1/1–3停駛，另選電車或其他路線；博物館和啤酒園不同。",
+      "sources": [
+        {
+          "label": "中央巴士札幌表",
+          "url": "https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/sapporo.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-jozankei-bus",
+    "operator": "じょうてつ巴士",
+    "route": "定山溪",
+    "from": "2026-12-29",
+    "to": "2027-01-03",
+    "ids": [
+      "spk-jozankei-onsen",
+      "spk-kokusai-ski"
+    ],
+    "note": {
+      "text": "12/29–30假日時刻；12/31及1/2–3始發06:30–18:30；1/1始發09:00–17:00；預約制Kappa Liner及國際滑雪場線按平常表，仍視天氣。",
+      "sources": [
+        {
+          "label": "年度PDF",
+          "url": "https://www.jotetsu.co.jp/bus/news/ash96e000000260a-att/ash96e0000002624.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-shikotsu-bus",
+    "operator": "北海道中央巴士",
+    "route": "支笏湖空4返程",
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "ids": [
+      "spk-shikotsu-onsen"
+    ],
+    "note": {
+      "text": "1/1支笏湖返程最晚15:45，17:45班元旦取消；1/2–3排定17:45，仍須核對當日。",
+      "sources": [
+        {
+          "label": "元旦時刻",
+          "url": "https://transfer.navitime.biz/chuo-bus/pc/diagram/TemporaryBusDiagram?course=0005603157&date=2027-01-01&orvCode=00300925&stopNo=1"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-jingu-access",
+    "operator": "北海道神宮・札幌市",
+    "route": "授與所及交通管制",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "sapporo-hokkaido-jingu",
+      "spk-maruyama-zoo"
+    ],
+    "note": {
+      "text": "神宮1/4–5開門06／07時資料不一致，07後較穩妥；授與所1/2–3 06:30、1/4–7 07:00起，與門不同。初詣交通管制覆蓋圓山一帶，先查動物園交通。",
+      "sources": [
+        {
+          "label": "神宮授與所",
+          "url": "https://www.hokkaidojingu.or.jp/charm.html"
+        },
+        {
+          "label": "札幌市交通管制",
+          "url": "https://www.city.sapporo.jp/zoo/s077/25827.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-airport-shopping",
+    "operator": "北海道機場・ROYCE",
+    "route": "航廈通道及購物",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "spk-cts-terminal",
+      "spk-cts-onsen"
+    ],
+    "note": {
+      "text": "3F國內／國際連通通道施工至2027/6末（預定），改用其他樓層。ROYCE一般店08–19、工房08:30–17:30；哆啦A夢樂園2025已結束，不作本次景點；航廈05–23:30並非商舖。",
+      "sources": [
+        {
+          "label": "機場施工公告",
+          "url": "https://www.hokkaido-airports.com/en/new-chitose/info/20261109-7624.html"
+        },
+        {
+          "label": "ROYCE",
+          "url": "https://www.royce.com/brand/shop/detail/?no=111"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-teine-sun",
+    "operator": "札幌手稻",
+    "route": "初日出專票",
+    "from": "2027-01-01",
+    "to": "2027-01-01",
+    "ids": [
+      "spk-teine-ski"
+    ],
+    "note": {
+      "text": "初日出Summit Express 06:30專票；須穿滑雪板／單板，禁止步行或登山。非所有滑道06:30開；即日營運看天氣。",
+      "sources": [
+        {
+          "label": "手稻公告",
+          "url": "https://sapporo-teine.com/snow/news/32734"
+        },
+        {
+          "label": "當日營運",
+          "url": "https://sapporo-teine.com/snow/gelande-report"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-otaru-market",
+    "operator": "小樽觀光協會",
+    "route": "三角市場商戶差異",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "spk-sankaku-market"
+    ],
+    "note": {
+      "text": "較新觀光協會年度表1/1休，市政府一般介紹全年無休；勿依賴元旦市場，向個別店確認。",
+      "sources": [
+        {
+          "label": "觀光協會年度PDF",
+          "url": "https://otaru.gr.jp/wp-content/uploads/2026/12/e4be018eb5ba2e501d0bddbf60c6dffa-1.pdf"
+        },
+        {
+          "label": "市政府概覽",
+          "url": "https://www.city.otaru.lg.jp/docs/2020112100502/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-mitsukoshi-marui",
+    "operator": "三越・丸井今井",
+    "route": "年末各館時段",
+    "from": "2026-12-30",
+    "to": "2027-01-02",
+    "ids": [
+      "sapporo-mitsukoshi"
+    ],
+    "note": {
+      "text": "12/31三越10–17、丸井今井10:30–17；兩店B1/B2 09–18，1/1休，1/2 10–18（丸井餐廳11–18）。",
+      "sources": [
+        {
+          "label": "三越",
+          "url": "https://www.mitsukoshi.mistore.jp/sapporo/news/news_detail0411.html"
+        },
+        {
+          "label": "丸井今井",
+          "url": "https://www.maruiimai.mistore.jp/sapporo/news_list/news_detail0311.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "sapporo",
+    "id": "spk-aquarium-mall",
+    "operator": "AOAO・moyuk",
+    "route": "水族館與商場",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "spk-moyuk-aoao"
+    ],
+    "note": {
+      "text": "水族館12/31至16、末入14:30，1/1休；商場租戶各自，不等同水族館。",
+      "sources": [
+        {
+          "label": "水族館",
+          "url": "https://aoao-sapporo.blue/"
+        },
+        {
+          "label": "商場",
+          "url": "https://moyuk.jp/facility/open"
+        }
+      ]
+    }
+  }
+,
+
 
   {
     "city": "osaka",

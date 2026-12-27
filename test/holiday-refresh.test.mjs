@@ -241,3 +241,41 @@ test('Tokyo itinerary and city overview reconcile venue scope and current transp
 
  test('Osaka individual audit verified dates and scope across the whole city',()=>{const o=id=>venue('osaka',id),d='2027-01-01';assert.equal(CITY_MAP.osaka.venues.length,55);assert.equal(o('osa-daimaru-umeda').schedule['2027-01-03'].hours,'09:30–19:00');assert.equal(o('osaka-rinku-outlets').schedule['2026-12-30'].hours,'10:00–19:00');assert.match(o('osaka-namba-parks').schedule['2026-12-31'].hours,/Q’s Mall 10:00–20:00/);assert.equal(o('osaka-kaiyukan').schedule['2027-01-02'].hours,'08:30–20:00');assert.equal(o('osaka-kaiyukan').schedule['2027-01-05'].hours,'09:00–20:00');assert.equal(o('osa-namba-walk').schedule[d].status,'closed');assert.equal(o('osa-bic-camera-namba').schedule[d].hours,'10:00–19:00');assert.match(o('osa-yodobashi-umeda').schedule[d].hours,/08:00–21:00/);assert.equal(o('osa-kizu-market').schedule['2027-01-04'].status,'closed');assert.match(o('osa-kizu-market').schedule['2027-01-05'].hours,/首市/);assert.equal(o('osa-tsutenkaku-shinsekai').schedule['2027-01-05'].hours,'09:00–21:45');assert.match(o('osa-expocity-nifrel').schedule['2027-01-05'].hours,/10:00–20:00.*09:30–19:00/);assert.match(o('osa-kyoto-fushimi-inari').verificationNote,/12\/30–1\/6/);assert.match(o('osa-kyoto-yasaka').schedule[d].note,/00:00–19:30/);assert.match(o('osa-kyoto-arashiyama').schedule['2026-12-31'].hours,/23:30/);assert.equal(o('osa-nara-kasuga').schedule['2027-01-02'].status,'unverified');assert.equal(o('osa-kobe-ikuta').schedule[d].hours,'00:00–21:00');assert.equal(o('osa-hep-five').schedule[d].status,'unverified');assert.equal(o('osa-dotonbori-donki').schedule[d].status,'unverified');assert.match(o('osa-dotonbori-donki').officialUrl,/shop_id=110/);assert.doesNotMatch(CITY_MAP.osaka.dayStrategies['2027-01-02'].headline,/大丸或/);assert.match(CITY_MAP.osaka.dayStrategies['2027-01-02'].headline,/LUCUA/);});
 test('Osaka itinerary warns about date-specific transport, market and venue scope',()=>{const n=(d,id)=>extraHolidayNotes('osaka',d,[id]);assert.ok(n('2027-01-01','osa-kyoto-fushimi-inari').some(x=>/1\/6關閉/.test(x.text)));assert.ok(n('2027-01-02','osa-nara-kasuga').some(x=>x.sources.some(s=>s.url.includes('17110'))));assert.ok(n('2027-01-01','osa-yodobashi-umeda').some(x=>x.sources.some(s=>s.url.includes('links-umeda'))));assert.ok(n('2027-01-04','osa-kizu-market').some(x=>/1\/1–4休市/.test(x.text)));assert.ok(n('2027-01-01','osaka-usj').some(x=>/02–06:30/.test(x.text)));assert.ok(n('2027-01-01','osa-nara-todaiji').some(x=>/指定區間/.test(x.text)));assert.ok(!n('2027-01-02','osaka-usj').some(x=>/清場/.test(x.text)));});
+
+test('Sapporo individual audit reconciles every material venue and unknown date',()=>{
+  const v=id=>venue('sapporo',id),d='2027-01-01'
+  assert.equal(CITY_MAP.sapporo.venues.length,52)
+  assert.match(v('sapporo-mitsukoshi').schedule['2026-12-31'].hours,/丸井今井10:30/)
+  assert.equal(v('sapporo-shiroi-koibito').schedule['2027-01-05'].hours,'10:00–19:00')
+  assert.match(v('sapporo-shiroi-koibito').schedule['2027-01-03'].note,/15:30/)
+  assert.equal(v('sapporo-hokkaido-jingu').schedule['2027-01-04'].status,'unverified')
+  assert.match(v('sapporo-hokkaido-jingu').schedule['2027-01-04'].note,/07:00後/)
+  assert.match(v('spk-cocono-susukino').schedule[d].note,/Lawson/)
+  assert.match(v('spk-moyuk-aoao').schedule[d].note,/僅水族館/)
+  assert.equal(v('spk-yodobashi').schedule[d].hours,'08:00–20:00')
+  assert.match(v('spk-hitsujigaoka').schedule[d].note,/Rest House餐廳休/)
+  assert.match(v('spk-beer-museum').schedule[d].hours,/博物館休／啤酒園11:30–21:00/)
+  assert.match(v('spk-moerenuma-park').schedule['2027-01-04'].note,/玻璃金字塔休/)
+  assert.equal(v('spk-jozankei-onsen').schedule[d].status,'unverified')
+  assert.match(v('spk-teine-ski').schedule['2026-12-31'].hours,/夜滑至18:00/)
+  assert.match(v('spk-teine-ski').schedule[d].note,/禁止步行/)
+  assert.equal(v('spk-letao-main').schedule['2026-12-30'].hours,'09:00–17:00')
+  assert.equal(v('spk-letao-main').schedule['2027-01-04'].status,'unverified')
+  assert.equal(v('spk-sankaku-market').schedule[d].status,'closed')
+  assert.match(v('spk-sankaku-market').schedule[d].note,/市政府概覽全年無休/)
+  assert.match(v('spk-cts-terminal').name,/ROYCE/)
+  assert.doesNotMatch(v('spk-cts-terminal').name,/哆啦/)
+  assert.equal(v('spk-cts-onsen').schedule[d].status,'unverified')
+  for(const id of ['spk-mega-donki-tanukikoji','spk-sakaimachi-st','spk-suwa-shrine','spk-iyahiko-shrine','spk-shikotsu-onsen']) assert.equal(v(id).schedule[d].status,'unverified')
+})
+test('Sapporo date-scoped transport and source links distinguish festival and travel hours',()=>{
+ const n=(d,id)=>extraHolidayNotes('sapporo',d,[id])
+ assert.ok(n('2027-01-01','spk-shikotsu-onsen').some(x=>x.text.includes('15:45')))
+ assert.ok(!n('2027-01-02','spk-shikotsu-onsen').some(x=>x.text.includes('15:45')))
+ assert.ok(n('2027-01-01','spk-teine-ski').some(x=>x.text.includes('禁止步行')))
+ assert.ok(!n('2027-01-02','spk-teine-ski').some(x=>x.text.includes('禁止步行')))
+ assert.ok(n('2027-01-01','spk-cts-terminal').some(x=>x.sources.some(s=>s.url.includes('20261109-7624'))))
+ assert.ok(n('2027-01-01','spk-sankaku-market').some(x=>x.sources.length===2&&x.text.includes('全年無休')))
+ assert.ok(n('2027-01-01','sapporo-mitsui-outlet').some(x=>x.text.includes('18:40')))
+ assert.ok(CITY_MAP.sapporo.events[0].highlights.some(x=>x.includes('1/9–28')))
+})
