@@ -4,6 +4,416 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+  // Oita individual holiday scopes
+    {
+      "city": "oita",
+      "id": "oit-flight",
+      "operator": "大分機場",
+      "route": "香港航線",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "note": {
+        "text": "香港↔大分冬季無定期直航；可改福岡入境，再轉JR或高速巴士。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://oita-airport.jp/news/detail/787"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-airliner",
+      "operator": "大分交通",
+      "route": "機場巴士",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "note": {
+        "text": "機場巴士12/24–1/4與1/5起兩套班表；由布院路線不保證銜接每班航機，請查指定日班次。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.oitakotsu.co.jp/sp/airliner/period.php"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://www.oita-airport.jp/access/bus.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-localbus",
+      "operator": "大分交通・大分巴士",
+      "route": "年末年始",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "note": {
+        "text": "大分交通與大分巴士部分路線改特別／休日班表減班；臼津交通1/1全線停運，不能將一般巴士時刻當假期。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://wp.oitakotsu.co.jp/info/14056/"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://www.oitabus.co.jp/bus/route_nenmatsunenshi.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-usa-shuttle",
+      "operator": "大分交通",
+      "route": "宇佐初詣接駁",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "ids": [
+        "oita-usa-jingu"
+      ],
+      "note": {
+        "text": "1/1–3宇佐站前↔宇佐八幡接駁08:10–17:30（每小時1–2班）；神社內單軌12/31–1/4停駛、12/31–1/7單向參拜。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://wp.oitakotsu.co.jp/info/14076/"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://www.usajinguu.com/ja/news/7719"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-usa-monorail",
+      "operator": "宇佐神宮",
+      "route": "單軌及參拜",
+      "from": "2026-12-31",
+      "to": "2027-01-04",
+      "ids": [
+        "oita-usa-jingu"
+      ],
+      "note": {
+        "text": "12/31–1/4單軌停駛；12/31–1/7境內單向參拜。上宮、祈禱、寶物館各自時段。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.usajinguu.com/ja/news/7719"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-parkplace",
+      "operator": "Park Place 大分",
+      "route": "元旦購物",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "ids": [
+        "oita-wasada-parkplace"
+      ],
+      "note": {
+        "text": "Park Place免費接駁1/1–3大分站首09:00、Park Place末22:00，租戶營業不一；Wasada全館假期時段尚未確認。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://shop.parkplace-oita.com/event/detail/3306"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://shop.parkplace-oita.com/information/detail/550"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-amu-holiday",
+      "operator": "JR大分站",
+      "route": "AMU與站內市場",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "oit-amu-plaza-oita",
+        "oit-bungo-ajikaido"
+      ],
+      "note": {
+        "text": "1/1 AMU主館及8F屋頂休館；TOHO與大分銘品藏08–21及部分站內店營業。不能把站內餐飲視為全閉或全開。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.jroitacity.jp/newsevent/detail/?cd=000462"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-amu-queue",
+      "operator": "AMU PLAZA 大分",
+      "route": "初賣排隊",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "ids": [
+        "oit-amu-plaza-oita",
+        "oit-bungo-ajikaido"
+      ],
+      "note": {
+        "text": "1/2 10:00初賣按東／中央／西入口在北口府內中央廣場分隊；Cinema獨立入口不能穿越至其他店。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://jroitacity.pictona.jp/scc-admin/asset/jroitacity/000002/000002/d4267614.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-ropeway-sunrise",
+      "operator": "別府纜車・龜之井巴士",
+      "route": "元旦日出",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "oit-beppu-ropeway"
+      ],
+      "note": {
+        "text": "元旦纜車05:00首班、日出約07:17視天候，排隊進場；路線36別府站西口08:20→纜車08:42不能趕日出。先安排車或改日間。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.visit-oita.jp/news/detail/1183"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://kamenoibus.com/archive/3300.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-ropeway-return",
+      "operator": "龜之井巴士",
+      "route": "纜車與志高湖",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "oit-beppu-ropeway",
+        "oit-shidaka-lake"
+      ],
+      "note": {
+        "text": "纜車返別府尾班17:51（18:02往由布院，不是別府方向）；志高湖13:40→14:08，湖畔返別府11:50或17:45，下午只能17:45；ゆふりん停駛。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://kamenoibus.com/archive/3300.html"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://kamenoibus.com/archive/uploads/2025/12/9b5b4e076b3e5bf4f01bf27a12924c2b.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-yufuin-luggage",
+      "operator": "由布市觀光交流中心",
+      "route": "行李服務",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "oit-yufuin-yunotsubo",
+        "oit-kinrin-lake",
+        "oit-comico-art-yufuin"
+      ],
+      "note": {
+        "text": "1/1觀光交流中心整館休館，含Chikki及儲物櫃，之前寄存行李當日也不能提取；勿將行李留待元旦。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://yufuin.gr.jp/news/news-7248/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-yufuin-train",
+      "operator": "JR九州",
+      "route": "由布院之森",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "oit-yufuin-yunotsubo",
+        "oit-kinrin-lake"
+      ],
+      "note": {
+        "text": "由布院之森全車指定席，搭車前確定座位與運行日期，不能把列車視為自由席。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.jrkyushu.co.jp/trains/yufuinnomori/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-safari-weather",
+      "operator": "African Safari",
+      "route": "冬季道路與營運",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "oit-african-safari"
+      ],
+      "note": {
+        "text": "12/27因積雪結冰臨時休園；12/28預定開園但當日上午08時才判斷，並非未來休園公告。出發當日查道路及營運；Jungle Bus當日票先到售完即止。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://africansafari.co.jp/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-bridge-fee",
+      "operator": "九重夢吊橋",
+      "route": "新門票",
+      "from": "2027-01-01",
+      "to": "2027-01-05",
+      "ids": [
+        "oit-kokonoe-yume-bridge"
+      ],
+      "note": {
+        "text": "1/1起成人1000／小學生500日圓，舊券可能需補差價；大雪強風等可限入。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.yumeooturihashi.com/post-724/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-bridge-shop",
+      "operator": "天空館",
+      "route": "輕食",
+      "from": "2026-12-30",
+      "to": "2027-01-03",
+      "ids": [
+        "oit-kokonoe-yume-bridge"
+      ],
+      "note": {
+        "text": "天空館2號輕食店12/30–1/3休；1號紀念品正常，橋本體並非休。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.yumeooturihashi.com/post-927/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-shidaka-forest",
+      "operator": "志高湖",
+      "route": "湖畔與Forest Adventure",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "oit-shidaka-lake"
+      ],
+      "note": {
+        "text": "鄰近Forest Adventure 12/31–1/3休、1/4 12:30開；湖畔與賣店不同，租船假期時段未確認。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://foret-aventure.jp/news/34324/"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://www.city.beppu.oita.jp/sisetu/sangyou_kankou/11kankou_11-01sidakako.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-beppu-market",
+      "operator": "別府站",
+      "route": "B-Passage及BIS南館",
+      "from": "2026-12-31",
+      "to": "2027-01-02",
+      "ids": [
+        "oit-beppu-station-market"
+      ],
+      "note": {
+        "text": "B-Passage 12/31–1/1 09–18；BIS南館12/31 10–17、1/1休、1/2 10–18；FamilyMart24h例外，Wander Compass12/31–1/2 08:45–16:45。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.ekimachi1.com/beppu/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-myoban-rest",
+      "operator": "明礬湯之里",
+      "route": "餐廳",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "oit-myoban-yunohana"
+      ],
+      "note": {
+        "text": "1/4起餐廳只週末及國定假日午餐，1/4–5週一二不營業；浴場與小屋正常。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://yuno-hana.jp/top_news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "oita",
+      "id": "oit-yabakei-road",
+      "operator": "中津市",
+      "route": "青之洞門",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "oit-yabakei-aonodomon"
+      ],
+      "note": {
+        "text": "9月落石後洞門車輛禁行；4月行人通行公告不保證現在全部安全可通，按照當日標示、勿越封鎖。",
+        "sources": [
+          {
+            "label": "官方公告",
+            "url": "https://www.city-nakatsu.jp/doc/2026090700024/"
+          },
+          {
+            "label": "官方公告",
+            "url": "https://www.city-nakatsu.jp/doc/2026032700013/"
+          }
+        ]
+      }
+    },
   // Kagoshima individual holiday scopes
     {
       "city": "kagoshima",

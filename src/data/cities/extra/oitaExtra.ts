@@ -74,7 +74,7 @@ const SEEDS: CompactVenueSeed[] = [
     transit: 'JR「大分站」開車約 8 分鐘，或由大分站搭巴士至「勢家」下車步行 5 分鐘',
     floor: '寬敞賣場涵蓋藥妝、零食、家電、露營用品與酒類，附設大型停車場並提供免稅結帳。',
     tip: '元旦照常營業至深夜 03:00，溫泉之旅結束後晚間回大分市區仍可從容採買伴手禮。',
-    url: 'https://www.donki.com/store/shop_detail.php?shop_id=259',
+    url: 'https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=90',
     pop: 84,
   },
   {
@@ -263,8 +263,8 @@ const SEEDS: CompactVenueSeed[] = [
   },
   {
     id: 'oit-beppu-station-market',
-    name: '別府站市場＆Bisou 商場',
-    jpName: 'べっぷ駅市場 / えきマチ1丁目別府（BISOU）',
+    name: '別府站 B-Passage／BIS南館',
+    jpName: 'えきマチ1丁目別府（B-Passage／BIS南館）',
     area: '別府溫泉',
     category: '美食市場',
     preset: 'street_mixed',
@@ -537,7 +537,7 @@ const SEEDS: CompactVenueSeed[] = [
     transit: 'JR「由布院站」沿湯之坪街道步行約 20 分鐘',
     floor: '湖底同時湧出溫泉與冷泉，冬季水溫較高使清晨湖面升起如夢似幻的純白朝霧，湖畔設天祖神社水上鳥居。',
     tip: '07:00 至 08:30 是捕捉湖面晨霧與陽光穿透水氣的黃金時段，建議留宿由布院一晚早起造訪。',
-    url: 'https://www.visit-oita.jp/spots/detail/4360',
+    url: 'https://www.visit-oita.jp/spots/detail/4362',
     pop: 98,
   },
   {
@@ -582,7 +582,7 @@ const SEEDS: CompactVenueSeed[] = [
     transit: 'JR「由布院站」步行 18 分鐘（鄰近金鱗湖與湯之坪街道）',
     floor: '完整重現古早理髮廳、柑仔店、小學教室、黑膠唱片行與懷舊彈珠台，細節考究極富童趣。',
     tip: '全年無休的室內設施，冬季若在由布院遇陰雨或寒風時段，排入此處躲冷又好拍。',
-    url: 'https://yufuin-showakan.jp/',
+    url: 'https://showakan.jp/yufuin/',
     pop: 80,
   },
   {

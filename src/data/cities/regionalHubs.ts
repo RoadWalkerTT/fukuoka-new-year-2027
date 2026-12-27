@@ -1272,16 +1272,16 @@ export const OITA_CITY: CityConfig = {
   jpName: '大分県・大分 / 別府 / 由布院',
   region: '九州',
   airportCodes: 'OIT',
-  flightTime: '約 3 小時 20 分',
-  airlines: ['HK Express'],
+  flightTime: '香港定期直航未開辦；須轉乘',
+  airlines: [],
   hatsuuriWave: '1/2 主戰場',
   sealText: '豐年',
-  issueTag: 'HKG → OIT · ONSEN CAPITAL OF JAPAN',
+  issueTag: 'OITA · ONSEN CAPITAL OF JAPAN',
   verticalRailTop: '別府・由布院・大分・宇佐',
   heroSubtitle: '營業時刻與新春誌',
   heroBannerTag: '日本第一湧泉量別府地獄跨年無休 · 宇佐神宮八幡總本宮初詣',
   heroSummary:
-    '直飛日本第一溫泉縣！別府地獄溫泉巡禮跨年全年無休，元旦當日 Tokiwa Wasada Town 與 Park Place 大分兩大購物中心照常開跑初売り；Tokiwa 百貨本店與 Oita OPA 則於 1/2 10:00 啟動新年特賣。',
+    '香港無冬季定期直航，可經福岡轉乘。別府七大地獄跨年全年無休；元旦 Park Place 大分初賣，Wasada Town全館特別時段未確認；AMU主館及 OPA 元旦休，1/2重開。',
   highlightCards: [
     {
       label: '溫泉鄉元旦無休',
@@ -1292,8 +1292,8 @@ export const OITA_CITY: CityConfig = {
     {
       label: '元旦購物不撲空',
       tone: 'gold',
-      title: 'Wasada Town・Park Place 開',
-      body: '大分市兩大郊區大型商場 1/1 照常開門；市中心 Tokiwa 本店與 OPA 1/2 初売り。',
+      title: 'Park Place 元旦初賣',
+      body: 'Park Place 多數店 1/1 09:00–21:00，各店例外；Wasada全館時段未確認。OPA、AMU主館元旦休。',
     },
     {
       label: '全國八幡總本宮',
@@ -1306,7 +1306,7 @@ export const OITA_CITY: CityConfig = {
     badge: '日本第一溫泉縣跨年',
     title: '冬日白煙繚繞的別府地獄巡禮，串聯由布院湯之坪與宇佐神宮初詣',
     description:
-      '在大分跨年無須追趕都會百貨人潮：清晨先遊全年無休的別府七大地獄，午後泡湯或走訪由布院金鱗湖冬晨朝霧；想搶元旦福袋也有 Park Place 大分（09:00 開）與 Tokiwa Wasada Town（10:00 開）兩大據點支援。',
+      '在大分跨年無須追趕都會百貨人潮：清晨先遊全年無休的別府七大地獄，午後泡湯或走訪由布院金鱗湖冬晨朝霧；想搶元旦福袋可選 Park Place 大分（多數09:00開，各店時段不同）。',
     bestWindowLabel: 'ONSEN HIGHLIGHT',
     bestWindowValue: '別府地獄巡禮 08:00–17:00（全年無休）',
     accessLabel: 'AIRPORT BUS',
@@ -1316,13 +1316,13 @@ export const OITA_CITY: CityConfig = {
   },
   dayStrategies: {
     '2027-01-01': {
-      headline: '別府地獄溫泉、Wasada Town 與 Park Place 大分元旦全面開門',
+      headline: '別府地獄溫泉元旦無休；Park Place 初賣',
       strategy: '上午暢遊別府地獄溫泉，下午赴 Park Place 大分或前往全國八幡總本宮宇佐神宮初詣。',
       crowdLevel: '繁忙',
     },
     '2027-01-02': {
-      headline: '大分市中心 Tokiwa 百貨本店與 Oita OPA 10:00 啟動初売り',
-      strategy: '大分站前 AMU PLAZA 大分與 Tokiwa 本店全面展開初売り，可順道品嚐大分名物雞天婦羅與關竹莢魚。',
+      headline: 'AMU PLAZA與 Oita OPA 10:00 開門',
+      strategy: 'AMU PLAZA 10:00 初賣，北口廣場分隊；OPA同樣10:00開，其他百貨逐店確認。',
       crowdLevel: '繁忙',
     },
   },
@@ -1409,9 +1409,9 @@ export const OITA_CITY: CityConfig = {
       period: '2026/12/29 – 2027/01/05',
       area: '別府溫泉',
       category: '冬季體驗',
-      timeText: '清晨 07:00–08:30 朝霧最美',
+      timeText: '清晨觀霧（視天候，非保證）',
       location: '由布院金鱗湖・湯之坪街道 / 別府鐵輪溫泉',
-      summary: '冬季溫差使湧出溫泉水的金鱗湖清晨覆蓋如仙境般的白霧，湯之坪街道多數伴手禮名店於正月期間照常營業。',
+      summary: '冬季溫差有機會形成金鱗湖晨霧，視當日天候；湯之坪各店個別時間。1/1觀光交流中心及行李服務整館休。',
       highlights: ['別府鐵輪地獄蒸工坊可體驗自蒸海鮮與蔬菜', '由布院湯之坪元旦氛圍濃厚', '可搭乘「由布院之森」觀光列車往返博多'],
       tip: '跨年期間別府與由布院溫泉旅館極早客滿，且部分獨立餐廳 1/1 休市，建議預訂一泊二食方案。',
       activeDates: ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'],
@@ -1424,18 +1424,18 @@ export const OITA_CITY: CityConfig = {
       operator: '大分機場 Airliner 巴士',
       route: 'OIT 機場 ↔ 別府（45 分）／大分站（60 分）／由布院（55 分）',
       period: '2026/12/29 – 2027/01/05',
-      frequency: '配合航班發車',
-      details: '大分機場緊鄰國東半島海濱，搭直達機場巴士即可免轉車進入別府與由布院兩大溫泉勝地。',
+      frequency: '12/24–1/4及1/5另有班表',
+      details: '大分機場緊鄰國東半島海濱，搭直達機場巴士可進入別府／由布院，但由布院線非保證每班航機銜接。',
       warning: '前往由布院與九重山區自駕於 1 月偶遇降雪，請務必向租車公司加訂雪胎。',
     },
   ],
   presetRoutes: [
     {
       id: 'oita-p1',
-      title: '1/1 大分別府已驗證無休線',
+      title: '1/1 別府開放景點與購物備案',
       dateKey: '2027-01-01',
-      subtitle: '別府地獄溫泉巡禮＋AMU PLAZA 大分＋Park Place 大分',
-      venueIds: ['oita-beppu-hells', 'oit-amu-plaza-oita', 'oita-wasada-parkplace'],
+      subtitle: '別府地獄溫泉巡禮＋別府塔＋Park Place 大分',
+      venueIds: ['oita-beppu-hells', 'oit-beppu-tower', 'oita-wasada-parkplace'],
     },
   ],
 }

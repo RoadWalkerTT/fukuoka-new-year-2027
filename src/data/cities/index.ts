@@ -71,6 +71,1110 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Oita individual venue audit, 2026-12-27 JST.
+    "oita-beppu-hells": {
+      "url": "https://www.beppu-jigoku.com/fee/",
+      "summary": "7處08–17全年無休；12/24官方旅遊亦確認12/29–1/3。共通券購入當天及翌日有效。",
+      "base": {
+        "hours": "08:00–17:00",
+        "status": "open",
+        "note": "七大地獄全年無休"
+      }
+    },
+    "oita-wasada-parkplace": {
+      "url": "https://shop.parkplace-oita.com/information/detail/550",
+      "summary": "兩個不同商場；Park Place一般店10–21、12/31多數10–18，1/1多數09–21但個別差異（AEON09–21；星巴克08–22）；Wasada一般10–20，當季全館時間未確認，僅SoftBank分店12/31 10–18、1/1 10–19。不可把兩館當同一時間。",
+      "base": {
+        "status": "unverified",
+        "hours": "Wasada 特別時段未確認"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "Park Place 多數店 10:00–18:00",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "Park Place 多數店 09:00–21:00",
+          "status": "hatsuuri",
+          "note": "AEON09–21；星巴克08–22；部分專門店閉。Wasada全館未確認"
+        },
+        "2027-01-02": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-03": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "Park Place 一般店 10:00–21:00",
+          "status": "open"
+        }
+      }
+    },
+    "oita-tokiwa-opa": {
+      "url": "https://www.opa-club.com/oita/news-event/contents/243602",
+      "summary": "OPA 12/31 1–3F10–18／4F11–18；1/1休；1/2 1–3F10–20／4F11–20；1/3恢復一般1–3F10–20／4F11–23；Tokiwa本店1/1休經展覽公告確認，其他當季全館時段未確認。舊2601公告為2026年1月。",
+      "base": {
+        "status": "unverified",
+        "hours": "Tokiwa本店特別時段未確認"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–23:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–23:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "OPA 1–3F 10:00–18:00／4F 11:00–18:00",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "OPA／Tokiwa本店休",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–20:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–23:00",
+          "status": "open"
+        },
+        "2027-01-04": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–23:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "OPA 1–3F 10:00–20:00／4F 11:00–23:00",
+          "status": "open"
+        }
+      }
+    },
+    "oita-usa-jingu": {
+      "url": "https://www.usajinguu.com/ja/news/7719",
+      "summary": "上宮1/1 00–20，1/2–3 06–20，1/4–5 06–18；祈禱1/1 00–18，1/2–3 07:30–18，1/4–5 08–17。12/31–1/4單軌停駛，12/31–1/7單向參拜。寶物館1/1–5 10–16；跨年神樂23–翌04。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "上宮 06:00–18:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "上宮 06:00–18:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "跨年23:00神樂；23:45倒數",
+          "status": "special",
+          "note": "上宮參拜時段請見神社公告"
+        },
+        "2027-01-01": {
+          "hours": "上宮 00:00–20:00",
+          "status": "special",
+          "note": "祈禱00–18；單軌停駛"
+        },
+        "2027-01-02": {
+          "hours": "上宮 06:00–20:00",
+          "status": "special",
+          "note": "祈禱07:30–18；單軌停駛"
+        },
+        "2027-01-03": {
+          "hours": "上宮 06:00–20:00",
+          "status": "special",
+          "note": "祈禱07:30–18；單軌停駛"
+        },
+        "2027-01-04": {
+          "hours": "上宮 06:00–18:00",
+          "status": "open",
+          "note": "祈禱08–17；單軌停駛"
+        },
+        "2027-01-05": {
+          "hours": "上宮 06:00–18:00",
+          "status": "open",
+          "note": "祈禱08–17"
+        }
+      }
+    },
+    "oit-amu-plaza-oita": {
+      "url": "https://www.jroitacity.jp/newsevent/detail/?cd=000462",
+      "summary": "12/31主館10–18、4F餐飲11–20；1/1主館、8F屋頂休，TOHO及部分店開；1/2初賣10時，北口廣場分三隊、4F餐飲11–22。不可在1/1行程推薦主館。",
+      "base": {
+        "hours": "主館 10:00–20:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "主館 10:00–18:00",
+          "status": "short",
+          "note": "4F餐飲11–20"
+        },
+        "2027-01-01": {
+          "hours": "主館及8F屋頂休館",
+          "status": "closed",
+          "note": "TOHO及部分店營業；非所有車站商店閉"
+        },
+        "2027-01-02": {
+          "hours": "主館 10:00–20:00",
+          "status": "hatsuuri",
+          "note": "10時初賣、北口廣場分隊；4F餐飲11–22"
+        }
+      }
+    },
+    "oit-bungo-ajikaido": {
+      "url": "https://www.jroitacity.jp/newsevent/detail/?cd=000462",
+      "summary": "豐後にわさき市場：12/31食品09:30–18、飲食11–20，いっぷく横丁11–21；1/1主區休仍有大分銘品藏08–21、部分店開；1/2食品09:30–21、飲食11–21、橫丁11–24。",
+      "base": {
+        "hours": "食品 09:30–21:00／餐飲 11:00–21:00",
+        "status": "open",
+        "note": "一般，各租戶例外"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "食品 09:30–18:00／餐飲 11:00–20:00",
+          "status": "short",
+          "note": "橫丁11–21"
+        },
+        "2027-01-01": {
+          "hours": "市場主區休；指定商店營業",
+          "status": "special",
+          "note": "大分銘品藏08–21、部分麵包等另有營業"
+        },
+        "2027-01-02": {
+          "hours": "食品 09:30–21:00／餐飲 11:00–21:00",
+          "status": "hatsuuri",
+          "note": "橫丁11–24"
+        }
+      }
+    },
+    "oit-centporta-chuomachi": {
+      "url": "https://centporta.jp/category/news/",
+      "summary": "1/2商店街與竹町合辦新春活動，竹町廣場；街道各店個別時段，不能推定元旦閉或1/2全店開。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店特別時段未確認"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "新春活動（各店時間不同）",
+          "status": "special"
+        }
+      }
+    },
+    "oit-takemachi-arcade": {
+      "url": "https://centporta.jp/category/news/",
+      "summary": "1/2兩商店街新春活動、竹町廣場；燈飾17–翌00至2/14，店舖非同一營業時間。",
+      "base": {
+        "status": "unverified",
+        "hours": "各店特別時段未確認"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "新春活動（各店時間不同）",
+          "status": "special"
+        }
+      }
+    },
+    "oit-donki-dplaza": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=90",
+      "summary": "正確分店ID90；繁中官網通常09–翌03，非逐日假期公告；出發前確認，不與中央町店混淆。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常09:00–翌03:00；假期未確認"
+      }
+    },
+    "oit-opam-museum": {
+      "url": "https://www.opam.jp/exhibitions/detail/a56e8223-b250-4c01-a096-1a25013ea3de",
+      "summary": "展期11/13–1/11，通常10–19、星期五六至20，最終入場閉館前30分；1/1及2至20，其餘19。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2026-12-30": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2027-01-01": {
+          "hours": "10:00–20:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2027-01-02": {
+          "hours": "10:00–20:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2027-01-04": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        },
+        "2027-01-05": {
+          "hours": "10:00–19:00",
+          "status": "open",
+          "note": "最終入場閉館前30分"
+        }
+      }
+    },
+    "oit-funai-castle": {
+      "url": "https://www.city.oita.oita.jp/o204/bunkasports/shitebunkazai/1352943146749.html",
+      "summary": "市府說城跡可隨時參觀、100名城印24小時；臨時停車場平日08–17是假期未保證；無天守可登。",
+      "base": {
+        "hours": "戶外城跡可隨時參觀",
+        "status": "open",
+        "note": "臨時停車場一般平日08–17，非假期保證；沒有天守可登"
+      }
+    },
+    "oit-city-art-museum": {
+      "url": "https://www.city.oita.oita.jp/o210/bunkasports/bunka/1299551972032.html",
+      "summary": "12/21起逐步改修、12/28–1/4常規休、2027年4月再開予定；八日均不能安排美術館展覽。",
+      "base": {
+        "hours": "展覽休館（改修）",
+        "status": "closed"
+      }
+    },
+    "oit-umitamago": {
+      "url": "https://www.umitamago.jp/",
+      "summary": "年度09–17最後16:30，1/19–21維修休館不在範圍；12/24–1/11冬休活動。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "最後16:30"
+      }
+    },
+    "oit-takasakiyama": {
+      "url": "https://www.takasakiyama.jp/topics/detail/8d54546e-9411-446f-9e88-3b8bb2703b54",
+      "summary": "年末年始照常09–17最終16:30；1/1–3 14時猴子命名權活動；猴群出現不保證。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "最後16:30；1/1–3 14時活動"
+      }
+    },
+    "oit-yusuhara-hachimangu": {
+      "url": "https://oita-yusuhara.com/2470/",
+      "summary": "12/29–30授與08:30–16:30；12/31 08:30–16及23–翌日19；1/2–3 07–18，1/4–5 07–17:30。授與所非境內通宵。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "授與所 08:30–16:30",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "授與所 08:30–16:30",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "授與所 08:30–16:00＋23:00–翌19:00",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "授與所 00:00–19:00",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "授與所 07:00–18:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "授與所 07:00–18:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "授與所 07:00–17:30",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "授與所 07:00–17:30",
+          "status": "special"
+        }
+      }
+    },
+    "oit-usuki-stone-buddhas": {
+      "url": "https://sekibutsu.com/2026/12/20/15783/",
+      "summary": "12/20本年公告年末年始照常09–17，最後入館16:30。",
+      "base": {
+        "hours": "09:00–17:00",
+        "status": "open",
+        "note": "最後16:30"
+      }
+    },
+    "oit-usuki-nioza": {
+      "url": "https://www.usuki-kanko.com/chinese_t",
+      "summary": "戶外歷史街路與舊真光寺、周邊設施不同；本年市內設施有開館表，未確認舊真光寺逐日時段，不宣稱所有建物可進。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "戶外歷史街路與舊真光寺、周邊設施不同；本年市內設施有開館表，未確認舊真光寺逐日時段，不宣稱所有建物可進。"
+      }
+    },
+    "oit-oka-castle": {
+      "url": "https://taketa.guide/topics/detail/b8ae0722-ddb2-493c-a761-f01d91f7d39a/amp/",
+      "summary": "12/31–1/3休城，其他日期一般09–17，最後16:30；竹田站觀光案內所12/29–1/3休。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "休城",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "休城",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "休城",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "休城",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "09:00–17:00",
+          "status": "open"
+        }
+      }
+    },
+    "oit-harajiri-falls": {
+      "url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/harajiri/harajiri.html",
+      "summary": "道之驛年度12/31–1/1休，非瀑布本身；農產直賣所各自安排，其他日期不保證時段。注意濕滑。",
+      "base": {
+        "status": "unverified",
+        "hours": "戶外瀑布；設施時段未確認"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "瀑布戶外；道之驛休館",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "瀑布戶外；道之驛休館",
+          "status": "special"
+        }
+      }
+    },
+    "oit-youme-town-beppu": {
+      "url": "https://www.izumi.jp/opentime2026_2027",
+      "summary": "12/29–30專門店10–21；12/31–1/2專門店10–20；1/3 10–21；食品12/29 09:30–21、12/30 09–21、12/31 09–20、1/1 10–20、1/2 09:30–20、1/3 09:30–21；1/4–5一般未核實特殊。",
+      "base": {
+        "status": "unverified",
+        "hours": "1/4–5 特別時段未確認"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open",
+          "note": "食品09:30–21"
+        },
+        "2026-12-30": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open",
+          "note": "食品09–21"
+        },
+        "2026-12-31": {
+          "hours": "專門店 10:00–20:00",
+          "status": "short",
+          "note": "食品09–20"
+        },
+        "2027-01-01": {
+          "hours": "專門店 10:00–20:00",
+          "status": "special",
+          "note": "食品10–20"
+        },
+        "2027-01-02": {
+          "hours": "專門店 10:00–20:00",
+          "status": "short",
+          "note": "食品09:30–20"
+        },
+        "2027-01-03": {
+          "hours": "專門店 10:00–21:00",
+          "status": "open",
+          "note": "食品09:30–21"
+        }
+      }
+    },
+    "oit-tokiwa-beppu": {
+      "url": "https://www.tokiwa-dept.co.jp/beppu/guide/hours",
+      "summary": "當季2027全館營業表未確認；可找到的是去年公告，不承認1/1及1/2精確時段；普通營業和各租戶不同。",
+      "base": {
+        "status": "unverified",
+        "hours": "本年假期時段未確認"
+      }
+    },
+    "oit-beppu-station-market": {
+      "url": "https://www.ekimachi1.com/beppu/",
+      "summary": "B-Passage 12/30 09–20、12/31–1/1 09–18、1/2 09–20；BIS南館12/30 10–20、12/31 10–17、1/1休、1/2 10–18、1/3 10–20。FamilyMart24h、觀光案內12/31–1/2 08:45–16:45等例外。",
+      "base": {
+        "status": "unverified",
+        "hours": "一般 B-Passage09–20／BIS10–20；特別未確認"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "B-Passage 09:00–20:00／BIS 10:00–20:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "B-Passage 09:00–18:00／BIS 10:00–17:00",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "B-Passage 09:00–18:00／BIS休",
+          "status": "special",
+          "note": "FamilyMart24h；部分BIS商店例外"
+        },
+        "2027-01-02": {
+          "hours": "B-Passage 09:00–20:00／BIS 10:00–18:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "BIS 10:00–20:00；B-Passage一般09–20",
+          "status": "open"
+        }
+      }
+    },
+    "oit-oita-fragrance-museum": {
+      "url": "https://www.yunotabi.jp/news/article.php?d=23",
+      "summary": "12/29–30、1/4起10–18最後17:30；12/31–1/3休。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–18:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "10:00–18:00",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "休館",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "10:00–18:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "10:00–18:00",
+          "status": "open"
+        }
+      }
+    },
+    "oit-beppu-ropeway": {
+      "url": "https://www.atpress.ne.jp/news/643315",
+      "summary": "1/1清晨05時起、日出約07:17（天候及排隊）；冬季上山最後16:30，下山17:00，其他日09首班。12/31–1/3路線36別府西口08:20→08:42錯過日出，回別府尾班17:51（18:02往由布院），勿靠早班巴士。",
+      "base": {
+        "hours": "09:00–16:30（上山末班）",
+        "status": "open",
+        "note": "下山末17:00；天候可停"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "05:00–16:30（上山末班）",
+          "status": "special",
+          "note": "下山末17:00；首班公共巴士08:20，不能趕日出"
+        }
+      }
+    },
+    "oit-beppu-tower": {
+      "url": "https://www.yunotabi.jp/news/article.php?d=23",
+      "summary": "年末年始09:30–21:30最後21，燈飾與展望台不同：12/26–31日落至23，1/1 00–00:30；1/1–3日落至23。",
+      "base": {
+        "hours": "09:30–21:30",
+        "status": "open",
+        "note": "最後21:00；外牆點燈不同"
+      }
+    },
+    "oit-takegawara-onsen": {
+      "url": "https://www.city.beppu.oita.jp/sangyou/onsen/nenmatsu.html",
+      "summary": "12/29–1/3正常，普通浴06:30–22:30、砂湯08–22:30，最後21:30或額滿提早。砂浴不接受預約（現場）；6歲以上。",
+      "base": {
+        "hours": "普通浴 06:30–22:30／砂湯 08:00–22:30",
+        "status": "open",
+        "note": "砂湯最後21:30或額滿提前；現場，不接受預約"
+      }
+    },
+    "oit-hyotan-onsen": {
+      "url": "https://www.hyotan-onsen.com/2026/11/1206/",
+      "summary": "普通浴09–翌01一般；12/26–1/4除家族浴以外暫停全部預約，不代表停業。假日時段以店方確認。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2026-12-30": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2026-12-31": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2027-01-01": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2027-01-02": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2027-01-03": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2027-01-04": {
+          "hours": "通常09:00–翌01:00；預約受限",
+          "status": "special",
+          "note": "除家族浴外12/26–1/4停止預約"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "通常09:00–翌01:00；假期未確認"
+        }
+      }
+    },
+    "oit-jigokumushi-kannawa": {
+      "url": "https://www.city.beppu.oita.jp/doc/sisei/kouhou_koutyou/sihou/r08/r0812.pdf#page=16",
+      "summary": "市報12月號12/26–1/3每日10–19；一般最後18，蒸氣與擁擠可提前，現場依次、不能預約；特別優先體驗方案12/26–1/3不受理，非工坊休館。",
+      "base": {
+        "hours": "10:00–19:00",
+        "status": "open",
+        "note": "最後18時，現場先到、額滿提前；特別預約方案至1/3不受理"
+      }
+    },
+    "oit-myoban-yunohana": {
+      "url": "https://yuno-hana.jp/top_news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
+      "summary": "小屋／賣店12/31 09–16、1/1 10–17、通常09–18；風呂12/31 10–16最後15、1/1 10–17最後16；1/2起露天10–20最後19、包場10–19最後18；餐廳12/30–1/3 11–15最後14，1/4起週末假日午餐，1/4–5休。",
+      "base": {
+        "hours": "小屋09:00–18:00／露天10:00–20:00",
+        "status": "open",
+        "note": "包場至19"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "小屋09:00–16:00／泡湯10:00–16:00",
+          "status": "short",
+          "note": "最後15:00；餐廳11–15"
+        },
+        "2027-01-01": {
+          "hours": "小屋及泡湯10:00–17:00",
+          "status": "special",
+          "note": "泡湯最後16:00，餐廳11–15"
+        },
+        "2027-01-02": {
+          "hours": "小屋09:00–18:00／露天10:00–20:00",
+          "status": "open",
+          "note": "包場至19；餐廳11–15"
+        },
+        "2027-01-03": {
+          "hours": "小屋09:00–18:00／露天10:00–20:00",
+          "status": "open",
+          "note": "包場至19；餐廳11–15"
+        },
+        "2027-01-04": {
+          "hours": "小屋09:00–18:00／露天10:00–20:00",
+          "status": "open",
+          "note": "包場至19；餐廳週一休"
+        },
+        "2027-01-05": {
+          "hours": "小屋09:00–18:00／露天10:00–20:00",
+          "status": "open",
+          "note": "包場至19；餐廳週二休"
+        }
+      }
+    },
+    "oit-okamotoya-pudding": {
+      "url": "https://jigoku-prin.com/shop/",
+      "summary": "賣店普通08:30–18:30，餐最後17:30、店內至18；12/26–1/5配送/網上訂單停而非實體休。山の湯4/1起休業，別誤認泡湯。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常08:30–18:30；假期未確認",
+        "note": "配送停至1/5；店內至18:00；山の湯休業"
+      }
+    },
+    "oit-beppu-park": {
+      "url": "https://www.city.beppu.oita.jp/sisetu/kouen_tyuusyajyou/03kouen_03-01beppu.html",
+      "summary": "戶外公園，東面付費停車一般07–23全年無休；不等同公園大門全部時間；體育設施獨立。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "戶外公園，東面付費停車一般07–23全年無休；不等同公園大門全部時間；體育設施獨立。"
+      }
+    },
+    "oit-shidaka-lake": {
+      "url": "https://www.city.beppu.oita.jp/sisetu/sangyou_kankou/11kankou_11-01sidakako.html",
+      "summary": "湖旁賣店一般08–17、日間停車場08–19；假期租船/夜間入口未驗證。12/31–1/3路線36別府13:40→湖14:08，回程11:50或17:45，下午只可17:45；鄰近Forest Adventure 12/31–1/3休，1/4 12:30開。",
+      "base": {
+        "status": "unverified",
+        "hours": "湖畔賣店通常08–17；假期未確認",
+        "note": "停車通常08–19；租船及夜間未確認"
+      }
+    },
+    "oit-kijima-kogen": {
+      "url": "https://www.yunotabi.jp/news/article.php?d=23",
+      "summary": "12/29–1/3官方10–17；1/1–3活動；12/27多個機動設施因雪停，未來未保證。1/4–5以日曆為準。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2026-12-30": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2026-12-31": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2027-01-01": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2027-01-02": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2027-01-03": {
+          "hours": "10:00–17:00",
+          "status": "open",
+          "note": "天氣可致設施停運"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "日曆確認"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "日曆確認"
+        }
+      }
+    },
+    "oit-suginoi-tanayu": {
+      "url": "https://suginoi.orixhotelsandresorts.com/contents/aquagarden/",
+      "summary": "日歸棚湯09–23最終22；Aqua Garden11–22；12/28–1/3日歸特價成人3200兒童2300日圓，不能把兩設施都寫09–23。天候或設施因素可變。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2026-12-30": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2026-12-31": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2027-01-01": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2027-01-02": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2027-01-03": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "special",
+          "note": "日歸特價成人3200／兒童2300日圓；棚湯最終22:00"
+        },
+        "2027-01-04": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "棚湯 09:00–23:00／Aqua 11:00–22:00",
+          "status": "open"
+        }
+      }
+    },
+    "oit-yukemuri-observatory": {
+      "url": "https://beppu-tourism.com/spot/yukemuri-tenbodai/",
+      "summary": "普通08–21；蒸氣點燈週六日及國定假日19–21（1/1–3），不可每晚保證。陡坡、停車8位。",
+      "base": {
+        "hours": "08:00–21:00",
+        "status": "open",
+        "note": "週六日及國定假日19–21點燈"
+      }
+    },
+    "oit-hachiman-kamado": {
+      "url": "https://hachimannkamado.sub.jp/jinnjyaannai.html",
+      "summary": "神社年度1/1神事，未有本年確切參拜／授與／祈禱時間；不引用舊年。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "神社年度1/1神事，未有本年確切參拜／授與／祈禱時間；不引用舊年。"
+      }
+    },
+    "oit-hachiman-asami": {
+      "url": "https://www.asami.or.jp/",
+      "summary": "神社本年巫女招募但無本年確切開門／授與／祈禱時段。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "神社本年巫女招募但無本年確切開門／授與／祈禱時段。"
+      }
+    },
+    "oit-yufuin-yunotsubo": {
+      "url": "https://www.visit-oita.jp/spots/detail/4357",
+      "summary": "戶外街路，店舖時段各自；1/1由布市觀光交流中心整館休、寄存與手提行李同日不能提取，12/31 09–17（Chikki至16:30）；由布院之森全車指定。",
+      "base": {
+        "status": "unverified",
+        "hours": "戶外街道；各店時段未確認"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "街道各店；觀光中心09:00–17:00",
+          "status": "short",
+          "note": "Chikki寄存至16:30"
+        },
+        "2027-01-01": {
+          "hours": "街道各店；觀光中心全館休",
+          "status": "special",
+          "note": "當日不能寄存或提取此前寄存行李"
+        }
+      }
+    },
+    "oit-kinrin-lake": {
+      "url": "https://www.visit-oita.jp/spots/detail/4362",
+      "summary": "改正誤連結。戶外散策路，晨霧取決天氣及溫差；咖啡店／設施另行確認；不保證日出。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "改正誤連結。戶外散策路，晨霧取決天氣及溫差；咖啡店／設施另行確認；不保證日出。"
+      }
+    },
+    "oit-yufuin-floral-village": {
+      "url": "https://floral-village.com/about",
+      "summary": "普通09:30–17:30，假期逐日及付費設施未確認，別把整個村按同一營業鐘。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常09:30–17:30；假期未確認"
+      }
+    },
+    "oit-comico-art-yufuin": {
+      "url": "https://www.camy.oita.jp/information",
+      "summary": "12/1公佈12/9、23休；12/14公佈1/6、20休；範圍內無例休，09:30–17最後16，預約優先，空位可即場，無停車場。",
+      "base": {
+        "hours": "09:30–17:00",
+        "status": "open",
+        "note": "最後16:00；預約優先，有空位可即場"
+      }
+    },
+    "oit-yufuin-showakan": {
+      "url": "https://showakan.jp/yufuin/",
+      "summary": "現營運者普通09–17全年無休；原網址不可讀，未找到2027元旦休館公告，移除舊1/1確定閉及17:30。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常09:00–17:00；假期未確認",
+        "note": "官方一般年中無休，未確認1/1特別公告"
+      }
+    },
+    "oit-sagiridai-observatory": {
+      "url": "https://www.visit-oita.jp/spots/detail/4361",
+      "summary": "戶外山路展望台、駐車處無假期鐘，標高680m冬季積雪冰滑；當日道路查核。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "戶外山路展望台、駐車處無假期鐘，標高680m冬季積雪冰滑；當日道路查核。"
+      }
+    },
+    "oit-unagihime-shrine": {
+      "url": "https://yufuin.gr.jp/spot/spot-1274/",
+      "summary": "本地官方觀光一般無定休，未有本年授與、參拜時段。",
+      "base": {
+        "status": "unverified",
+        "hours": "特別時段未確認",
+        "note": "本地官方觀光一般無定休，未有本年授與、參拜時段。"
+      }
+    },
+    "oit-kokonoe-yume-bridge": {
+      "url": "https://www.yumeooturihashi.com/information/",
+      "summary": "冬季08:30–17最後16:30，年中無休但大雪強風等限入。1/1門票大人由500增1000、兒童200增500，舊券需補差價；天空館2號休與橋不同。 2號輕食店12/30–1/3休，1號紀念品正常。",
+      "base": {
+        "hours": "08:30–17:00",
+        "status": "open",
+        "note": "最後16:30；惡劣天氣可限入"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:30–17:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "08:30–17:00",
+          "status": "open",
+          "note": "天空館2號輕食休"
+        },
+        "2026-12-31": {
+          "hours": "08:30–17:00",
+          "status": "open",
+          "note": "天空館2號輕食休"
+        },
+        "2027-01-01": {
+          "hours": "08:30–17:00",
+          "status": "special",
+          "note": "門票新價成人1000／兒童500；天空館2號休"
+        },
+        "2027-01-02": {
+          "hours": "08:30–17:00",
+          "status": "special",
+          "note": "門票新價；天空館2號休"
+        },
+        "2027-01-03": {
+          "hours": "08:30–17:00",
+          "status": "special",
+          "note": "門票新價；天空館2號休"
+        },
+        "2027-01-04": {
+          "hours": "08:30–17:00",
+          "status": "open",
+          "note": "新門票價"
+        },
+        "2027-01-05": {
+          "hours": "08:30–17:00",
+          "status": "open",
+          "note": "新門票價"
+        }
+      }
+    },
+    "oit-kuju-ski-resort": {
+      "url": "https://www.kujyuski.co.jp/media-contents/165",
+      "summary": "12/29–31 08:30–17:30；1/1–3 08:30–20夜滑及假日價；1/4–5不在公告。12/27道路普通輪胎不能通行，冬胎或金屬鏈；當日再查。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:30–17:30",
+          "status": "special",
+          "note": "假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2026-12-30": {
+          "hours": "08:30–17:30",
+          "status": "special",
+          "note": "假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2026-12-31": {
+          "hours": "08:30–17:30",
+          "status": "special",
+          "note": "假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2027-01-01": {
+          "hours": "08:30–20:00",
+          "status": "special",
+          "note": "夜滑及假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2027-01-02": {
+          "hours": "08:30–20:00",
+          "status": "special",
+          "note": "夜滑及假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2027-01-03": {
+          "hours": "08:30–20:00",
+          "status": "special",
+          "note": "夜滑及假日費率",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2027-01-04": {
+          "status": "unverified",
+          "hours": "1/4–5 未在公告內",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        },
+        "2027-01-05": {
+          "status": "unverified",
+          "hours": "1/4–5 未在公告內",
+          "accessWarning": "12/27官方路況：普通胎不能到，冬胎或金屬鏈；出發當日查路況。"
+        }
+      }
+    },
+    "oit-kuju-flower-park": {
+      "url": "https://kuju-flower-park.com/",
+      "summary": "12/1–2/28冬休全八日閉；4/1正式開園。",
+      "base": {
+        "hours": "冬季全面休園",
+        "status": "closed"
+      }
+    },
+    "oit-african-safari": {
+      "url": "https://africansafari.co.jp/news/%E3%82%B7%E3%83%AB%E3%83%90%E3%83%BC%E3%82%A6%E3%82%A3%E3%83%BC%E3%82%AF%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%8D%E3%81%BE%E3%81%97%E3%81%A6/",
+      "summary": "入園受付12/29–31 08:50–15:30、1/1–3 08:20–15:30、1/4 08:50–15:30，閉園16；動物區受付開始25分鐘後開，Jungle Bus現場先到售完即止。12/27因雪冰休園，12/28擬正常但朝08判斷，未來不能保證。1/5一般。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "受付 08:50–15:30；閉園16:00",
+          "status": "open",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2026-12-30": {
+          "hours": "受付 08:50–15:30；閉園16:00",
+          "status": "open",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2026-12-31": {
+          "hours": "受付 08:50–15:30；閉園16:00",
+          "status": "open",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2027-01-01": {
+          "hours": "受付 08:20–15:30；閉園16:00",
+          "status": "special",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2027-01-02": {
+          "hours": "受付 08:20–15:30；閉園16:00",
+          "status": "special",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2027-01-03": {
+          "hours": "受付 08:20–15:30；閉園16:00",
+          "status": "special",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2027-01-04": {
+          "hours": "受付 08:50–15:30；閉園16:00",
+          "status": "open",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        },
+        "2027-01-05": {
+          "hours": "一般受付 08:50–15:30；閉園16:00",
+          "status": "open",
+          "accessWarning": "12/27因雪冰休園，未來營運需當日確認。"
+        }
+      }
+    },
+    "oit-yabakei-aonodomon": {
+      "url": "https://www.city-nakatsu.jp/doc/2026090700024/",
+      "summary": "9月落石後車輛禁行仍維持；4月行人通行公告非9月後全面保證，當地標示、另行道路確認。耶馬溪整區與洞門不等同。",
+      "base": {
+        "status": "unverified",
+        "hours": "車輛禁行；行人須現場確認",
+        "accessWarning": "9月落石後車輛禁行；4月行人通行公告不可當作未來通行保證。"
+      }
+    },
+    "oit-nakatsu-castle": {
+      "url": "https://www.city-nakatsu.jp/doc/2013100100011/",
+      "summary": "市府一般09–17全年無休，最終16:30；營運者網站未能取得當季公告，不能確認1/1天守休、庭園免費。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常09:00–17:00；假期未確認",
+        "note": "最後16:30；元旦特別公告未取得"
+      }
+    },
+    "oit-showa-no-machi": {
+      "url": "https://www.city.bungotakada.oita.jp/site/showanomachi/30096.html",
+      "summary": "浪漫藏12/29 10–17、12/30–31休、1/1–2 10–15（teamLab休）、1/3 09–17、1/4–5 10–17；南藏餐廳12/29–1/4休，街區展示與迷路12/29–1/3休，1/4起；個店各自。",
+      "dates": {
+        "2026-12-29": {
+          "hours": "浪漫藏 10:00–17:00",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "浪漫藏休；街道各店另計",
+          "status": "closed"
+        },
+        "2026-12-31": {
+          "hours": "浪漫藏休；街道各店另計",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "浪漫藏 10:00–15:00",
+          "status": "special",
+          "note": "teamLab休；南藏餐廳休"
+        },
+        "2027-01-02": {
+          "hours": "浪漫藏 10:00–15:00",
+          "status": "special",
+          "note": "teamLab休；南藏餐廳休"
+        },
+        "2027-01-03": {
+          "hours": "浪漫藏 09:00–17:00",
+          "status": "open",
+          "note": "南藏餐廳休"
+        },
+        "2027-01-04": {
+          "hours": "浪漫藏 10:00–17:00",
+          "status": "open",
+          "note": "南藏餐廳休"
+        },
+        "2027-01-05": {
+          "hours": "浪漫藏 10:00–17:00",
+          "status": "open"
+        }
+      }
+    },
+    "oit-fukiji-temple": {
+      "url": "https://www.city.bungotakada.oita.jp/site/showanomachi/1251.html",
+      "summary": "通常08:30–16:30，國寶大堂修復中另展示阿彌陀三尊；本年多日精確開放未確認。",
+      "base": {
+        "status": "unverified",
+        "hours": "通常08:30–16:30；假期未確認"
+      }
+    },
   // Kagoshima individual venue audit, 2026-12-27 JST.
     "kagoshima-amu": {
       "url": "https://www.jrkagoshimacity.com/newsevent/detail/?cd=002442",
@@ -8377,53 +9481,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     summary: '公園正月特殊時段尚未確認；12/7起園內烏冬店停業，部分菜式轉其他餐廳。能古島往姪浜1/1–3市營渡船特別班表：1/1–2末班20:45、1/3末班21:45；公園本身時段另查。',
   },
 
-  "oit-amu-plaza-oita": {
-    "url": "https://www.jroitacity.jp/newsevent/detail/index261208.html",
-    "summary": "AMU 主館 1/1 休館；附近市場、交通設施另計。",
-    "dates": {
-      "2027-01-01": {
-        "status": "closed",
-        "hours": "元旦休館"
-      }
-    }
-  },
-  "oit-myoban-yunohana": {
-    "url": "https://yuno-hana.jp/top_news/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-2/",
-    "summary": "12/31 露天及包場 16:00 結束，1/1 17:00 結束；1/2 起恢復通常營業。",
-    "dates": {
-      "2026-12-31": {
-        "status": "short",
-        "hours": "露天／包場 10:00–16:00",
-        "note": "15:00 截止；小屋及商店 09:00–16:00"
-      },
-      "2027-01-01": {
-        "status": "short",
-        "hours": "露天／包場 10:00–17:00",
-        "note": "16:00 截止；小屋及商店 10:00–17:00"
-      }
-    }
-  },
-  "oit-kuju-ski-resort": {
-    "url": "https://www.kujyuski.co.jp/media-contents/165",
-    "summary": "12/26官方公告：12/29–31 08:30–17:30；1/1–3 08:30–20:00（夜滑），假日費率；1/4–5不在公告內。12/27道路普通輪胎不能通行，須冬胎或金屬防滑鏈（當日路況，出發前再確認）。",
-    "base": { "status": "unverified", "hours": "1/4–5 未在公告內", "note": "先核對最新營業、雪道、纜車與道路。" },
-    "dates": {
-      "2026-12-29": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
-      "2026-12-30": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
-      "2026-12-31": { "status": "open", "hours": "08:30–17:30", "note": "假日費率；雪況另查" },
-      "2027-01-01": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" },
-      "2027-01-02": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" },
-      "2027-01-03": { "status": "special", "hours": "08:30–20:00", "note": "夜滑・假日費率" }
-    }
-  },
-  "oit-yabakei-aonodomon": {
-    "url": "https://www.city-nakatsu.jp/doc/2026090700024",
-    "summary": "中津市公告：青之洞門路段繼續禁止車輛通行；行人可通行。出發前再查。",
-    "base": {
-      "status": "unverified",
-      "hours": "車輛禁行；行人可通行"
-    }
-  },
   "oka-sefa-utaki": {
     "url": "https://sefa.okinawa/news/topics/713/",
     "summary": "工程預定至 1/5：御門口之後禁止進入。場外可到達不等於核心拝所開放；出發前查公告。",
@@ -8433,38 +9490,6 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
       "accessWarning": "工程預定至 2027/1/5（含當日），御門口之後禁止進入。出發前再查有否延長。"
     }
   },
-  "oit-harajiri-falls": {
-    "url": "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/harajiri/harajiri.html",
-    "summary": "道之驛 12/31–1/1 休館；不是瀑布封閉。冬季主要商店 09:00–16:30。",
-    "dates": {
-      "2026-12-31": {
-        "status": "special",
-        "hours": "道之驛休館",
-        "note": "不等於瀑布封閉"
-      },
-      "2027-01-01": {
-        "status": "special",
-        "hours": "道之驛休館",
-        "note": "不等於瀑布封閉"
-      }
-    }
-  },
-  "oit-takegawara-onsen": {
-    "url": "https://www.city.beppu.oita.jp/sangyou/onsen/nenmatsu.html",
-    "summary": "別府市公布跨年照常。砂湯一般 21:30 截止受理，繁忙時可能提早。",
-    "base": {
-      "status": "open",
-      "hours": "普通浴 06:30–22:30／砂湯 08:00–22:30"
-    }
-  },
-  "oit-yukemuri-observatory": {
-    "url": "https://beppu-tourism.com/spot/yukemuri-tenbodai/",
-    "summary": "冬季展望台及停車場均為 08:00–21:00，不是 24 小時。",
-    "base": {
-      "status": "open",
-      "hours": "08:00–21:00"
-    }
-  }
 }
 
 function applyAuditCorrection(venue: Venue): Venue {
