@@ -6,6 +6,260 @@ const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
 
   {
+    "city": "okinawa",
+    "id": "oka-bus-holiday",
+    "operator": "那霸巴士・琉球巴士交通・東陽・東京巴士",
+    "route": "年末年始時刻",
+    "from": "2026-12-30",
+    "to": "2027-01-03",
+    "note": {
+      "text": "那霸・琉球巴士12/31–1/2假日時刻，1/3週日；東陽12/31–1/3日假日，東京巴士12/30–1/3週末假日。各業者不同，末班及路線另查。",
+      "sources": [
+        {
+          "label": "那霸・琉球巴士12/24公告",
+          "url": "https://daiichibus.co.jp/news/202612/"
+        },
+        {
+          "label": "東陽",
+          "url": "https://toyo-bus.com/topics/4388/"
+        },
+        {
+          "label": "東京巴士",
+          "url": "https://www.tokyobus.jp/okinawa/news/news-844/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-naha-airport",
+    "operator": "那霸空港",
+    "route": "年末年始停車及航廈",
+    "from": "2026-12-29",
+    "to": "2027-01-03",
+    "note": {
+      "text": "12/27–1/3機場停車場預計擠迫，優先公共交通；國內航廈一般06–24、國際06–22，不等於每間商店開門。",
+      "sources": [
+        {
+          "label": "12/14公告",
+          "url": "https://www.naha-airport.co.jp/news/23251/"
+        },
+        {
+          "label": "航廈規則",
+          "url": "https://www.naha-airport.co.jp/common/uploads/ac4a66df66fdacd1078410e063ae10d9.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-naminoue-gift",
+    "operator": "波上宮",
+    "route": "授與所・祈禱",
+    "from": "2027-01-01",
+    "to": "2027-01-05",
+    "ids": [
+      "okinawa-naminoue"
+    ],
+    "note": {
+      "text": "1/1授與00–05、07–22；1/2–3 07–22；1/4起09–17，1/4不受祈禱。授與、祈禱與開門不同；請查祭典、婚禮例外。",
+      "sources": [
+        {
+          "label": "波上宮R9公告",
+          "url": "https://www.naminouegu.jp/index.html"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-gokoku-gift",
+    "operator": "護國神社",
+    "route": "授與所及祈禱",
+    "from": "2026-12-31",
+    "to": "2027-01-05",
+    "ids": [
+      "oka-gokoku-shrine"
+    ],
+    "note": {
+      "text": "12/31授與09起至翌02；1/1–3 06–24，1/4 07–20，1/5 08:30–19；祈禱時段不同，1/5僅企業團體。不要當作24h開門。",
+      "sources": [
+        {
+          "label": "12/20公告",
+          "url": "https://okinawa-gokoku.jp/information/977/"
+        },
+        {
+          "label": "詳細PDF",
+          "url": "https://okinawa-gokoku.jp/web/wp-content/uploads/2026/12/new_year_notice-1.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-futenma-cave",
+    "operator": "普天滿宮",
+    "route": "洞穴休與授與所",
+    "from": "2026-12-31",
+    "to": "2027-01-05",
+    "ids": [
+      "oka-futenmagu"
+    ],
+    "note": {
+      "text": "普天滿宮洞穴1/1–11關閉，1/12預定09:30–16:30重開；神社本殿、授與及祈禱是不同服務，1/4–5祈禱僅企業／團體。",
+      "sources": [
+        {
+          "label": "2027海報",
+          "url": "https://futenmagu.or.jp/wp-content/uploads/2026/12/page001-1.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-kokusai-transit",
+    "operator": "那霸國際通商店街",
+    "route": "1/3步行者天國及巴士",
+    "from": "2027-01-03",
+    "to": "2027-01-03",
+    "ids": [
+      "oka-kokusai-dori",
+      "oka-makishi-market",
+      "oka-yatai-mura",
+      "oka-donki-kokusai"
+    ],
+    "note": {
+      "text": "1/3國際通步行者天國取消；週日只有10號巴士行經國際通，其他路線全日繞道。商戶營業另查。",
+      "sources": [
+        {
+          "label": "官方年度公告",
+          "url": "https://naha-kokusaidori.okinawa/transit/%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%83%83%E3%83%88%E3%83%9E%E3%82%A4%E3%83%AB%EF%BC%88%E6%AD%A9%E8%A1%8C%E8%80%85%E5%A4%A9%E5%9B%BD%EF%BC%89%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%AE%9F"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-oceanpark-partial",
+    "operator": "海洋博公園",
+    "route": "週三部分開園",
+    "from": "2026-12-30",
+    "to": "2026-12-30",
+    "ids": [
+      "okinawa-churaumi",
+      "oka-tropical-dream"
+    ],
+    "note": {
+      "text": "12/30週三部分開園，水族館08:30–18:30照常；熱帶夢想中心、海洋文化館等休，P1及P8停車場關閉；遊覽車僅水族館往返。",
+      "sources": [
+        {
+          "label": "公園年度表",
+          "url": "https://oki-park.jp/kaiyohaku/info/31"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-shuri-interior",
+    "operator": "首里城公園",
+    "route": "免費區、付費區與正殿",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "okinawa-shurijo"
+    ],
+    "note": {
+      "text": "首里城免費城郭08–18:30、付費08:30–18末17:30；正殿內部須指定時段預約，未持預約只可查剩餘名額；付費園區本身不需預約。",
+      "sources": [
+        {
+          "label": "公園時段",
+          "url": "https://oki-park.jp/shurijo/info/15/"
+        },
+        {
+          "label": "年度新春",
+          "url": "https://oki-park.jp/shurijo/events/detail/11583"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-iias-dmm",
+    "operator": "iias Okinawa・DMM",
+    "route": "兩館營業時間",
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "ids": [
+      "oka-iias-toyosaki",
+      "oka-dmm-kariyushi"
+    ],
+    "note": {
+      "text": "iias 12/31 10–19，1/1 10–21；DMM水族館兩日09–19（末18），AEON Style09–22；Little Universe除夕11–18、元旦10–19。",
+      "sources": [
+        {
+          "label": "iias公告",
+          "url": "https://toyosaki.iias.jp/information/detail/134"
+        },
+        {
+          "label": "DMM月曆",
+          "url": "https://kariyushi-aquarium.com/opening-hours/?date=2027-01"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-tsuboya-museum",
+    "operator": "那霸市・育陶園",
+    "route": "博物館及陶器街",
+    "from": "2026-12-29",
+    "to": "2027-01-05",
+    "ids": [
+      "oka-tsuboya-yachimun"
+    ],
+    "note": {
+      "text": "壺屋燒物博物館閉至2027/3/31；育陶園全店及道場1/1–2休。參觀街道時各家獨立，不以館閉等同街道關閉。",
+      "sources": [
+        {
+          "label": "市博物館",
+          "url": "https://www.city.naha.okinawa.jp/shisetsu/bunka/1004864/1004867.html"
+        },
+        {
+          "label": "育陶園",
+          "url": "https://www.ikutouen.com/"
+        }
+      ]
+    }
+  },
+  {
+    "city": "okinawa",
+    "id": "oka-umikaji-transit",
+    "operator": "東京巴士・Umikaji Terrace",
+    "route": "瀨長島交通",
+    "from": "2026-12-30",
+    "to": "2027-01-03",
+    "ids": [
+      "oka-umikaji-terrace"
+    ],
+    "note": {
+      "text": "瀨長島機場接駁TK04一般只週末假日；東京巴士12/30–1/3假日表，但各路線依班表確認，勿按商場閉店推算尾班。",
+      "sources": [
+        {
+          "label": "交通指南",
+          "url": "https://www.umikajiterrace.com/accessguide/"
+        },
+        {
+          "label": "東京巴士",
+          "url": "https://www.tokyobus.jp/okinawa/news/news-844/"
+        }
+      ]
+    }
+  }
+,
+
+
+  {
     "city": "nagoya",
     "id": "ngo-atsuta-road",
     "operator": "愛知縣警察・名古屋市交通局",

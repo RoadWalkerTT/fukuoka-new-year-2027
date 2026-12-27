@@ -1147,13 +1147,13 @@ export const OKINAWA_CITY: CityConfig = {
   heroSubtitle: '營業時刻與新春誌',
   heroBannerTag: '20°C 避寒跨年 · 來客夢＆PARCO CITY＆美麗海水族館元旦全開',
   heroSummary:
-    '距離香港僅 2.5 小時的暖冬跨年首選！沖繩大型購物中心（AEON 來客夢、浦添 PARCO CITY、Ashibinaa Outlets）與美麗海水族館於元旦全數照常營業，唯一須特別留意：美麗海水族館海豚秀於 2027/01/04–09 進行維護暫停演出。',
+    '距離香港僅 2.5 小時的暖冬跨年首選！沖繩來客夢、PARCO CITY、iias與水族館元旦營業；Ashibinaa有初賣活動但全館時段須核對。牧志公設市場、泡瀨Payao 1/1–3休，另須留意：美麗海水族館海豚秀於 2027/01/04–09 進行維護暫停演出。',
   highlightCards: [
     {
       label: '元旦最友善城市',
       tone: 'pine',
-      title: '三大商場 1/1 全數開門',
-      body: 'AEON 來客夢、浦添 PARCO CITY 與 Ashibinaa Outlets 元旦照常開跑初売り。',
+      title: '元旦商場與水族館營業',
+      body: 'AEON 來客夢09–22、浦添 PARCO CITY09–21、iias10–21；Ashibinaa初賣活動10–18，商店時間另查。',
     },
     {
       label: '2027 獨家提醒',
@@ -1170,9 +1170,9 @@ export const OKINAWA_CITY: CityConfig = {
   ],
   featureSpread: {
     badge: '2026–2027 沖繩避寒跨年',
-    title: '全日本元旦最不怕撲空的暖冬城市！留意美麗海水族館 1/4 起海豚秀維護',
+    title: '沖繩元旦營業與休館安排：留意美麗海水族館 1/4 起海豚秀維護',
     description:
-      '相較本州大城市元旦百貨大面積休館，沖繩以大型購物中心與觀光設施為主力，1/1 當日無論購物、看海或吃沖繩麵皆暢行無阻。需留意美麗海水族館「沖醬劇場（海豚秀）」排定於 2027/01/04–01/09 維護暫停，親子旅客請優先安排在 12/29–1/3。',
+      '相較本州大城市元旦百貨大面積休館，沖繩以大型購物中心與觀光設施為主力，1/1多間商城與水族館營業，但牧志公設市場、泡瀨Payao及部分店休，海灘非游泳季，避免按平日推算。需留意美麗海水族館「沖醬劇場（海豚秀）」排定於 2027/01/04–01/09 維護暫停，親子旅客請優先安排在 12/29–1/3。',
     bestWindowLabel: 'DOLPHIN SHOW ALERT',
     bestWindowValue: '2027/01/03 前造訪美麗海水族館看海豚秀',
     accessLabel: 'WEATHER ADVANTAGE',
@@ -1182,13 +1182,13 @@ export const OKINAWA_CITY: CityConfig = {
   },
   dayStrategies: {
     '2027-01-01': {
-      headline: '三大商場與美麗海水族館全面照常營業，波上宮初詣人潮湧現',
-      strategy: '沖繩元旦幾乎無休館困擾！自駕旅客可早訪美麗海水族館，不自駕旅客可串聯「波上宮 → 浦添 PARCO CITY 或 Ashibinaa Outlets」。',
+      headline: '來客夢、PARCO CITY、iias與美麗海水族館營業；市場休市',
+      strategy: '元旦自駕旅客可早訪美麗海水族館；那霸市區可選波上宮→浦添PARCO CITY。牧志與泡瀨市場1/1–3休，初詣交通受限；北部與那霸分日安排。',
       crowdLevel: '極高',
     },
     '2027-01-04': {
       headline: '美麗海水族館海豚秀進入維護期（1/4–1/9），本館黑潮之海照常開放',
-      strategy: '1/4 起市區與自駕車流舒緩，適合前往美國村、瀨長島與國際通牧志公設市場周邊深度覓食。',
+      strategy: '1/4牧志市場與泡瀨Payao按公告重開；美國村、瀨長島各店另查；美麗海本館開但海豚秀1/4–9停。',
       crowdLevel: '平緩',
     },
   },
@@ -1333,7 +1333,7 @@ export const OKINAWA_CITY: CityConfig = {
       period: '2026/12/29 – 2027/01/05',
       frequency: '12/31–1/3 假日增班，依官方班表',
       details: '那霸市內景點可乘單軌；跨年1/1 00:00僅一班機場往牧志，並非通宵；欲前往美麗海水族館或來客夢則建議至少提前 1 個月預訂跨年租車，元旦檔期車輛極度緊俏。',
-      warning: '牧志公設市場多數攤販於 1/1–1/3 休市，想吃現煮海鮮請安排在 12/29–30 或 1/4 後。',
+      warning: '牧志公設市場於 1/1–1/3 休市，想吃現煮海鮮請安排在 12/29–30 或 1/4 後。',
     },
   ],
   presetRoutes: [
@@ -1341,8 +1341,8 @@ export const OKINAWA_CITY: CityConfig = {
       id: 'okinawa-p1',
       title: '1/1 沖繩已驗證元旦無休線',
       dateKey: '2027-01-01',
-      subtitle: '首里城新春の宴＋浦添 PARCO CITY（09:00 提早開）＋美麗海水族館',
-      venueIds: ['okinawa-shurijo', 'okinawa-parco-city', 'okinawa-churaumi'],
+      subtitle: '首里城新春の宴＋浦添 PARCO CITY（09:00 提早開）；美麗海建議另日',
+      venueIds: ['okinawa-shurijo', 'okinawa-parco-city'],
     },
   ],
 }

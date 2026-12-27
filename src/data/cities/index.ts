@@ -71,6 +71,761 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Okinawa: individual operator checks 2026-12-27.
+
+  "okinawa-aeon-rycom": {
+    "url": "https://okinawarycom.aeonmall.jp/news/mallnews/8e2deb14-a605-4586-aaa7-b785289f3466",
+    "summary": "12/31專門店及food court10–21、1/1 09–22；餐廳12/31 11–22、1/1 10–23；直營食品通常08–23，樓層與專櫃另表。",
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–21:00",
+        "note": "專門店及food court；餐廳11–22，食品08–23、部分樓層另查",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "09:00–22:00",
+        "note": "專門店及food court；餐廳10–23，食品08–23、部分樓層另查",
+        "status": "special"
+      }
+    }
+  },
+  "okinawa-parco-city": {
+    "url": "https://www.parcocity.jp/event/detail/index_cd-001505.html",
+    "summary": "12/26年度公告12/31通常開至21、1/1 09–21、其餘通常10–22。個別餐廳、服務店異。"
+  },
+  "okinawa-ryubo": {
+    "url": "https://ryubo.jp/ryubo-newyears-sale2027/",
+    "summary": "官方元旦初商1/2正門09:30；百貨一般B1–2F 10–20:30、3–8F10–20，不應一概20。二手店方頁12/31 19、1/1休、1/2 19:30閉，直接頁暫未獨立證實後兩閉店時刻，保留來源 caveat。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "10:00–20:00或20:30",
+        "note": "B1–2F至20:30、3–8F至20",
+        "status": "open"
+      },
+      "2026-12-30": {
+        "hours": "10:00–20:00或20:30",
+        "note": "B1–2F至20:30、3–8F至20",
+        "status": "open"
+      },
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "店方資料平台列全館至19:00，直接年度閉店時刻未獨立確認",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "未能驗證",
+        "note": "店方資料平台列元旦休，官方初商1/2；勿依賴元旦開館",
+        "status": "unverified"
+      },
+      "2027-01-02": {
+        "hours": "09:30正門開（閉店待確認）",
+        "note": "店方資料平台列19:30閉，出發前核對",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "10:00–20:00或20:30",
+        "note": "B1–2F至20:30、3–8F至20",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "10:00–20:00或20:30",
+        "note": "B1–2F至20:30、3–8F至20",
+        "status": "open"
+      },
+      "2027-01-05": {
+        "hours": "10:00–20:00或20:30",
+        "note": "B1–2F至20:30、3–8F至20",
+        "status": "open"
+      }
+    }
+  },
+  "okinawa-churaumi": {
+    "url": "https://churaumi.okinawa/area/surrounding-area/okityan-theater/",
+    "summary": "公園年度表水族館08:30–18:30末17:30，12/30部分開園不影響本館；1/4–9沖醬劇場海豚表演因修繕停，非本館關閉。",
+    "dates": {
+      "2026-12-30": {
+        "hours": "08:30–18:30",
+        "note": "本館末17:30；海洋博部分開園，熱帶夢想中心休",
+        "status": "open"
+      },
+      "2027-01-04": {
+        "hours": "08:30–18:30",
+        "note": "海豚劇場1/4–9維護停演，本館開",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "08:30–18:30",
+        "note": "海豚劇場維護停演，本館開",
+        "status": "special"
+      }
+    }
+  },
+  "okinawa-shurijo": {
+    "url": "https://oki-park.jp/shurijo/info/15/",
+    "summary": "冬季付費區08:30–18末17:30、免費城郭08–18:30；正殿內預約指定入場（非付費區全須預約）。1/1–2朝拝10，1/3國王王妃出御10/11/12。",
+    "base": {
+      "hours": "付費08:30–18:00／免費08:00–18:30",
+      "note": "末入17:30；正殿內部須指定時段預約，付費園區毋須預約",
+      "status": "open"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "付費08:30–18:00／免費08:00–18:30",
+        "note": "末入17:30；朝拝10:00，正殿內部須指定時段預約",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "付費08:30–18:00／免費08:00–18:30",
+        "note": "末入17:30；朝拝10:00，正殿內部須指定時段預約",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "付費08:30–18:00／免費08:00–18:30",
+        "note": "末入17:30；王與妃出御10:00／11:00／12:00，正殿內部須指定時段預約",
+        "status": "special"
+      }
+    }
+  },
+  "okinawa-naminoue": {
+    "url": "https://www.naminouegu.jp/index.html",
+    "summary": "2027官方授與所1/1 00–05、07–22；1/2–3 07–22、1/4+09–17。祈禱1/1 00–04、07:30–17；1/2 07–13、15–17；1/3 07–09、10:30–17；1/4停止，1/5起10–16（祭典婚禮例外）；不是神社門時。12/31未另證。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "當年門時與12/31授與所未確認，不套去年",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "授與所00:00–05:00／07:00–22:00",
+        "note": "祈禱00–04、07:30–17；門時未確認",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "授與所07:00–22:00",
+        "note": "祈禱07–13、15–17；14獅舞",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "授與所07:00–22:00",
+        "note": "祈禱07–09、10:30–17；10祭典",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "授與所09:00–17:00",
+        "note": "1/4不受祈禱，非閉門",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "授與所09:00–17:00",
+        "note": "祈禱10–16，祭典婚禮例外",
+        "status": "special"
+      }
+    }
+  },
+  "oka-kokusai-dori": {
+    "url": "https://naha-kokusaidori.okinawa/transit/%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%83%83%E3%83%88%E3%83%9E%E3%82%A4%E3%83%AB%EF%BC%88%E6%AD%A9%E8%A1%8C%E8%80%85%E5%A4%A9%E5%9B%BD%EF%BC%89%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B-%E5%AE%9F",
+    "summary": "商店街最新日文官方HTML確認1/3步行者天國取消；每週日僅10號巴士進國際通，其他全日改道，不代表商店營業時刻。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "商店街各店不同，無統一營業時刻",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-03": {
+        "hours": "未能驗證",
+        "note": "1/3步行者天國取消，週日僅10號巴士通行，其他繞道；各店營業另查",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-makishi-market": {
+    "url": "https://www.city.naha.okinawa.jp/business/sangyou/1003586/1003595/1003597.html",
+    "summary": "那霸市11/4及市場官網一般08–22、個別店異，正月1/1–3休；一樓食材代烹末點19:45（部分商品）。"
+  },
+  "oka-yatai-mura": {
+    "url": "https://kokusaidoori-yataimura.okinawa/",
+    "summary": "營運方各店自行時刻，找到2025–26而非2026–27公告，不套去年12/31及元旦時段。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "年度2027未公告，各店營業獨立，不預測12/31或1/1",
+      "status": "unverified"
+    }
+  },
+  "oka-donki-kokusai": {
+    "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=323",
+    "summary": "正確國際大道店編號323，舊313為愛媛。直營官網通常09–翌05（非商店街舊24h），2027各日未確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "正確國際通店通常09:00–翌05:00，非24h；年度特殊時間未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-t-galleria-dfs": {
+    "url": "https://www.dfs.com/jp/okinawa",
+    "summary": "DFS正式公告Avolta買收後原DFS網站2026/10/31終止，實體沖繩那霸及機場店仍營業；原09–20/10–20概覽不是新營運方年度時段；出發前確認，退稅購物限制按現行店方。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "實體由Avolta營運，原DFS網站10/31終止，年末年始精確時段未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-sana-main-place": {
+    "url": "https://blog-nahamainplace.san-a.co.jp/shoplist/index_category-service.html",
+    "summary": "店方舊年度公告無法獨立重開，公開業主地圖貼文12/31、1/1全店22閉（PARCO除外）；KALDI租戶12/30 10–22。以通常09–22、食品館通常至23、年底閉店22未獨立查到新官網，保留未確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常物販09:00–22:00、食品館通常至23:00，本年各日特殊時段未確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "公開貼文稱San-A 22時閉，未獨立取得本年官方館表；通常09–22，食品至23",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "未能驗證",
+        "note": "公開貼文稱San-A 22時閉，未獨立取得本年官方館表；各店另查",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-aeon-naha": {
+    "url": "https://aeon-ryukyu.jp/store/aeon/naha/",
+    "summary": "AEON琉球12/25正式新春公告1/1直營08開，專門店、food court09開（個別異）；那霸店直營通常09–22，1/1直營08–22按官告及一般閉店、個別樓層確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "直營通常09:00–22:00；年度特別營業未確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "直營08:00開／專門店09:00開",
+        "note": "直營通常至22:00，年度專門店各自閉店時間未核實",
+        "status": "special"
+      }
+    }
+  },
+  "oka-tsuboya-yachimun": {
+    "url": "https://www.city.naha.okinawa.jp/shisetsu/bunka/1004864/1004867.html",
+    "summary": "壺屋燒物博物館改修2026/9/1–2027/3/31閉。育陶園所有店及道場1/1–2閉、1/3通常（nan*ne 1/3換休）；街道及其餘店不同。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "博物館2026/9/1–2027/3/31閉；陶器街與各店不同",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "未能驗證",
+        "note": "壺屋博物館閉至2027/3/31；育陶園全部店及道場休，其餘街店另查",
+        "status": "unverified"
+      },
+      "2027-01-02": {
+        "hours": "未能驗證",
+        "note": "壺屋博物館閉至2027/3/31；育陶園全部店及道場休，其餘街店另查",
+        "status": "unverified"
+      },
+      "2027-01-03": {
+        "hours": "未能驗證",
+        "note": "育陶園1/3起通常（nan*ne換休）；博物館閉至3/31",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-prefectural-museum": {
+    "url": "https://okimu.jp/topics/1798070534/",
+    "summary": "12/24官方12/28–1/4連休，1/5 09–18末17:30；週五六20閉。"
+  },
+  "oka-shikinaen": {
+    "url": "https://www.city.naha.okinawa.jp/kurasitetuduki/sankaku-kyoudou/1002706/1002707.html",
+    "summary": "市現行規則只有週三休，冬季09–17:30末17；原12/29–1/3全休無直接年度證據，不當確定。12/30按週三例休，其他假日精確時段未確認。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "市現行一般冬季09:00–17:30末17:00；未找到12/29–1/3全休年度證據，須行前確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2026-12-30": {
+        "hours": "週三例休",
+        "note": "週三例休；年度臨時例外未見",
+        "status": "closed"
+      }
+    }
+  },
+  "oka-fukushuen": {
+    "url": "https://www.fksn-okinawa.jp/news/1693/",
+    "summary": "福州園年度公告12/30休、其他年末年始照常；日09–18、夜18–21分票，KUNINDA Terrace服務不同。",
+    "base": {
+      "hours": "日09:00–18:00／夜18:00–21:00",
+      "note": "日、夜分票；年度公告12/30休之外照常",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-30": {
+        "hours": "休園",
+        "note": "福州園與KUNINDA Terrace年度公告休",
+        "status": "closed"
+      }
+    }
+  },
+  "oka-onoyama-okinogu": {
+    "url": "https://www.ounoyama.jp/each-facility-guidance/budokan/arena/",
+    "summary": "奧武山戶外公園與體育館獨立，部分館12/28–1/4休；沖宮今年門時/授與所未證，官方1/4企業團體09/10/11/12祈禱不等於開門。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "公園、體育館與沖宮不同；年度神社門時未確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-04": {
+        "hours": "未能驗證",
+        "note": "沖宮1/4企業／團體祈禱09／10／11／12；門時未確認；體育設施部分休",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-gokoku-shrine": {
+    "url": "https://okinawa-gokoku.jp/information/977/",
+    "summary": "12/20神社2027直接公告授與12/31 09至翌02、1/1–3 06–24、1/4 07–20、1/5 08:30–19；祈禱12/31 09:30–16、1/1–3 08–20、1/4 07–19、1/5 08:30–18企業團體限定；無24h門時獨立證據。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "年度門時、當日授與所未確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "授與所09:00–翌02:00",
+        "note": "祈禱09:30–16:00，門時未確認",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "授與所06:00–24:00",
+        "note": "前夜延續至02:00；祈禱08–20",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "授與所06:00–24:00",
+        "note": "祈禱08–20",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "授與所06:00–24:00",
+        "note": "祈禱08–20",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "授與所07:00–20:00",
+        "note": "祈禱07–19",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "授與所08:30–19:00",
+        "note": "祈禱08:30–18僅企業團體",
+        "status": "special"
+      }
+    }
+  },
+  "oka-asato-hachimangu": {
+    "url": "https://asatohachimangu.net/",
+    "summary": "安里八幡宮官方一般授與10–15，例年Jan1–3至約19，2027開門及臨時日程未直接核實。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "一般授與10–15；例年1/1–3約至19，本年特殊時段未獨立確認",
+      "status": "unverified"
+    }
+  },
+  "oka-sueyoshigu": {
+    "url": "https://www.jinjacho.naminouegu.jp/sueyoshi.html",
+    "summary": "末吉宮舊R6公告不得套用；市末吉公園全年開不等於神社社務所，石梯、小徑天氣注意。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "公園開放不等於神社授與所；舊公告不能套用",
+      "status": "unverified"
+    }
+  },
+  "oka-umikaji-terrace": {
+    "url": "https://www.umikajiterrace.com/accessguide/",
+    "summary": "Umikaji Terrace一般10–21（物販及店個別，飲食11–21），年末未有統一特別確切表；12/26活動因雨風取消只屬當日。機場接駁週末及假日。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常物販10–21、飲食11–21，年度各店精確未確認；機場接駁假日時刻另查",
+      "status": "unverified"
+    }
+  },
+  "oka-ashibinaa-outlet": {
+    "url": "https://www.ashibinaa.com/news_detail.html?code=2079",
+    "summary": "官方一般10–20，年度元旦1/1–3初賣抽選會10–18（活動時間非全館），12/31 19閉僅二手消息，店方特殊時段未獨立證。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "商場通常10–20；12/31 19閉二手消息未直接證，餐飲個別",
+      "status": "unverified"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "初賣活動10:00–18:00（店時另查）",
+        "note": "官方初賣活動10:00–18:00；全館一般10–20，當年全館閉店未獨立確認",
+        "status": "unverified"
+      },
+      "2027-01-02": {
+        "hours": "初賣活動10:00–18:00（店時另查）",
+        "note": "官方初賣活動10:00–18:00，店時另查",
+        "status": "unverified"
+      },
+      "2027-01-03": {
+        "hours": "初賣活動10:00–18:00（店時另查）",
+        "note": "官方初賣活動10:00–18:00，店時另查",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-iias-toyosaki": {
+    "url": "https://toyosaki.iias.jp/information/detail/134",
+    "summary": "12/10海報視覺核對12/31 10–19；1/1起通常10–21。AEON Style09–22兩日，水族館09–19末18；Little Universe 12/31 11–18末17，1/1起10–19末18。",
+    "base": {
+      "hours": "10:00–21:00",
+      "note": "AEON Style09–22，DMM09–19，其他店分開",
+      "status": "open"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "10:00–19:00",
+        "note": "AEON Style09–22，DMM09–19末18，Little Universe11–18末17",
+        "status": "short"
+      },
+      "2027-01-01": {
+        "hours": "10:00–21:00",
+        "note": "AEON Style09–22，DMM09–19末18，Little Universe10–19末18",
+        "status": "open"
+      }
+    }
+  },
+  "oka-dmm-kariyushi": {
+    "url": "https://kariyushi-aquarium.com/opening-hours/?date=2027-01",
+    "summary": "DMM雙月官方日曆全部8日通常09–19末18，票價Peak；非商場時刻。",
+    "base": {
+      "hours": "09:00–19:00",
+      "note": "末入18:00；年度兩月日曆普通營業，票價Peak",
+      "status": "open"
+    }
+  },
+  "oka-itoman-fish-market": {
+    "url": "https://www.itoman-okinawa.jp/facility01-detail.php?cms_item_group_id=26945",
+    "summary": "糸滿市與縣觀光普通時段不同，市平日09–18，縣10–19；各店異且部分週一休，本年尚未獨立確認，不同JA農產市場。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "市觀光平日09–18、縣觀光一般10–19；各店不同，年度未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-okinawa-world": {
+    "url": "https://www.gyokusendo.co.jp/okinawaworld/fee/",
+    "summary": "官方一般09–17:30末16；元旦1/1–3新春遊樂活動，玉泉洞及各表演另查。"
+  },
+  "oka-chinen-cape": {
+    "url": "https://www.japan47go.travel/ja/detail/ee0f0647-b0de-4082-89b5-020e473e7f5a",
+    "summary": "日本觀光振興協會12/8初日出更新，戶外岬公園非限時展館；元旦人潮、停車與交通未有精確年度時段。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "戶外公園初日出觀景，元旦人潮；停車及交通年度精確未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-mibaru-beach": {
+    "url": "https://www.mibarubeach.com/glass-boat/",
+    "summary": "新原玻璃船營運方一般09–17，潮汐、風浪會停航，日別潮表不等於實際出航；沙灘及船、停車不同，未有本年假日營業表。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "玻璃船營運方通常09–17，按潮汐與海況出航；年末特別時刻未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-oujima-tempura": {
+    "url": "https://www.okinawastory.jp/gourmet/600010214",
+    "summary": "奧武島中本鮮魚一般10–18:30、除夕慣例17閉但2026除夕週四原定休，不能保證；てるちゃん冬至17、週一休，各店不同。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "中本鮮魚一般10–18:30、除夕慣例17收但2026逢週四定休；各店另查",
+      "status": "unverified"
+    }
+  },
+  "oka-american-village": {
+    "url": "https://www.okinawa-americanvillage.com/",
+    "summary": "美國村店各自開閉，Starbucks指定12/31及1/1 08:30–22。北谷Hilton官方12/31及1/1特別煙火（非午夜保證），天氣取消；1/2週六例行另查。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "美國村戶外街區、各店個別營業；年度全區未確認",
+      "status": "unverified"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "未能驗證",
+        "note": "Starbucks指定08:30–22；北谷晚間煙火另查，非午夜倒數",
+        "status": "unverified"
+      },
+      "2027-01-01": {
+        "hours": "未能驗證",
+        "note": "Starbucks指定08:30–22；北谷晚間煙火另查，非午夜倒數",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-depot-island": {
+    "url": "https://www.depot-island.co.jp/faq/",
+    "summary": "Depot各店獨立；一般FAQ餐飲約至23、物販約至21；管理方不安排午夜倒數煙火（一般FAQ）；個別年度關門未驗證，不當全區營業。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "物販約至21、餐飲約至23；個別店時間不同；一般FAQ無午夜倒數煙火",
+      "status": "unverified"
+    }
+  },
+  "oka-sunset-beach": {
+    "url": "https://chatantourism.com/spot/sunset-beach",
+    "summary": "北谷觀光官方本年游泳期4/10–11/30結束，12/29–1/5不在游泳季；可岸上觀景，非水上安全保證。",
+    "base": {
+      "hours": "岸上觀景／非游泳季",
+      "note": "2026游泳季11/30結束；不承諾游泳、海況安全",
+      "status": "special"
+    }
+  },
+  "oka-minatogawa-stateside": {
+    "url": "https://www.okinawastory.jp/spot/600010476",
+    "summary": "縣觀光2026/9/1更新港川商店各自詢問，居民住宅區，無統一年度時間。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "居民住宅區各店營業不同，年度未確認",
+      "status": "unverified"
+    }
+  },
+  "oka-cape-zanpa": {
+    "url": "https://www.tokokai.org/tourlight/tourlight14/",
+    "summary": "燈光會3/1起冬季09:30–12、13–16:30；末入各段前20分鐘；12/24公告電話線故障，未找到年度特別營業，勿保證爬塔；岬步道非塔。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "爬塔冬季一般09:30–12:00／13:00–16:30（各段末入前20分鐘），本年特別未確認；岬步道獨立",
+      "status": "unverified"
+    }
+  },
+  "oka-zakimi-castle": {
+    "url": "https://www.vill.yomitan.okinawa.jp/kanko_bunka_sports/kanko_joho/3678.html",
+    "summary": "讀谷村博物館固定年末12/28–1/4休；城跡戶外無同樣閉館規則，舊年度公告不能套今年停車場；1/5館09–18末17:30。",
+    "base": {
+      "hours": "城跡戶外／博物館休",
+      "note": "博物館固定12/28–1/4休；戶外城跡獨立，停車另查，非全區休閉",
+      "status": "special"
+    },
+    "dates": {
+      "2027-01-05": {
+        "hours": "城跡戶外／館一般09:00–18:00",
+        "note": "城跡戶外與博物館不同；館通常09–18末17:30",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-yachimun-no-sato": {
+    "url": "https://www.yomitan-kankou.jp/tourist/watch/1611319504/",
+    "summary": "觀光協會19間獨立工房，無統一時刻；北窯共同賣店一般09:30–17:30、中休13–14；本年另查。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "19間工房獨立；北窯共同店通常09:30–17:30、中休13–14，本年未驗證",
+      "status": "unverified"
+    }
+  },
+  "oka-murasaki-mura": {
+    "url": "https://murasakimura.com/?p=11947",
+    "summary": "2026/12/1–2027/3/31琉球燈籠17:30–22末21:30；是夜場，不等於日間體驗時段。"
+  },
+  "oka-cape-maeda": {
+    "url": "https://maedamisaki.jp/archives/1272",
+    "summary": "真榮田岬官方12/11年度公告有圖片但無法直接讀取（舊路徑年份不能推斷）；一般停車07–17:30，海況旗與即時公告決定可否下水；陸上觀景與青洞不同。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "停車一般07–17:30，冬季海況旗及官方即時公告決定可否入水；年度海報未能讀取",
+      "status": "unverified"
+    }
+  },
+  "oka-manzamo": {
+    "url": "https://www.manzamo.jp/about.php",
+    "summary": "萬座毛11–2月訪客中心08–19，海岸步道只到日落，非19時可入；1/6始北部道路工程不在旅行期。",
+    "base": {
+      "hours": "訪客中心08:00–19:00",
+      "note": "海岸步道僅至日落，不可按19:00遊步道",
+      "status": "open"
+    }
+  },
+  "oka-ryukyu-mura": {
+    "url": "https://www.ryukyumura.co.jp/information/",
+    "summary": "琉球村官方一般09:30–17、通常末16；年末官網明言可能變更，未查本年特別時段。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "通常09:30–17:00、末受付16:00；官網年末可能改時段，未證實今年逐日",
+      "status": "unverified"
+    }
+  },
+  "oka-southeast-botanical": {
+    "url": "https://www.southeast-botanical.jp/christmas_newyear/",
+    "summary": "特別夜12/19–1/3僅1DAY，09:30–22末21:30，1/4–5一般燈飾17–22、可夜票16:30入。官告煙火只12/24–27，旅行期不作煙火承諾。"
+  },
+  "oka-futenmagu": {
+    "url": "https://futenmagu.or.jp/wp-content/uploads/2026/12/page001-1.jpg",
+    "summary": "12/14普天間宮R9海報授與12/31 23至1/1 22、1/2–3 07–22、1/4+09–17:30；祈禱09–16:30，1/4–5企業團體限定；洞穴1/1–11閉、1/12預定重開。非神社門時。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "年度門時未確認；一般授與09–17:30",
+      "status": "unverified"
+    },
+    "dates": {
+      "2026-12-31": {
+        "hours": "授與所23:00起至翌22:00",
+        "note": "神社門時未確認",
+        "status": "special"
+      },
+      "2027-01-01": {
+        "hours": "授與所00:00–22:00",
+        "note": "祈禱09–16:30；洞穴休1/1–11",
+        "status": "special"
+      },
+      "2027-01-02": {
+        "hours": "授與所07:00–22:00",
+        "note": "祈禱09–16:30；洞穴休",
+        "status": "special"
+      },
+      "2027-01-03": {
+        "hours": "授與所07:00–22:00",
+        "note": "祈禱09–16:30；洞穴休",
+        "status": "special"
+      },
+      "2027-01-04": {
+        "hours": "授與所09:00–17:30",
+        "note": "祈禱09–16:30，僅企業／團體；洞穴休",
+        "status": "special"
+      },
+      "2027-01-05": {
+        "hours": "授與所09:00–17:30",
+        "note": "祈禱09–16:30，僅企業／團體；洞穴休",
+        "status": "special"
+      }
+    }
+  },
+  "oka-awase-payao": {
+    "url": "https://www.payao-okinawa.com/entry.php?eid=371738",
+    "summary": "12/4營運方公告公開CMS內容核對12/31前通常10:30–17:30，1/1–3休，1/4起通常。",
+    "base": {
+      "hours": "10:30–17:30",
+      "note": "冬季通常，12/31前及1/4起普通營業",
+      "status": "open"
+    },
+    "dates": {
+      "2027-01-01": {
+        "hours": "休業",
+        "note": "年末年始官方12/4公告",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "休業",
+        "note": "年末年始官方12/4公告",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "休業",
+        "note": "年末年始官方12/4公告",
+        "status": "closed"
+      }
+    }
+  },
+  "oka-nago-pineapple": {
+    "url": "https://www.nagopine.com/access",
+    "summary": "營運方全年10–18末17:30；餐廳11–17，Ananas12–16，天候例外。"
+  },
+  "oka-orion-happy-park": {
+    "url": "https://www.orionbeer.co.jp/happypark/tour.html",
+    "summary": "舊12/28–1/4全休來自非官方彙整；官方明確週一及年末年始指定休，縣觀光一般12/31–1/3休（且日月），1/4週一休；12/29–30及1/5本年場次未直接確認，不能保證1/5重開。",
+    "dates": {
+      "2026-12-29": {
+        "hours": "未能驗證",
+        "note": "官方只列年末年始指定休，12/29未直接查證",
+        "status": "unverified"
+      },
+      "2026-12-30": {
+        "hours": "未能驗證",
+        "note": "官方只列年末年始指定休，12/30未直接查證",
+        "status": "unverified"
+      },
+      "2026-12-31": {
+        "hours": "休館",
+        "note": "縣觀光一般年末休；年度特殊休業日另查",
+        "status": "closed"
+      },
+      "2027-01-01": {
+        "hours": "休館",
+        "note": "縣觀光一般正月休；年度特殊休業日另查",
+        "status": "closed"
+      },
+      "2027-01-02": {
+        "hours": "休館",
+        "note": "縣觀光一般正月休；年度特殊休業日另查",
+        "status": "closed"
+      },
+      "2027-01-03": {
+        "hours": "休館",
+        "note": "縣觀光一般正月及週日休；年度特殊休業日另查",
+        "status": "closed"
+      },
+      "2027-01-04": {
+        "hours": "休館",
+        "note": "官網週一休，含餐廳及店",
+        "status": "closed"
+      },
+      "2027-01-05": {
+        "hours": "未能驗證",
+        "note": "通常09:30–17，見學須預約，年度重開未確認",
+        "status": "unverified"
+      }
+    }
+  },
+  "oka-kouri-ocean-tower": {
+    "url": "https://www.kouri-oceantower.com/facility.html",
+    "summary": "營運方10–18末17:30且全年無休；8/31地方協會概覽10–17，直接官網優先，天氣調整；大橋不等於塔。"
+  },
+  "oka-heart-rock": {
+    "url": "https://www.nakijinson.jp/spot.php?ct=&id=13",
+    "summary": "今歸仁觀光協會戶外心形岩全年無休，但停車、商家、海況獨立，無本年詳細公告。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "天然戶外海岸一般無休，私營停車／店及海況另查",
+      "status": "unverified"
+    }
+  },
+  "oka-bise-fukugi": {
+    "url": "https://www.motobu-ka.com/tourist_info/tourist_info-post-687/",
+    "summary": "本部町觀光協會備瀨居民聚落步道、看景及遊覽車不同；無統一年末店舖時間，尊重住宅。",
+    "base": {
+      "hours": "未能驗證",
+      "note": "居民聚落步道，無統一商戶及遊覽車時段，尊重住家",
+      "status": "unverified"
+    }
+  },
+  "oka-tropical-dream": {
+    "url": "https://oki-park.jp/kaiyohaku/info/31",
+    "summary": "海洋博公園年度實際月曆12/30部分開園，熱帶夢想中心休，其他旅行日期08:30–17:30末17；水族館同行不同。"
+  },
+  "oka-nakijin-castle": {
+    "url": "https://www.nakijinjoseki-osi.jp/information.php",
+    "summary": "今歸仁官方城跡全年08–18末17:30；歷史文化中心12/29–1/3及1/4星期一休，1/5 09–17末16:30。施工部分停車/餐飲另查。",
+    "base": {
+      "hours": "城跡08:00–18:00／文化中心休",
+      "note": "城末17:30，文化中心12/29–1/3及1/4週一休",
+      "status": "special"
+    },
+    "dates": {
+      "2027-01-05": {
+        "hours": "城跡08:00–18:00／文化中心09:00–17:00",
+        "note": "城末17:30，館末16:30",
+        "status": "open"
+      }
+    }
+  }
+,
+
   // Nagoya, Aichi, Mie and Gifu: individual operator checks 2026-12-27.
 
   "nagoya-jr-takashimaya": {
