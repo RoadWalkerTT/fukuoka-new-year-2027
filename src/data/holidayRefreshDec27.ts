@@ -4,6 +4,337 @@ type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
 const rules: Rule[] = [
+    {
+      "city": "sendai",
+      "id": "sdj-subway-holiday",
+      "operator": "仙台市交通局",
+      "route": "地鐵假日特別班表",
+      "from": "2026-12-31",
+      "to": "2027-01-01",
+      "note": {
+        "text": "12/31及1/1地下鐵日間15–21分鐘一班，南北線端站末23:43／23:47、東西線23:47／23:45，不設通宵；各站末班不同。市巴士除夕起點20:30末，元旦約08–19:30，不可混用。",
+        "sources": [
+          {
+            "label": "地下鐵公告",
+            "url": "https://www.kotsu.city.sendai.jp/news/toukiyusou_01/"
+          },
+          {
+            "label": "市巴士公告",
+            "url": "https://www.kotsu.city.sendai.jp/nenmatsu-nenshi-daiya/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-matsushima-newyear",
+      "operator": "松島島巡り觀光船／JR／瑞巖寺",
+      "route": "元旦初日の出",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "ids": [
+        "sendai-matsushima"
+      ],
+      "note": {
+        "text": "初日出船06:20預約額滿，05:30起限量當日票；JR普通首班仙台05:20→松島海岸05:58，未能保證有票。天氣不佳可能取消；普通冬季船09–15，寺院夜間門時未核實。",
+        "sources": [
+          {
+            "label": "船方公告",
+            "url": "https://www.matsushima.or.jp/blog/news/1433/"
+          },
+          {
+            "label": "JR時刻",
+            "url": "https://timetables.jreast.co.jp/2701/train/040/044141.html"
+          },
+          {
+            "label": "寺院一般",
+            "url": "https://zuiganji.or.jp/guide/index.php"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-matsushima-winter",
+      "operator": "松島遊覽船・瑞巖寺",
+      "route": "普通冬季日間",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "sendai-matsushima"
+      ],
+      "note": {
+        "text": "瑞巖寺通常08:30–15:30末15；普通遊覽船09–15每小時，冬季16:00停航。特殊寺院夜間門時未核實。",
+        "sources": [
+          {
+            "label": "官方時刻",
+            "url": "https://www.matsushima.or.jp/timesheet/"
+          },
+          {
+            "label": "寺院一般",
+            "url": "https://zuiganji.or.jp/guide/index.php"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-hatsuuri",
+      "operator": "仙台商工會議所・S-PAL",
+      "route": "初売り店別時段",
+      "from": "2027-01-02",
+      "to": "2027-01-03",
+      "ids": [
+        "sendai-spal-parco",
+        "sdj-parco-2",
+        "sendai-mitsukoshi",
+        "sendai-fujisaki",
+        "sdj-loft",
+        "sdj-ebeans",
+        "sdj-aer",
+        "sdj-yodobashi"
+      ],
+      "note": {
+        "text": "1/2 Yodobashi06:00、三越／PARCO／S-PAL／EBeanS08:00、藤崎／Loft／AER09:00。S-PAL營運表當日閉20:00（商會另列20:30）；以店方為準，PARCO19:00。1/3亦各店異。",
+        "sources": [
+          {
+            "label": "仙台商會",
+            "url": "https://www.sendaicci.or.jp/sendaihatsuuri/store.html"
+          },
+          {
+            "label": "S-PAL官方表",
+            "url": "https://www.s-pal.jp/sendai/service/?doing_wp_cron=1735110467.7767429351806640625000"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-gokoku-gift",
+      "operator": "宮城護國神社",
+      "route": "授與與祈禱",
+      "from": "2026-12-31",
+      "to": "2027-01-05",
+      "ids": [
+        "sdj-gokoku-shrine"
+      ],
+      "note": {
+        "text": "授與1/1 00–18、1/2–3 08–18（不是通宵）、1/4+09–16:30；祈禱及神社門時分開。",
+        "sources": [
+          {
+            "label": "12/12 shrine",
+            "url": "https://gokokujinja.org/2026/12/12/%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%88%9D%E8%A9%A3%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-toshogu-prayer",
+      "operator": "仙台東照宮",
+      "route": "個人及團體祈禱",
+      "from": "2027-01-04",
+      "to": "2027-01-05",
+      "ids": [
+        "sdj-toshogu"
+      ],
+      "note": {
+        "text": "1/4–5只接受預約企業團體08–16:30祈禱，個人不能參加；授與所仍08:30–17:30。",
+        "sources": [
+          {
+            "label": "R9公告",
+            "url": "https://s-toshogu.jp/hatsumoude_info/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-osaki-hat",
+      "operator": "大崎八幡宮",
+      "route": "新年授與及祈禱",
+      "from": "2026-12-31",
+      "to": "2027-01-05",
+      "ids": [
+        "sendai-osaki-hachimangu"
+      ],
+      "note": {
+        "text": "授與時段與祈禱分開，境內參拜動線單向；八幡小學停車場不能使用，首末公共交通另查。",
+        "sources": [
+          {
+            "label": "R9官方PDF",
+            "url": "https://www.oosaki-hachiman.or.jp/pdf/hatsumode_r9.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-atago-parking",
+      "operator": "愛宕神社",
+      "route": "停車限制",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "ids": [
+        "sdj-atago-shrine"
+      ],
+      "note": {
+        "text": "1/1–3神社停車場閉，臨時停車及公共交通另查。",
+        "sources": [
+          {
+            "label": "新年祈禱",
+            "url": "https://atago.org/oharai_shinnen_kojin.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-shiogama-traffic",
+      "operator": "鹽竈神社",
+      "route": "年末年始交通",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "sdj-shiogama-shrine"
+      ],
+      "note": {
+        "text": "12/31 23–1/1 17部分封路，1/2–3 09–17上坡單向；1/3 09:00祭事暫停祈禱、09:30後準備好恢復，不等於門時。",
+        "sources": [
+          {
+            "label": "交通圖",
+            "url": "https://shiogamajinja.jp/wp/wp-content/uploads/2026/12/hatsumode-traffic-map-2027.pdf"
+          },
+          {
+            "label": "祈禱公告",
+            "url": "https://shiogamajinja.jp/2026/12/25/1-3%E5%85%83%E5%A7%8B%E7%A5%AD%E6%96%8E%E8%A1%8C%E3%81%AB%E4%BC%B4%E3%81%84%E7%A5%88%E7%A5%B7%E3%81%8C%E4%B8%80%E6%99%82%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%BE%E3%81%99/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-aoba-museum",
+      "operator": "青葉城本丸會館",
+      "route": "城跡/資料館/餐飲",
+      "from": "2026-12-31",
+      "to": "2027-01-03",
+      "ids": [
+        "sdj-aoba-castle"
+      ],
+      "note": {
+        "text": "1/1資料館休，室外城跡及商店另；店08–18，餐區06:30–18、餐食10起。1/2–3館09–18末17:40。VR1/1–8停；Loople1/1–3不停城跡。",
+        "sources": [
+          {
+            "label": "本丸會館",
+            "url": "https://honmarukaikan.com/?viewmode=pc"
+          },
+          {
+            "label": "Loople",
+            "url": "https://loople-sendai.jp/news/1396/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-zao-operations",
+      "operator": "藏王ロープウェイ",
+      "route": "雪況、夜間燈光",
+      "from": "2026-12-30",
+      "to": "2027-01-03",
+      "ids": [
+        "sdj-zao-ropeway"
+      ],
+      "note": {
+        "text": "12/30–1/3夜間燈光17–21為預定；兩則12/24公告報導雪上車取消至1/3，但營運者原連結未能直接驗證。夜間上行末19:45、下行末20:30，必須核對即時雪況與營運。",
+        "sources": [
+          {
+            "label": "營運者原連結（未能讀取）",
+            "url": "https://zaoropeway.co.jp/winter/info_detail.php?q=11628"
+          },
+          {
+            "label": "山形觀光預定表",
+            "url": "https://www.kankou.yamagata.yamagata.jp/zao/winter/jyuhyofes_2026-2027/juhyo_lightup/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-ginzan-shuttle",
+      "operator": "銀山溫泉",
+      "route": "日歸自駕轉乘",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "sdj-ginzan-onsen"
+      ],
+      "note": {
+        "text": "私家車/租車日歸在大正浪漫館轉乘；前日17:00預約，當日僅有空位才能搭。去程末18:00、回程末19:30；住宿旅客另查。",
+        "sources": [
+          {
+            "label": "冬季管制",
+            "url": "https://www.ginzanonsen.jp/blog/archives/524"
+          },
+          {
+            "label": "接駁預約",
+            "url": "https://ginzan-artmuseum.com/shuttle/"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-winter-road",
+      "operator": "秋保觀光・仙台市",
+      "route": "冬季道路與天然步道",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "sdj-akiu-otaki",
+        "sdj-rairaikyo",
+        "sdj-akiu-onsen"
+      ],
+      "note": {
+        "text": "林道二口12/1起全線冬季閉鎖，非大瀑布關閉；天然步道有急階梯，積雪結冰需核對。里中心12/31–1/3 09–17、觀光案內09:30–17，與共同浴場不同。",
+        "sources": [
+          {
+            "label": "秋保里中心",
+            "url": "https://akiusato.jp/"
+          },
+          {
+            "label": "市交通",
+            "url": "https://www.city.sendai.jp/contentsoushutsu/akiuotakibus_r8.html"
+          }
+        ]
+      }
+    },
+    {
+      "city": "sendai",
+      "id": "sdj-shiogama-market",
+      "operator": "鹽釜仲卸市場",
+      "route": "初市及餐飲",
+      "from": "2026-12-29",
+      "to": "2027-01-05",
+      "ids": [
+        "sdj-shiogama-market"
+      ],
+      "note": {
+        "text": "12/29–30 03–15，12/31至14，1/1–4休，1/5初賣；12/28後不少店轉賣正月用品，海鮮丼刺身選擇可能減少。",
+        "sources": [
+          {
+            "label": "市旅遊日期表",
+            "url": "https://www.sentabi.jp/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTc2MjMwLCJwdXIiOiJibG9iX2lkIn19--95c54670f6b317995da5dd98f3ffe1572f25a929/2026%E5%B9%B4%E5%BA%A6%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E4%BC%91%E9%A4%A8%E6%97%A5%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC.pdf"
+          },
+          {
+            "label": "市場公告",
+            "url": "https://www.nakaoroshi.or.jp/archives/5868"
+          }
+        ]
+      }
+    },
+
 
   {
     "city": "okinawa",

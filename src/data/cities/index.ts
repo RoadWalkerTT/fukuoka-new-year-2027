@@ -71,6 +71,1042 @@ type AuditCorrection = {
 // Venue-level corrections backed by operator calendars, notices or access rules.
 // Keep other schedule cells intact; current advisories do not predict future closures.
 const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
+  // Sendai: individual operator and government checks 2026-12-27.
+    "sendai-mitsukoshi": {
+      "url": "https://www.mitsukoshi.mistore.jp/sendai/news_list/news_detail05.html",
+      "summary": "12/1公告除夕B1食品09–18、1F以上10–16；平日B1食品及1F至19:30，書店與餐廳另查。",
+      "base": {
+        "hours": "10:00–19:00",
+        "note": "2F+；B1食品及1F 10:00–19:30",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–16:00",
+          "note": "1F+；B1食品09:00–18:00",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "08:00–18:00",
+          "note": "餐飲另表",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "sendai-fujisaki": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/store.html",
+      "summary": "商工會議所1/2 09–18、1/3 10–18；12/31不同櫃位09–17或10–16，全館公告未能獨立讀取，勿概括。",
+      "base": {
+        "hours": "10:00–19:00",
+        "note": "平常；週五六一般至19:30，個別櫃位異",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "未能驗證",
+          "note": "12/31櫃位09–17或10–16，不能代表全館",
+          "status": "unverified"
+        },
+        "2027-01-01": {
+          "hours": "年頭休業",
+          "note": "店舖資料與官方初売り1/2一致；個別館別另查",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:00–18:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–18:00",
+          "note": "",
+          "status": "short"
+        }
+      }
+    },
+    "sendai-spal-parco": {
+      "url": "https://www.s-pal.jp/sendai/service/?doing_wp_cron=1735110467.7767429351806640625000",
+      "summary": "S-PAL營運表與仙台PARCO商工會議所表分開。S-PAL 1/2至20:00（商工會議所另列20:30，依營運者），PARCO至19。1/3 S-PAL至19、PARCO至20。",
+      "base": {
+        "hours": "S-PAL各館／PARCO分開",
+        "note": "一般及各店時間異；請查兩官網",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "S-PAL10:00–18:00",
+          "note": "PARCO年度除夕時刻未獨立證實；S-PAL餐廳11–18",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "S-PAL原則休館",
+          "note": "少數站內店例外，PARCO當日勿依賴",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "S-PAL08:00–20:00／PARCO08:00–19:00",
+          "note": "以營運者S-PAL20:00為準，商會列20:30有衝突；PARCO餐廳10:30–21:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "S-PAL10:00–19:00／PARCO10:00–20:00",
+          "note": "S-PAL餐廳11–21，PARCO11–23",
+          "status": "short"
+        }
+      }
+    },
+    "sendai-osaki-hachimangu": {
+      "url": "https://www.oosaki-hachiman.or.jp/pdf/hatsumode_r9.pdf",
+      "summary": "R9官方圖表授與所與祈禱分开：12/31授與全天、祈禱09–16；1/1授與00–18，祈禱00–02／07–18；1/2–6授與08–18、祈禱08–17。門時未單獨確認、境內單向。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般參拜/授與時間未核實",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "授與所全天",
+          "note": "祈禱09:00–16:00",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "授與所00:00–18:00",
+          "note": "祈禱00:00–02:00／07:00–18:00；非全天門時",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08:00–17:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08:00–17:00",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08:00–17:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08:00–17:00",
+          "status": "special"
+        }
+      }
+    },
+    "sendai-matsushima": {
+      "url": "https://www.matsushima.or.jp/blog/news/1433/",
+      "summary": "瑞巖寺一般冬季08:30–15:30末15:00，除夕夜間及元旦特別門時未獨立確認。普通遊覽船09–15每小時，16時冬季停；元旦06:20初日出船預約額滿，05:30限量當日票，始發JR抵05:58，天候可能取消。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "瑞巖寺冬季08:30–15:30末15、普通遊覽船09–15逐小時，特殊門時未核實",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "初日出船06:20（未保證有票）",
+          "note": "05:30限量當日票，預約額滿；瑞巖寺一般08:30–15:30，夜間未核實",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-parco-2": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/store.html",
+      "summary": "仙台商工會議所年度初売り：1/2 08–19、1/3 10–20；餐廳10:30–21、11–23；其餘年度特殊日期未獨立確認。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般館別10–20；年度特殊時刻未核實",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "未能驗證",
+          "note": "勿依賴元旦開館",
+          "status": "unverified"
+        },
+        "2027-01-02": {
+          "hours": "08:00–19:00",
+          "note": "餐廳10:30–21:00",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "note": "餐廳11:00–23:00",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-yodobashi": {
+      "url": "https://www.yodobashi.com/ec/support/news/2612040033654/index.html",
+      "summary": "12/17官方多媒體仙台：12/31、1/1 09:30–19:30；1/2–3 06–22；1/4正常。零售店而非全棟餐飲，網購取貨另制。",
+      "base": {
+        "hours": "09:30–22:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "09:30–19:30",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "09:30–19:30",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "06:00–22:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "06:00–22:00",
+          "note": "",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "sdj-ebeans": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/store.html",
+      "summary": "12/18初売り公告及商工會議所：1/2 08–19，1/3 10–19；通常10–20，除夕/元旦全館時間未核實。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般10:00–20:00，年末年始精確時間未確認",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "08:00–19:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        }
+      }
+    },
+    "sdj-aer": {
+      "url": "https://www.sendai-aer.com/about",
+      "summary": "AER觀景台平常10–20、每年1/1閉；商業區初売り1/2 09:00開，結束未核實，不能等同觀景台。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "31F觀景台一般10:00–20:00，商場日期另查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "觀景台休館",
+          "note": "商業區元旦勿依賴",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "商業初売り09:00開",
+          "note": "閉店待確認；31F觀景台通常10–20",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-loft": {
+      "url": "https://www.loft.co.jp/shop_list/detail.php?shop_id=285%3Cbr+%2F%3E",
+      "summary": "仙台Loft年度公告12/31 10–18、1/1休、1/2 09–19、1/3 10–19、1/4通常；免稅及租戶不同。",
+      "base": {
+        "hours": "10:00–20:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "休業",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:00–19:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        }
+      }
+    },
+    "sdj-bivi": {
+      "url": "https://www.e-bivi.com/sendai/shop/pdfimage.jsp?id=719",
+      "summary": "營運方逐店年末年始表：餐館各時段不同；珈琲館、丸龜、半田屋元旦休；Kura Sushi 1/1 11–22。不是全棟同一時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "營運時間按逐店年度表",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "各店分別營業／休業",
+          "note": "Kura Sushi 11–22（入店末21:30），多間其他食肆休",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-gyutan-dori": {
+      "url": "https://www.livit.jregroup.ne.jp/detail/435",
+      "summary": "JR LiViT商店表一般各店約10–22:30；善治郎12/29–1/3停午餐優惠菜單，不代表停止全天供餐；個別店年末時刻按官網。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店一般10–22:30有差，年末特別時刻須逐店確認",
+        "status": "unverified"
+      }
+    },
+    "sdj-sushi-dori": {
+      "url": "https://www.livit.jregroup.ne.jp/detail/436",
+      "summary": "JR LiViT各店表，通常約10–22:30（店別異）；全街年末時刻未公布。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "JR各店表逐間查，勿假設全部元旦開",
+        "status": "unverified"
+      }
+    },
+    "sdj-hapi-nakakecho": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/shop/nakakecho.html",
+      "summary": "商工會議所2027初売り各店表：1/2書道10:30–11，街道無共同門時。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分開查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "初売り（各店時間異）",
+          "note": "1/2書道10:30–11",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-clis-road": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/shop/clisroad.html",
+      "summary": "商工會議所2027初売り各店表：1/2初売り各店開門不一，街道無共同門時。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分開查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "初売り（各店時間異）",
+          "note": "1/2初売り各店開門不一",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-marble-road": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/shop/ohmachi.html",
+      "summary": "商工會議所2027初売り各店表：1/2活動11起送完止，街道無共同門時。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分開查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "初売り（各店時間異）",
+          "note": "1/2活動11起送完止",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-ichibancho-4": {
+      "url": "https://www.sendaicci.or.jp/sendaihatsuuri/shop/yonchome.html",
+      "summary": "商工會議所2027初売り各店表：1/2活動10起送完止，街道無共同門時。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分開查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-02": {
+          "hours": "初売り（各店時間異）",
+          "note": "1/2活動10起送完止",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-jozenji-dori": {
+      "url": "https://sendaihikape.jp/overview/",
+      "summary": "SENDAI光之盛典官方2026活動12/4–27，旅行期間12/29–1/5已結束；一般公共道路仍可散步。",
+      "base": {
+        "hours": "公共街道",
+        "note": "2026光之盛典12/27已結束，並非燈飾期間",
+        "status": "open"
+      }
+    },
+    "sdj-donki-west": {
+      "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=503",
+      "summary": "核實正確官方分店ID503，一般08:00–翌03:00，非24h；特別年度時刻未核實。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "官網通常08:00–翌03:00，年度時段未核實",
+        "status": "unverified"
+      }
+    },
+    "sdj-bunka-yokocho": {
+      "url": "https://www.sentabi.jp/spots/233?lang=zh-tw",
+      "summary": "觀光官方描述為餐飲與店鋪聚集區，各商戶自行安排年末時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分別安排，街區沒有共同開/關時間",
+        "status": "unverified"
+      }
+    },
+    "sdj-iroha-yokocho": {
+      "url": "https://www.sentabi.jp/spots/232?lang=zh-tw",
+      "summary": "觀光官方描述為餐飲與店鋪聚集區，各商戶自行安排年末時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分別安排，街區沒有共同開/關時間",
+        "status": "unverified"
+      }
+    },
+    "sdj-kokubuncho": {
+      "url": "https://tw.visitmiyagi.com/feature/yokocho-culture/",
+      "summary": "觀光官方描述為餐飲與店鋪聚集區，各商戶自行安排年末時刻。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "各店分別安排，街區沒有共同開/關時間",
+        "status": "unverified"
+      }
+    },
+    "sdj-zuihoden": {
+      "url": "https://www.zuihoden.com/info/",
+      "summary": "12/24仙台市旅遊表確認1/1瑞鳳殿區免費08:30–16:20末16，感仙殿、善應殿、資料館及店舖閉。12/31全館閉。",
+      "base": {
+        "hours": "09:00–16:20",
+        "note": "末16:00",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "全館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-01": {
+          "hours": "08:30–16:20",
+          "note": "只瑞鳳殿區免費；感仙殿、善應殿、資料館、店舖閉；末16:00",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-aoba-castle": {
+      "url": "https://honmarukaikan.com/?viewmode=pc",
+      "summary": "R9本丸會館：室外城跡與室內分開；1/1資料館閉、VR 1/1–8停；1/1店08–18，餐廳06:30–18但餐食10始，跨年23:30–翌02。1/2–3資料館09–18末17:40；Loople改道。",
+      "base": {
+        "hours": "資料展示館09:00–16:00",
+        "note": "末15:40，室外城跡另；餐飲店分開",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "資料展示館09:00–16:00",
+          "note": "餐區另加23:30–翌02:00（LO01:30）；停車場23時起至翌18，滿位不得排隊",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "資料展示館休／店08:00–18:00",
+          "note": "餐區06:30–18:00，餐食10始；VR停，Loople不停仙台城跡",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "資料展示館09:00–18:00",
+          "note": "末17:40、店09–18、餐食10起；VR停，Loople改道",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "資料展示館09:00–18:00",
+          "note": "末17:40、店09–18、餐食10起；VR停，Loople改道",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "資料展示館09:00–16:00",
+          "note": "末15:40；VR停",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "資料展示館09:00–16:00",
+          "note": "末15:40；VR停",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-city-museum": {
+      "url": "https://www.city.sendai.jp/museum/tenji/josetsuten/josetsuten.html",
+      "summary": "市立博物館年度冬展12/28–1/4休，1/5正常09–16:45末入16:15。",
+      "dates": {
+        "2027-01-05": {
+          "hours": "09:00–16:45",
+          "note": "末16:15",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-miyagi-art": {
+      "url": "https://www.pref.miyagi.jp/site/mmoa/information-information-01.html",
+      "summary": "縣立美術館2026年度12/26–1/6維護及年末休館；全部8日不開。"
+    },
+    "sdj-mediatheque": {
+      "url": "https://www.smt.jp/info/access/index.html",
+      "summary": "館舍12/29–1/3休；1/4恢復09–22，但市民圖書館和AV區到1/4仍閉；1/5圖書館平日09:30–20。",
+      "base": {
+        "hours": "館舍休館",
+        "note": "",
+        "status": "closed"
+      },
+      "dates": {
+        "2027-01-04": {
+          "hours": "館舍09:00–22:00",
+          "note": "圖書館及映像音響區仍休",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "館舍09:00–22:00",
+          "note": "圖書館09:30–20:00",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-uminomori-aquarium": {
+      "url": "https://www.uminomori.jp/umino/",
+      "summary": "營運方12/21確認年末年始無休10–17，末16:30；1/1–11新春表演，1/1–3 12:00海獅揮毫，動物狀況可能變更。",
+      "base": {
+        "hours": "10:00–17:00",
+        "note": "最終入館16:30；表演按實況",
+        "status": "open"
+      }
+    },
+    "sdj-mitsui-outlet-port": {
+      "url": "https://mitsui-shopping-park.com/mop/sendai/information/",
+      "summary": "當年度店/餐區時間分開，12/31店10–18餐10:30–18；1/1休；1/2店08–20餐09–20；1/3店09–20餐10–20；P2/P3施工關閉。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "note": "餐區10:30–18:00",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "08:00–20:00",
+          "note": "餐區09:00–20:00末19:30",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "09:00–20:00",
+          "note": "餐區10:00–20:00末19:30",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-izumi-premium-outlets": {
+      "url": "https://mes.premiumoutlets.co.jp/pdf/673/20261218.pdf",
+      "summary": "12/18營運者公告：12/30、31縮時；1/1閉、1/2–3初売り、1/4 10–20、1/5起平日10–19。",
+      "base": {
+        "hours": "10:00–20:00",
+        "note": "",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        },
+        "2026-12-31": {
+          "hours": "10:00–18:00",
+          "note": "",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "全館休館",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "09:00–20:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-03": {
+          "hours": "10:00–20:00",
+          "note": "",
+          "status": "hatsuuri"
+        },
+        "2027-01-05": {
+          "hours": "10:00–19:00",
+          "note": "",
+          "status": "short"
+        }
+      }
+    },
+    "sdj-aeon-shinrifu": {
+      "url": "https://shinrifu.aeonmall.jp/news/mallnews/03606650-c1a6-48f8-9c4b-f3f5c3a97cb0",
+      "summary": "北/南館專門店與food court 12/31 10–19、1/1 08–21、1/2–3 09–21、1/4正常；元旦餐廳10起，VS PARK活動09起。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "note": "餐廳11–19；大型超市及直營另表",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "08:00–21:00",
+          "note": "餐廳10–21；VS PARK活動09起",
+          "status": "hatsuuri"
+        },
+        "2027-01-02": {
+          "hours": "09:00–21:00",
+          "note": "餐廳10–21",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "09:00–21:00",
+          "note": "餐廳10–21",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-aeon-natori": {
+      "url": "https://natori.aeonmall.jp/news/mallnews/53deb1d8-20ab-403a-9c3b-375aa0e19df6",
+      "summary": "當年度專門店12/31 10–19、1/1 08–21、1/2通常；餐廳11/09開，元旦直營07–21。",
+      "dates": {
+        "2026-12-31": {
+          "hours": "10:00–19:00",
+          "note": "餐廳11–19",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "08:00–21:00",
+          "note": "餐廳09–21，直營07–21",
+          "status": "hatsuuri"
+        }
+      }
+    },
+    "sdj-yagiyama-zoo": {
+      "url": "https://www.city.sendai.jp/zoo/event/syougatsukaien.html",
+      "summary": "2027正月臨時開園1/2–3 10–16末15，1/4休，1/5普通09–16末15。",
+      "dates": {
+        "2027-01-02": {
+          "hours": "10:00–16:00",
+          "note": "末15:00",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "10:00–16:00",
+          "note": "末15:00",
+          "status": "special"
+        },
+        "2027-01-05": {
+          "hours": "09:00–16:00",
+          "note": "末15:00",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-toshogu": {
+      "url": "https://s-toshogu.jp/hatsumoude_info/",
+      "summary": "12/10官方授與時段；1/4–5祈禱08–16:30只接受預約企業團體（非個人）；12/25–1/15書置御朱印。",
+      "dates": {
+        "2027-01-04": {
+          "hours": "授與所 08:30–17:30",
+          "note": "08–16:30僅預約企業團體祈禱",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "授與所 08:30–17:30",
+          "note": "08–16:30僅預約企業團體祈禱",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-gokoku-shrine": {
+      "url": "https://gokokujinja.org/2026/12/12/%E4%BB%A4%E5%92%8C%EF%BC%99%E5%B9%B4%E5%88%9D%E8%A9%A3%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "summary": "12/12 R9公告授與12/31 09–16、1/1 00–18、1/2–3 08–18、1/4+09–16:30；與祈禱分開，神社門時未單獨確認。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "神社及授與時刻未獨立確認",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-31": {
+          "hours": "授與所09:00–16:00",
+          "note": "",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "授與所00:00–18:00",
+          "note": "祈禱00–08、09:30–17",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08–17",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "授與所08:00–18:00",
+          "note": "祈禱08–09、09:30–17",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "授與所09:00–16:30",
+          "note": "祈禱09–16",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "授與所09:00–16:30",
+          "note": "祈禱09–16",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-atago-shrine": {
+      "url": "https://atago.org/oharai_shinnen_kojin.html",
+      "summary": "官方新年個人祈禱1/1 00祭、01起約30分鐘一次，末時未核實；1/2–4 07–17；1/5–14 08–17。1/1–3神社停車場閉，臨時車場另表。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "神社門與授與年末時間未確認",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-01": {
+          "hours": "祈禱00:00起（末待確認）",
+          "note": "非神社門時，第二次01:00，約30分鐘一次；停車場閉",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "祈禱07:00–17:00",
+          "note": "停車場閉",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "祈禱07:00–17:00",
+          "note": "停車場閉",
+          "status": "special"
+        },
+        "2027-01-04": {
+          "hours": "祈禱07:00–17:00",
+          "note": "",
+          "status": "open"
+        },
+        "2027-01-05": {
+          "hours": "祈禱08:00–17:00",
+          "note": "",
+          "status": "open"
+        }
+      }
+    },
+    "sdj-takekoma-shrine": {
+      "url": "https://takekomajinja.jp/shinnenkitou.html",
+      "summary": "官方新年個人祈禱分時段，1/1 00至17:30、1/2–3小時08–17、1/4–5 08:30至16，不等同門時/授與。"
+    },
+    "sdj-shiogama-shrine": {
+      "url": "https://shiogamajinja.jp/access/",
+      "summary": "官網一般1–2月門05–17，新年特別門時未核實；1/3 09:00祭儀暫停祈禱至09:30後準備好。道路12/31 23–1/1 17、1/2–3 09–17部分管制。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "新年門及授與時間未核實；一般一月05–17",
+        "status": "unverified"
+      },
+      "dates": {
+        "2027-01-03": {
+          "hours": "09:00 暫停祈禱",
+          "note": "09:30後準備妥才恢復，非門時",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-shiogama-market": {
+      "url": "https://www.nakaoroshi.or.jp/archives/5868",
+      "summary": "12/24市觀光年度表12/20–30 03–15、12/31至14、1/1–4休，個別店閉時不同。1/5初賣；普通週二03–13。市場公告內舊年份不作單獨時證。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "市場年度開閉以市觀光表為準",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "03:00–15:00",
+          "note": "12/28後海鮮丼刺身選擇可能減少",
+          "status": "open"
+        },
+        "2026-12-30": {
+          "hours": "03:00–15:00",
+          "note": "週三特別開市",
+          "status": "open"
+        },
+        "2026-12-31": {
+          "hours": "至14:00",
+          "note": "開市時刻未另證",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "市場休市",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-02": {
+          "hours": "市場休市",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-03": {
+          "hours": "市場休市",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-04": {
+          "hours": "市場休市",
+          "note": "",
+          "status": "closed"
+        },
+        "2027-01-05": {
+          "hours": "初賣（一般03:00–13:00）",
+          "note": "精確年度時間另查",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-godaido": {
+      "url": "https://www.matsushima-kanko.com/miru/detail.php?id=141",
+      "summary": "松島觀光官方五大堂海上步橋有空隙，輪椅不能通行；露天而非全年固定鐘點。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "通常日間參拜，年度時刻未核實；橋不適合輪椅",
+        "status": "unverified"
+      }
+    },
+    "sdj-entsuin": {
+      "url": "https://www.entuuin.or.jp/",
+      "summary": "寺院官網普通12–3月09:00–15:30，年度特別開門未確認。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般冬季09:00–15:30，年度特殊時間未確認",
+        "status": "unverified"
+      }
+    },
+    "sdj-fukuurabashi": {
+      "url": "https://www.town.miyagi-matsushima.lg.jp/page/1578.html",
+      "summary": "松島町官方福浦橋通常11–3月08:30–16:30，節日特別時段未確認；島內步道另。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "橋通常08:30–16:30，年度特殊時間未確認",
+        "status": "unverified"
+      }
+    },
+    "sdj-matsushima-fish-market": {
+      "url": "https://www.sakana-ichiba.co.jp/opening-hours-2026nenmatsu-nenshi/",
+      "summary": "12/14官方逐日表：12/29–30 08–16末點15；12/31–1/3 08–15末點14，烤蠔13:30；1/4恢復09–16。",
+      "base": {
+        "hours": "09:00–16:00",
+        "note": "餐點末15",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "08:00–16:00",
+          "note": "餐點末15",
+          "status": "special"
+        },
+        "2026-12-30": {
+          "hours": "08:00–16:00",
+          "note": "餐點末15",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "08:00–15:00",
+          "note": "餐點末14；烤蠔末13:30",
+          "status": "short"
+        },
+        "2027-01-01": {
+          "hours": "08:00–15:00",
+          "note": "餐點末14；烤蠔末13:30",
+          "status": "short"
+        },
+        "2027-01-02": {
+          "hours": "08:00–15:00",
+          "note": "餐點末14；烤蠔末13:30",
+          "status": "short"
+        },
+        "2027-01-03": {
+          "hours": "08:00–15:00",
+          "note": "餐點末14；烤蠔末13:30",
+          "status": "short"
+        }
+      }
+    },
+    "sdj-akiu-otaki": {
+      "url": "https://www.city.sendai.jp/contentsoushutsu/akiuotakibus_r8.html",
+      "summary": "城市官網戶外瀑布，林道二口從12/1全線冬季閉鎖，非大瀑布本身關閉；天然山道積雪、急階梯，勿承諾可達谷底。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "冬季結冰需確認道路，觀景台與谷底不同",
+        "status": "unverified"
+      }
+    },
+    "sdj-rairaikyo": {
+      "url": "https://www.miyagi-kankou.or.jp/theme/detail.php?id=10757",
+      "summary": "觀光官方戶外650m步道，冬季滑，里中心12/31–1/3 09–17不等同山谷；無年度路面開放保證。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "峽谷路面與安全狀態未驗證",
+        "status": "unverified"
+      }
+    },
+    "sdj-akiu-onsen": {
+      "url": "https://akiusato.jp/tabi/higaeri.pdf",
+      "summary": "11/1秋保里中心日歸表普通07:30–20，較舊組合FAQ08–21有衝突；年末年始精確時段未確認。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "新列表普通07:30–20:00（舊FAQ08–21），節日需確認",
+        "status": "unverified"
+      }
+    },
+    "sdj-sakunami-onsen": {
+      "url": "https://lasanta.info/",
+      "summary": "作並旅館日歸溫泉各自不同；拉サンタ觀光中心12/29–1/3休，1/4常規09–16，1/5週二常規休；冬季足湯不開。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "旅館節日接待未核實；觀光中心另查",
+        "status": "unverified"
+      },
+      "dates": {
+        "2026-12-29": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2026-12-30": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2026-12-31": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2027-01-01": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2027-01-02": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2027-01-03": {
+          "hours": "未能驗證",
+          "note": "拉サンタ休，旅館另查",
+          "status": "unverified"
+        },
+        "2027-01-04": {
+          "hours": "未能驗證",
+          "note": "拉サンタ一般09–16，旅館另查",
+          "status": "unverified"
+        },
+        "2027-01-05": {
+          "hours": "未能驗證",
+          "note": "拉サンタ週二一般休，旅館另查",
+          "status": "unverified"
+        }
+      }
+    },
+    "sdj-zao-fox-village": {
+      "url": "https://zao-fox-village.com/descriptions/calendar",
+      "summary": "官方冬季09–16末入15:30、團體末15:00；12/30週三特別開。天氣/動物等可能臨時變動。",
+      "base": {
+        "hours": "09:00–16:00",
+        "note": "最終入場15:30（團體15:00）",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "09:00–16:00",
+          "note": "12/30週三特別開；末15:30",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-zao-ropeway": {
+      "url": "https://zaoropeway.co.jp/winter/info_detail.php?q=11628",
+      "summary": "一般日間山麓08:30–17、上行末16。12/30–1/3燈光17–21為預定，12/24營運原公告未能讀取，兩個最新報導稱雪上車取消至1/3；請出發前直接核對。氣象與雪況不保證。",
+      "base": {
+        "hours": "08:30–17:00",
+        "note": "通常山頂08:45–16:45，上行末16；氣象待查",
+        "status": "open"
+      },
+      "dates": {
+        "2026-12-30": {
+          "hours": "08:30–17:00／17:00–21:00 預定點燈",
+          "note": "上行末19:45、下行末20:30；最新報導雪上車取消至1/3，未能直接核實原公告；查即時運行",
+          "status": "special"
+        },
+        "2026-12-31": {
+          "hours": "08:30–17:00／17:00–21:00 預定點燈",
+          "note": "上行末19:45、下行末20:30；最新報導雪上車取消至1/3，未能直接核實原公告；查即時運行",
+          "status": "special"
+        },
+        "2027-01-01": {
+          "hours": "08:30–17:00／17:00–21:00 預定點燈",
+          "note": "上行末19:45、下行末20:30；最新報導雪上車取消至1/3，未能直接核實原公告；查即時運行",
+          "status": "special"
+        },
+        "2027-01-02": {
+          "hours": "08:30–17:00／17:00–21:00 預定點燈",
+          "note": "上行末19:45、下行末20:30；最新報導雪上車取消至1/3，未能直接核實原公告；查即時運行",
+          "status": "special"
+        },
+        "2027-01-03": {
+          "hours": "08:30–17:00／17:00–21:00 預定點燈",
+          "note": "上行末19:45、下行末20:30；最新報導雪上車取消至1/3，未能直接核實原公告；查即時運行",
+          "status": "special"
+        }
+      }
+    },
+    "sdj-ginzan-onsen": {
+      "url": "https://www.ginzanonsen.jp/blog/archives/524",
+      "summary": "12/19–3/7私家車日歸旅客大正浪漫館轉乘；前日17:00前預約，當日僅剩餘名額。去程末18:00，回程末19:30，預約回程優先約90分鐘後；住宿客依旅館安排。",
+      "base": {
+        "hours": "日歸接駁09:00–19:30",
+        "note": "去程末18:00／回程末19:30；前日17:00預約，現場僅剩餘名額",
+        "status": "special"
+      }
+    },
+    "sdj-yamadera": {
+      "url": "https://rissyakuji.jp/",
+      "summary": "立石寺及區域觀光一般冬期08:30–16，天候可提早關閉；2027跨年敲鐘與夜間參拜未有已核實年度公告。",
+      "base": {
+        "hours": "未能驗證",
+        "note": "一般冬季08:30–16:00，天候可能早閉；年度夜間時刻未確認",
+        "status": "unverified"
+      }
+    },
+    "sdj-asaichi": {
+      "url": "https://www.sendaiasaichi.pro/information/view/150",
+      "summary": "當年度商店街公告1/1–4休市，部分店例外；12/29–31開，12/31各店收攤時間不同，1/5復市。"
+    },
+
   // Okinawa: individual operator checks 2026-12-27.
 
   "okinawa-aeon-rycom": {
