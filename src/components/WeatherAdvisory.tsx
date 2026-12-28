@@ -1,0 +1,68 @@
+import { AlertTriangle } from 'lucide-react'
+
+const weatherSources = [
+  { label: '氣象廳 JMA 原文', url: 'https://www.jma.go.jp/jma/press/2612/28a/20261228.html' },
+  { label: '國土交通省 MLIT 原文', url: 'https://www.mlit.go.jp/report/press/mizukokudo06_hh_000369.html' },
+]
+
+const transportSources = [
+  { label: 'JR 北海道運行狀況', url: 'https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html' },
+  { label: '新千歲機場當日航班（CTS）', url: 'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/fis/' },
+  { label: '北陸新幹線運行狀況', url: 'https://trafficinfo.westjr.co.jp/h_shinkansen.html' },
+  { label: '小松機場香港航線（班表）', url: 'https://komatsuairport.jp/flight/hongkong.html' },
+  { label: '北海道中央巴士運休資訊', url: 'https://www.chuo-bus.co.jp/support/stop/?k=3&ope=list' },
+  { label: '北鐵機場巴士（班表）', url: 'https://www.hokutetsu.co.jp/airport-bus/' },
+]
+
+function SourceLinks({ links }: { links: typeof weatherSources }) {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-2">
+      {links.map(({ label, url }) => (
+        <li key={url}>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block py-1 text-sm font-semibold text-[var(--vermilion-deep)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function WeatherAdvisory() {
+  return (
+    <aside aria-labelledby="weather-advisory-title" className="border-b border-[var(--vermilion)] bg-[var(--vermilion-soft)]">
+      <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
+        <div className="flex items-start gap-2.5">
+          <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--vermilion-deep)]" />
+          <div className="min-w-0 flex-1">
+            <h2 id="weather-advisory-title" className="text-base font-bold text-[var(--vermilion-deep)]">
+              跨年天氣及交通提醒
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">
+              <time dateTime="2026-12-28">12/28（日本時間 JST）</time> 官方預報：12/31–1/1 低壓急速增強，全國可能出現惡劣天氣及海面大浪。
+              元旦起約一星期，北日本至西日本的日本海一側可能間歇大雪、積雪顯著增加。北海道、北陸等地旅客請預留充裕交通時間。
+            </p>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
+              本指南維持原有已公布時間；天氣預報並非停駛或取消公告。出發當日請向各交通營運商查核延誤、停駛或取消，切勿冒險。
+            </p>
+            <div className="mt-2"><SourceLinks links={weatherSources} /></div>
+            <details className="mt-2">
+              <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
+                北海道／北陸交通即時資訊及班表
+              </summary>
+              <p className="mb-2 text-xs leading-relaxed text-[var(--ink-soft)]">
+                當日運行狀況與固定航線、巴士班表不同；班表並非實時運行保證。
+              </p>
+              <SourceLinks links={transportSources} />
+            </details>
+          </div>
+        </div>
+      </div>
+    </aside>
+  )
+}

@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar'
 import { OpeningMatrix } from './components/OpeningMatrix'
 import { VenueDetailModal } from './components/VenueDetailModal'
 import { VenueRadar } from './components/VenueRadar'
+import { WeatherAdvisory } from './components/WeatherAdvisory'
 import {
   CITIES,
   CITY_MAP,
@@ -200,6 +201,8 @@ export function App() {
       />
 
       <main>
+        <WeatherAdvisory />
+
         <CityDepartureBar
           cities={CITIES}
           selectedCityId={selectedCityId}
