@@ -8,6 +8,7 @@ import { OpeningMatrix } from './components/OpeningMatrix'
 import { VenueDetailModal } from './components/VenueDetailModal'
 import { VenueRadar } from './components/VenueRadar'
 import { WeatherAdvisory } from './components/WeatherAdvisory'
+import { FukuokaDec29Advisory } from './components/FukuokaDec29Advisory'
 import {
   CITIES,
   CITY_MAP,
@@ -202,6 +203,7 @@ export function App() {
 
       <main>
         <WeatherAdvisory />
+        {selectedCityId === 'fukuoka' && <FukuokaDec29Advisory />}
 
         <CityDepartureBar
           cities={CITIES}

@@ -3,7 +3,43 @@ import type { CityId, DateKey, TransitAdvisory } from '../types/almanac'
 type Note = { text: string; sources: { label: string; url: string }[] }
 type Rule = { city: CityId; id: string; operator: string; route: string; from: DateKey; to: DateKey; ids?: string[]; note: Note }
 const source = (label: string, url: string) => ({ label, url })
+export const fukuokaDec29Rules: Rule[] = [
+  { city: 'fukuoka', id: 'fuk-dec29-snow', operator: '福岡管區氣象台', route: '1/1–3 降雪預報', from: '2027-01-01', to: '2027-01-03', note: {
+    text: '12/28 16:05（JST）福岡管區氣象台發布：1/1–3頃福岡縣可能間歇下雪，平地亦可能積雪及路面結冰。這是預報，不是停駛或取消公告；出發當日查核各交通營運商、留足時間。',
+    sources: [source('氣象台雪況解說（轉載）', 'https://www.imoc.co.jp/SmartPhone/a/fkjh.php?Area=c_hokuriku&Area2=7&Lang=Eng&Name=&No=1'), source('氣象廳福岡最新預報', 'https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&lang=jp'), source('JR九州運行資訊', 'https://www.jrkyushu.co.jp/top_info/area1.html'), source('福岡市地下鐵運行資訊', 'https://subway.city.fukuoka.lg.jp/status/'), source('西鐵運行／班表', 'https://jik.nishitetsu.jp/')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-jr-out', operator: 'JR九州', route: '年末出發混雜預報', from: '2026-12-29', to: '2026-12-30', note: {
+    text: 'JR九州預計12/29–30日間往熊本、佐賀、大分方向列車非常擠迫；宜提早預訂指定席或避開尖峰，並查核當日運行狀況。',
+    sources: [source('JR九州混雜預報日曆', 'https://www.jrkyushu.co.jp/common/inc/news/newtopics/__icsFiles/afieldfile/2026/12/04/20261127_1204_Crowd_Forecast_Calendar.pdf'), source('JR九州運行資訊', 'https://www.jrkyushu.co.jp/top_info/area1.html')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-jr-return', operator: 'JR九州', route: '年始回程混雜預報', from: '2027-01-02', to: '2027-01-03', note: {
+    text: 'JR九州預計1/2–3日間往博多、小倉方向回程列車非常擠迫，宜提早預訂指定席或避開尖峰；此為預測，非取消列車公告。',
+    sources: [source('JR九州混雜預報日曆', 'https://www.jrkyushu.co.jp/common/inc/news/newtopics/__icsFiles/afieldfile/2026/12/04/20261127_1204_Crowd_Forecast_Calendar.pdf'), source('JR九州運行資訊', 'https://www.jrkyushu.co.jp/top_info/area1.html')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-airport', operator: '福岡機場', route: '年末年始機場人潮', from: '2026-12-29', to: '2027-01-05', note: {
+    text: '福岡機場12/17公告：年末年始預計停車場、辦理登機和安檢處擠迫；盡量乘公共交通、提早出門，公共交通亦可能延誤。',
+    sources: [source('福岡機場繁忙期公告', 'https://www.fukuoka-airport.jp/information/winterairportuse2026.html'), source('福岡機場當日航班', 'https://www.fukuoka-airport.jp/flight/')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-battery', operator: '福岡機場', route: '部分航空公司充電寶規則', from: '2027-01-01', to: '2027-01-05', note: {
+    text: '1/1起部分航空公司僅允許額定容量100Wh或以下的流動電源隨身登機；不是所有航空公司統一的新規定，請核對所乘航空公司的限制。',
+    sources: [source('福岡機場繁忙期公告及電池規則', 'https://www.fukuoka-airport.jp/information/winterairportuse2026.html')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-castle-evening', operator: '舞鶴公園', route: '福岡城天守台展望台', from: '2026-12-29', to: '2027-01-05', ids: ['fuk-maizuru-castle'], note: {
+    text: '福岡城天守台展望台12/29重開，但至1/11因teamLab付費夜展約17:00–23:00限制天守台入場；不是全公園全天封閉。',
+    sources: [source('舞鶴公園展望台重開公告', 'https://www.midorimachi.jp/maiduru/news/detail/1106')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-maizuru-facilities', operator: '舞鶴公園', route: '年末年始場地及設施', from: '2026-12-29', to: '2027-01-03', ids: ['fuk-maizuru-castle'], note: {
+    text: '舞鶴公園12/29–1/3戶外園區可進入，體育等各項設施不開放；天守台再另按夜展限制。',
+    sources: [source('舞鶴公園假期公告', 'https://www.midorimachi.jp/maiduru/news/detail/1108')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec29-ferry', operator: '福岡市營渡船', route: '志賀島、能古島等運航資訊', from: '2026-12-29', to: '2027-01-05', ids: ['fuk-shikaumi-shrine','fuk-nokonoshima-island'], note: {
+    text: '福岡市12/16公告：通常的「九州のりものinfo」運航資訊網站因安全問題暫停服務；恢復前按市政府公告使用官方Instagram或旅客候船所查詢。資訊網站停用不等於渡船停航，原年末年始班表仍需按當日實況核對。',
+    sources: [source('福岡市營渡船公告及替代查詢方式', 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html')],
+  }},
+]
+
 const rules: Rule[] = [
+  ...fukuokaDec29Rules,
   // Oita individual holiday scopes
     {
       "city": "oita",
@@ -2974,7 +3010,7 @@ const rules: Rule[] = [
     sources: [source('昭和巴士假期公告', 'https://www.showa-bus.jp/2026/12/17/newyear_202526/'), source('西の浦線普通班時刻表', 'https://www.showa-bus.jp/wp-content/uploads/2026/12/3_16_nishinoura_newyearholidayseason2_20261230.pdf')],
   }},
   { city: 'fukuoka', id: 'fuk-maizuru-reopening', operator: '舞鶴公園', route: '城跡展望台・停車場', from: '2026-12-29', to: '2026-12-29', ids: ['fuk-maizuru-castle'], note: {
-    text: '福岡城天守台展望台12/29重開；當日1–4號停車場約13:00前停用，鴻臚館跡展示館裝修至2027年3月下旬休館。夜展另計。',
+    text: '福岡城天守台展望台12/29重開；當日1–4號停車場約13:00前停用（或因檢查延長），上午多用途／無障礙洗手間不開放，鴻臚館跡展示館裝修至2027年3月下旬休館。夜展另計。',
     sources: [source('舞鶴公園管理公告', 'https://www.midorimachi.jp/park/info.php?code=302001'), source('探訪館利用案內', 'https://fukuokajyo.com/facility/mukashi-tanboukan/')],
   }},
   { city: 'fukuoka', id: 'fuk-mojiko-retro-line', operator: '門司港觀光列車', route: '潮風號', from: '2026-12-29', to: '2027-01-05', ids: ['mojiko-retro','fuk-mojiko-kaikyo-plaza'], note: {
