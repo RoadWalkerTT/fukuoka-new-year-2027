@@ -11,6 +11,7 @@ export function FukuokaDec29Advisory() {
           <time dateTime="2026-12-29">12/29（日本時間 JST）</time> 更新：1/1–3平地也可能積雪；JR往外地及回程列車預計擠迫，機場宜提早到達。
           福岡城展望台已公布重開但夜間入場受限；市營渡船運航資訊網站暫停服務（不等於停航）。
         </p>
+        <a href="#fukuoka-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看福岡跨年倒數 9 個活動 ↓</a>
         <details className="mt-2">
           <summary className="cursor-pointer py-2 text-sm font-bold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
             福岡：最新官方公告、日期及運行資訊

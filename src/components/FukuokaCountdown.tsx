@@ -1,0 +1,68 @@
+import { CalendarDays, Clock, ExternalLink, MapPin, Sparkles } from 'lucide-react'
+import { FUKUOKA_COUNTDOWN_EVENTS } from '../data/fukuokaCountdown'
+import { FUKUOKA_SUBWAY_NYE } from '../data/fukuokaHolidayTransit'
+import type { DateKey } from '../types/almanac'
+
+type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void }
+
+export function FukuokaCountdown({ selectedDate, onSelectDate }: Props) {
+  const events = FUKUOKA_COUNTDOWN_EVENTS.filter(event => event.activeDates.includes(selectedDate))
+  return (
+    <section id="fukuoka-countdown" aria-labelledby="fukuoka-countdown-title" className="scroll-mt-24 border-y border-[var(--night-rule)] bg-[var(--night)] text-[var(--paper-card)] py-8 sm:py-12">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <Sparkles aria-hidden="true" className="h-5 w-5 self-center text-[#e6c786]" />
+          <h2 id="fukuoka-countdown-title" className="font-editorial text-[25px] font-extrabold sm:text-[34px]">福岡跨年倒數 2026 → 2027</h2>
+          <span className="text-xs text-[#e6c786]">12/29 核對 · 全部日本時間 JST</span>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.86)]">
+          9 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。
+        </p>
+        <div className="mt-3 flex gap-2">
+          {(['2026-12-31','2027-01-01'] as const).map(date => (
+            <button type="button" key={date} aria-pressed={selectedDate === date} onClick={() => onSelectDate(date)}
+              className={`min-h-11 cursor-pointer rounded-sm border px-3 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 ${selectedDate === date ? 'border-[#e6c786] bg-[#e6c786] text-[var(--night)]' : 'border-[var(--night-rule)] bg-[var(--night-card)] text-white'}`}>
+              {date === '2026-12-31' ? '12/31 跨年夜' : '1/1 元旦凌晨'}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 rounded-sm border border-[rgba(230,199,134,0.5)] bg-[var(--night-card)] p-4 text-sm leading-relaxed">
+          <h3 className="font-bold text-[#e6c786]">跨年返程與天氣</h3>
+          <p className="mt-1">福岡市地鐵1/1凌晨0–2時段加開30班，並非通宵；各站方向末班不同。西鐵僅指定天神大牟田線／太宰府線區間終夜運行，部分班次需轉車。JR筑肥線／西鐵貝塚線不加班。請先核對末班，住宿較遠可預先安排返程。1/1–3福岡平地可能積雪、道路結冰；戶外活動須注意天候，預報不等同停駛公告。</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={FUKUOKA_SUBWAY_NYE.url} target="_blank" rel="noopener noreferrer">地鐵跨年公告</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={FUKUOKA_SUBWAY_NYE.timetable} target="_blank" rel="noopener noreferrer">地鐵完整末班車表</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.nishitetsu.jp/train/newyear_train2/" target="_blank" rel="noopener noreferrer">西鐵終夜班表</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&lang=jp" target="_blank" rel="noopener noreferrer">福岡天氣預報</a>
+          </div>
+        </div>
+        {events.length === 0 ? (
+          <p className="mt-5 rounded-sm border border-[var(--night-rule)] p-4 text-sm">目前所選日期不屬跨年夜檔期。請選上方 12/31 或 1/1，查看 9 個跨年活動。</p>
+        ) : (
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {events.map(event => (
+              <article key={event.id} data-countdown-event={event.id} className="flex min-w-0 flex-col rounded-sm border border-[var(--night-rule)] bg-[var(--night-card)] p-4">
+                <span className="self-start rounded-sm border border-[#e6c786]/50 px-2 py-1 text-xs font-bold text-[#e6c786]">{event.accessLabel}</span>
+                <h3 className="font-editorial mt-3 text-xl font-bold text-white">{event.title}</h3>
+                <p className="mt-1 text-xs text-[rgba(246,242,234,0.72)]">{event.jpTitle}</p>
+                <dl className="mt-3 space-y-2 text-sm">
+                  <div className="flex items-start gap-2"><CalendarDays aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c786]" /><dt className="sr-only">日期</dt><dd>{event.period}</dd></div>
+                  <div className="flex items-start gap-2"><Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c786]" /><dt className="sr-only">時間</dt><dd className="font-semibold">{event.timeText} JST</dd></div>
+                  <div className="flex items-start gap-2"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#e6c786]" /><dt className="sr-only">地點</dt><dd>{event.location}</dd></div>
+                </dl>
+                <p className="mt-3 rounded-sm bg-[rgba(230,199,134,0.12)] p-3 text-sm font-semibold leading-relaxed text-[#e6c786]">{event.admission}</p>
+                <p className="mt-3 text-sm leading-relaxed">{event.summary}</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed">{event.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+                <p className="mt-3 text-xs leading-relaxed text-[#f0c597]">返程／注意：{event.tip}</p>
+                <div className="mt-auto pt-4">
+                  <a href={event.officialUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-2 focus-visible:outline-2">官方活動公告 <ExternalLink aria-hidden="true" className="h-4 w-4" /></a>
+                  {event.extraSources?.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block min-h-8 text-xs text-[#e6c786] underline focus-visible:outline-2">{label}</a>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

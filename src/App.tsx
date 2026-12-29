@@ -9,6 +9,7 @@ import { VenueDetailModal } from './components/VenueDetailModal'
 import { VenueRadar } from './components/VenueRadar'
 import { WeatherAdvisory } from './components/WeatherAdvisory'
 import { FukuokaDec29Advisory } from './components/FukuokaDec29Advisory'
+import { FukuokaCountdown } from './components/FukuokaCountdown'
 import {
   CITIES,
   CITY_MAP,
@@ -237,6 +238,8 @@ export function App() {
           onSelectDate={setSelectedDate}
           onSelectVenue={setActiveVenue}
         />
+
+        {selectedCityId === 'fukuoka' && <FukuokaCountdown selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
 
         <EventsNightBand
           city={currentCity}

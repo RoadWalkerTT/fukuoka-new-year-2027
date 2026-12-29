@@ -24,8 +24,10 @@ export function EventsNightBand({ city, selectedDate, selectedDay }: EventsNight
     setEventCat('全部活動')
   }, [city.id])
 
-  const availableCats = Array.from(new Set(city.events.map((e) => e.category)))
-  const visibleEvents = city.events.filter(
+  // 福岡跨年活動由專題獨立顯示，避免重複卡片。
+  const generalEvents = city.id === 'fukuoka' ? city.events.filter(ev => ev.category !== '跨年倒數') : city.events
+  const availableCats = Array.from(new Set(generalEvents.map((e) => e.category)))
+  const visibleEvents = generalEvents.filter(
     (ev) => eventCat === '全部活動' || ev.category === eventCat,
   )
   const spread = city.featureSpread

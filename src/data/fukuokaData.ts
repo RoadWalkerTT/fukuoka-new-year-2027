@@ -1,3 +1,4 @@
+import { FUKUOKA_COUNTDOWN_EVENTS } from './fukuokaCountdown'
 import { DAZAIFU_BUS_NEW_YEAR, FUKUOKA_SUBWAY_NYE, FUKUOKA_SHRINE_BUS, FUKUOKA_CITY_FERRY } from './fukuokaHolidayTransit'
 export type DateKey =
   | '2026-12-29'
@@ -918,26 +919,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     activeDates: ['2027-01-03'],
     officialUrl: 'https://www.hakozakigu.or.jp/',
   },
-  {
-    id: 'countdown-parties',
-    title: '中洲・博多跨年倒數與飯店新春儀式',
-    jpTitle: 'CANVAS COUNTDOWN 2026-27 & 新春催事',
-    period: '2026/12/31 – 2027/01/02',
-    area: '天神・中洲',
-    category: '跨年倒數',
-    timeText: '12/31 晚間至 00:30 / 1/1–1/2 日間',
-    location: 'The Royal Park Canvas 福岡中洲 / Hotel New Otani 博多',
-    summary:
-      '福岡無戶外超大型封街煙火，在地人與旅人多以質感飯店音樂倒數派對、傳統搗麻糬儀式、新春落語與獅子舞迎新，結束後直接步行前往櫛田神社初詣。',
-    highlights: [
-      'Royal Park Canvas 福岡中洲：CANVAS COUNTDOWN PARTY 2026-27 by OTOJIRO（現場演奏與 DJ）',
-      'Hotel New Otani 博多：12/31 搗麻糬與倒數儀式、1/1 新春落語、1/2 新春舞台演出',
-      '博多運河城與主要百貨於初売り首日安排獅子舞與和太鼓賀歲演出',
-    ],
-    tip: '中洲與天神屋台（路邊攤）屬個人經營，12/31 至 1/3 多數不定休或縮短營業，務必事前查看目標店家 Instagram 公告，勿盲目跑空。',
-    activeDates: ['2026-12-31', '2027-01-01', '2027-01-02'],
-    officialUrl: 'https://www.royalparkhotels.co.jp/canvas/fukuokanakasu/',
-  },
+  ...FUKUOKA_COUNTDOWN_EVENTS,
   {
     id: 'momochi-winter',
     title: '福岡塔「祝 2027」新年點燈、百道濱滑冰場與 E・ZO 冬季燈海',
@@ -945,7 +927,7 @@ export const NEW_YEAR_EVENTS: NewYearEvent[] = [
     period: '2026/12/29 – 2027/01/05',
     area: '百道濱・海灣',
     category: '冬季體驗',
-    timeText: '展望室 09:30–22:00（最遲 21:30 入場）；外牆點燈 1/1 00:00–00:30，及 1/1–1/11 每晚 17:00–23:00（日本時間）',
+    timeText: '展望室 09:30–22:00（最遲 21:30 入場）；外牆點燈 1/1–1/11 每晚 17:00–23:00（日本時間）；午夜點燈見跨年專題',
     location: '福岡塔南側廣場 / BOSS E・ZO FUKUOKA 周邊',
     summary:
       '百道濱海灣區為元旦重要觀光娛樂聚落。福岡塔 2027 年官方公告不舉辦早朝初日出營業，維持 09:30–22:00 正常開館並於 1/1–1/11 點亮「祝 2027」新年點燈；BOSS E・ZO 4F–RF 於 1/1 營業 10:00–18:00 並舉辦新春鐵道樂園。',
