@@ -64,9 +64,10 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
               ['沖繩天氣','https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=471010&lang=jp'],
             ].map(([label,url]) => <a key={url} className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
           </div></> : isOsaka ? <>
-          <p className="mt-1">大阪Metro及南海不通宵。JR只在大阪環狀線及夢咲線（櫻島–西九條）約至03:00加班；JR難波屬大和路線，不在加班範圍。近鐵大阪難波–近鐵奈良約20–30分鐘、京阪指定路線終夜運行，其他路線另查。冬季風浪、寒潮可能影響戶外活動，預報不是停駛公告。</p>
+          <p className="mt-1">大阪Metro及南海不通宵。JR只在大阪環狀線及夢咲線（櫻島–西九條）約至03:00加班；JR難波屬大和路線，不在加班範圍。近鐵大阪難波–近鐵奈良約20–30分鐘、京阪指定路線終夜運行，其他路線另查。冬季風浪、寒潮可能影響戶外活動，預報不是停駛公告。JR西日本12/30預告1/1關西北部、北陸方向部分路線及特急可能延誤或停駛，12/31 16:30 JST預計再公布；未宣布大阪環狀線或夢咲線跨年加班取消。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf" target="_blank" rel="noopener noreferrer">JR跨年加班公告</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://global.trafficinfo.westjr.co.jp/en/kansai/" target="_blank" rel="noopener noreferrer">JR西日本關西運行資訊</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php" target="_blank" rel="noopener noreferrer">大阪Metro班表</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html" target="_blank" rel="noopener noreferrer">近鐵班表</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.keihan.co.jp/traffic/news/2026/detail/geishun.html" target="_blank" rel="noopener noreferrer">京阪班表</a>

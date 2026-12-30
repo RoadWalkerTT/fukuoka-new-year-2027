@@ -54,6 +54,18 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'osaka', id: 'osa-dec30-glico', operator: '江崎固力果', route: '道頓堀招牌更新工程', from: '2026-12-29', to: '2027-01-05', ids: ['osa-shinsaibashi-suji','osa-dotonbori-donki'], note: {
+    text: '第六代固力果跑跑人招牌11/30結束展出，12月起更換工程；現場為SATO藝術工事幕及白色剪影，並非原本跑跑人亮燈，第七代預計2027年春亮相。',
+    sources: [source('固力果招牌更新公告', 'https://www.glico.com/jp/newscenter/pressrelease/47938/'), source('藝術工事幕官方說明', 'https://www.glico.com/jp/company/corporatebranding/heralbony/')],
+  }},
+  { city: 'osaka', id: 'osa-dec30-sunrise', operator: '梅田藍天大廈・HARUKAS 300', route: '元旦日出專票與一般營業區分', from: '2026-12-30', to: '2027-01-01', ids: ['osa-umeda-sky','osa-abeno-harukas'], note: {
+    text: '梅田06:00–08:00限250人專票已售罄，一般入場09:30不變；HARUKAS 300另有06:00–08:30專票，預售至12/31 18:00 JST或先售罄，餘位未確認；一般08:30不變。',
+    sources: [source('梅田日出專票售罄', 'https://www.skybldg.co.jp/new/2494.html'), source('HARUKAS 300日出活動公告', 'https://files.microcms-assets.io/assets/b5bb8ced8fa1487390ad071605410061/09bcb00d70cd498e88607f1aaaa71212/20261127re.pdf#page=2')],
+  }},
+  { city: 'osaka', id: 'osa-dec30-jr-west-wind', operator: 'JR西日本', route: '關西北部大雪可能延誤或停駛', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/30 16:40 JST JR西日本公告：1/1關西北部、北陸方向部分路線及特急有大雪造成延誤或停駛風險，下一次公告預計12/31 16:30 JST。未宣布大阪環狀線或夢咲線跨年加班取消，仍須查實際運行，勿把區域風險當成全關西停駛。',
+    sources: [source('JR西日本關西運行資訊', 'https://global.trafficinfo.westjr.co.jp/en/kansai/')],
+  }},
   { city: 'kagoshima', id: 'koj-dec30-marix', operator: 'Marix Line・鹿兒島市櫻島渡輪', route: '12/30鹿兒島新港至那霸改道（與櫻島渡輪無關）', from: '2026-12-30', to: '2026-12-31', note: {
     text: '12/30 18:00鹿兒島新港出發的Marix Line船班因風浪改道鹿兒島→名瀨（條件式靠港）→那霸，預計12/31 15:00抵那霸；不停徳之島、沖永良部島、與論島、本部港。僅此船班公告，非其他日期或航線全線取消。鹿兒島市櫻島渡輪為另一營運者及航線，原年末年始班表不變、非通宵；實際班次與海況仍須另查。',
     sources: [source('Marix Line 12/30改道公告', 'https://marixline.com/service/downstream20261230/'), source('櫻島渡輪官方假日班表', 'https://www.city.kagoshima.lg.jp/sakurajima-ferry/unko_jokyo/2025nenmatunenshidaiya.html')],

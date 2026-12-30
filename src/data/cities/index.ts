@@ -9074,7 +9074,7 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
   },
   "osa-abeno-harukas": {
     "url": "https://abenoharukas.d-kintetsu.co.jp/business-hours/",
-    "summary": "近鐵本店食品12/29 09:30–20、12/30 09:15–20、12/31 09:15–19、1–11F 10–18；1/1百貨休、1/2 09:30–19。展望台一般09–22、元旦另售初日出專票，元旦一般入場特殊時間本次未確認，勿預設08:30。",
+    "summary": "近鐵本店食品12/29 09:30–20、12/30 09:15–20、12/31 09:15–19、1–11F 10–18；1/1百貨休、1/2 09:30–19。展望台一般09–22、1/1一般08:30–22:00（末入21:30）；初日出06:00–08:30為另售專票，12/31 18:00 JST預售截止或先售罄，餘票未確認。",
     "base": {
       "hours": "百貨10:00–20:00／展望台通常09:00–22:00",
       "status": "open",
@@ -9097,9 +9097,9 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
         "note": "地階09:15–19:00；展望台通常09–22"
       },
       "2027-01-01": {
-        "hours": "百貨休／展望台初日出專票",
+        "hours": "百貨休／展望台一般08:30–22:00",
         "status": "special",
-        "note": "一般展望台開門特別時刻未確認，按票面；一般時刻09–22"
+        "note": "06:00–08:30早朝專票；12/31 18:00 JST截止或先售罄，餘票未確認；一般08:30開"
       },
       "2027-01-02": {
         "hours": "百貨09:30–19:00",
@@ -9374,11 +9374,11 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
   },
   "osa-shinsaibashi-suji": {
     "url": "https://www.shinsaibashi.or.jp/",
-    "summary": "商店街各店獨立營業；沒有全街統一2026–27時刻。"
+    "summary": "商店街各店獨立營業；沒有全街統一2026–27時刻。南行至道頓堀固力果原第六代跑跑人招牌11/30結束展出，現為SATO藝術工事幕及白色剪影，第七代預計2027年春亮相。"
   },
   "osa-dotonbori-donki": {
     "url": "https://www.donki-global.com/zhtw/store/shop_detail.php?shop_id=110",
-    "summary": "道頓堀店官方一般24小時；未確認假期特別時刻。摩天輪及街區不同，請查看當日運行。"
+    "summary": "道頓堀店官方一般24小時；未確認假期特別時刻。摩天輪及街區不同，請查看當日運行。固力果原第六代招牌11/30結束展出，現為SATO藝術工事幕及白色剪影，第七代預計2027年春亮相。"
   },
   "osa-kuromon-market": {
     "url": "https://kuromon.com/zh/mitoya/",

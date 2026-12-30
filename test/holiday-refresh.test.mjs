@@ -807,3 +807,12 @@ test('Kagoshima Dec30 Marix rerouting is distinct from Sakurajima ferry',()=>{
   assert.ok(extraHolidayNotes('kagoshima','2026-12-31',['any']).some(x=>x.text.includes('Marix Line船班')))
   assert.ok(!extraHolidayNotes('kagoshima','2027-01-01',['any']).some(x=>x.text.includes('Marix Line船班')))
 })
+
+test('Osaka sold-out Umeda ticket, distinct Harukas general admission, Glico renovation and JR risks',()=>{
+  const ume=venue('osaka','osa-umeda-sky'),har=venue('osaka','osa-abeno-harukas')
+  assert.match(ume.schedule['2027-01-01'].note,/已售罄.*09:30/)
+  assert.match(har.schedule['2027-01-01'].hours,/08:30–22:00/)
+  assert.match(har.schedule['2027-01-01'].note,/18:00 JST截止或先售罄，餘票未確認/)
+  for(const id of ['osa-shinsaibashi-suji','osa-dotonbori-donki'])assert.match(venue('osaka',id).verificationNote,/11\/30結束展出.*SATO藝術工事幕.*白色剪影/)
+  assert.match(CITY_MAP.osaka.transitAdvisories.find(x=>x.id==='osa-dec30-jr-west-wind').details,/未宣布大阪環狀線或夢咲線跨年加班取消/)
+})
