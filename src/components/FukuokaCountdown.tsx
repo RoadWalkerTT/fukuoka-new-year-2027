@@ -37,11 +37,12 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
         <div className="mt-4 rounded-sm border border-[rgba(230,199,134,0.5)] bg-[var(--night-card)] p-4 text-sm leading-relaxed">
           <h3 className="font-bold text-[#e6c786]">跨年返程與天氣</h3>
           {isTokyo ? <>
-          <p className="mt-1">東京Metro及都營地鐵不通宵，JR只有6線指定路段加班。台場原定臨海線東京Teleport→大崎末班01:54（02:06抵），往新木場末班12/31 23:59；02:22不是出發或轉乘班次。百合海鷗線台場→新橋末班01:14；反向新橋00:30僅至有明，不到豐洲。均非通宵，12/30核對兩營運方未見臨時班次取消新公告；活動取消不代表臨時班次自動取消，也不保證照常，須核對最新營運方公告。羽田及成田轉機、安檢與停車場預計繁忙。東京塔12/31展望台23:00閉，1/1 00:30熄燈、04:00預定再亮；沒有年份燈號或午夜倒數。</p>
+          <p className="mt-1">東京Metro及都營地鐵不通宵，JR只有6線指定路段加班。台場原定臨海線東京Teleport→大崎末班01:54（02:06抵），往新木場末班12/31 23:59；02:22不是出發或轉乘班次。百合海鷗線台場→新橋末班01:14；反向新橋00:30僅至有明，不到豐洲。均非通宵，12/30核對兩營運方未見臨時班次取消新公告；活動取消不代表臨時班次自動取消，也不保證照常，須核對最新營運方公告。台場海濱公園先前公布交通管制，目前未確認解除，不要為已取消活動前往。羽田及成田轉機、安檢與停車場預計繁忙。東京塔12/31展望台23:00閉，1/1 00:30熄燈、04:00預定再亮；沒有年份燈號或午夜倒數。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {[
               ['JR指定加班','https://media.jreast.co.jp/articles/5331'],
               ['東京Metro假日班表','https://www.tokyometro.jp/info/225701.html'],
+              ['台場公園先前管制','https://www.tptc.co.jp/park/01_02/news/detail/2522'],
               ['臨海線官方班表','https://www.twr.co.jp/Portals/0/resources/info/2026/20261211_information.pdf'],
               ['百合海鷗線官方班表','https://www.yurikamome.co.jp/company/news/8491fdde80dbe08ed719124412046cab.pdf'],
               ['羽田繁忙公告','https://tokyo-haneda.com/zh-CHT/information/2026/detail_00080.html'],
