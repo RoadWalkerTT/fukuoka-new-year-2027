@@ -1,3 +1,4 @@
+import { OKINAWA_COUNTDOWN_EVENTS } from '../okinawaCountdown'
 import { OSAKA_COUNTDOWN_EVENTS } from '../osakaCountdown'
 import { OSAKA_NYE_TRANSIT, TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
@@ -1296,6 +1297,7 @@ export const OKINAWA_CITY: CityConfig = {
     },
   ],
   events: [
+    ...OKINAWA_COUNTDOWN_EVENTS,
     {
       id: 'okinawa-ev-whale',
       title: '沖繩冬季賞鯨季開跑＆美國村冬季點燈',
@@ -1306,8 +1308,8 @@ export const OKINAWA_CITY: CityConfig = {
       timeText: '賞鯨上午／下午船班；美國村日落至 24:00',
       location: '那霸港出發座間味海域 / 北谷美國村',
       summary: '每年 12 月底座頭鯨洄游至沖繩慶良間海域繁殖，跨年即可搭乘半日賞鯨船近距離目擊鯨魚躍水；晚間漫步北谷美國村海濱聖誕跨年燈海。',
-      highlights: ['元旦期間多家船公司照常出航', '北谷美國村跨年氣氛濃厚且餐廳選擇極多', '暖冬體感舒適免穿厚重雪衣'],
-      tip: '冬季東北季風海浪較大，賞鯨務必事前服用暈船藥並預訂防風外套。',
+      highlights: ['元旦船班仍受海況影響，須查各船公司當日公告', '北谷美國村跨年氣氛濃厚且餐廳選擇極多', '暖冬體感舒適免穿厚重雪衣'],
+      tip: '冬季東北季風海浪較大；先核對當日船況及準備防風外套。',
       activeDates: ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'],
       officialUrl: 'https://www.okinawastory.jp/',
     },

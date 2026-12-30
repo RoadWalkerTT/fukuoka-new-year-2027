@@ -205,6 +205,15 @@ export function App() {
       <main>
         <WeatherAdvisory />
         {selectedCityId === 'fukuoka' && <FukuokaDec29Advisory />}
+        {selectedCityId === 'okinawa' && (
+          <aside aria-labelledby="okinawa-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
+            <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
+              <h2 id="okinawa-dec30-title" className="text-base font-bold text-[var(--ink)]">沖繩最新跨年活動及船況提醒</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">12/30 座間味高速船第2班欠航；普通渡輪與首班正常。12/31船況須再查官方。北谷23:50雷射並非煙火；12/31與1/1 20:00另有煙火。</p>
+              <a href="#okinawa-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看沖繩跨年倒數 7 個活動 ↓</a>
+            </div>
+          </aside>
+        )}
         {selectedCityId === 'osaka' && (
           <aside aria-labelledby="osaka-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
             <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
@@ -248,7 +257,7 @@ export function App() {
           onSelectVenue={setActiveVenue}
         />
 
-        {(selectedCityId === 'fukuoka' || selectedCityId === 'osaka') && <FukuokaCountdown city={selectedCityId} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
+        {(selectedCityId === 'fukuoka' || selectedCityId === 'osaka' || selectedCityId === 'okinawa') && <FukuokaCountdown city={selectedCityId} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
 
         <EventsNightBand
           city={currentCity}

@@ -25,7 +25,7 @@ export function EventsNightBand({ city, selectedDate, selectedDay }: EventsNight
   }, [city.id])
 
   // 福岡與大阪跨年活動由專題獨立顯示，避免重複卡片。
-  const generalEvents = (city.id === 'fukuoka' || city.id === 'osaka') ? city.events.filter(ev => ev.category !== '跨年倒數') : city.events
+  const generalEvents = (city.id === 'fukuoka' || city.id === 'osaka' || city.id === 'okinawa') ? city.events.filter(ev => ev.category !== '跨年倒數') : city.events
   const availableCats = Array.from(new Set(generalEvents.map((e) => e.category)))
   const visibleEvents = generalEvents.filter(
     (ev) => eventCat === '全部活動' || ev.category === eventCat,

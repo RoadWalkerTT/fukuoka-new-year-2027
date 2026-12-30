@@ -1,15 +1,17 @@
 import { CalendarDays, Clock, ExternalLink, MapPin, Sparkles } from 'lucide-react'
+import { OKINAWA_COUNTDOWN_EVENTS } from '../data/okinawaCountdown'
 import { OSAKA_COUNTDOWN_EVENTS } from '../data/osakaCountdown'
 import { FUKUOKA_COUNTDOWN_EVENTS } from '../data/fukuokaCountdown'
 import { FUKUOKA_SUBWAY_NYE } from '../data/fukuokaHolidayTransit'
 import type { DateKey } from '../types/almanac'
 
-type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void; city?: 'fukuoka' | 'osaka' }
+type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void; city?: 'fukuoka' | 'osaka' | 'okinawa' }
 
 export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' }: Props) {
   const isOsaka = city === 'osaka'
-  const cityName = isOsaka ? '大阪' : '福岡'
-  const allEvents = isOsaka ? OSAKA_COUNTDOWN_EVENTS : FUKUOKA_COUNTDOWN_EVENTS
+  const isOkinawa = city === 'okinawa'
+  const cityName = isOkinawa ? '沖繩' : isOsaka ? '大阪' : '福岡'
+  const allEvents = isOkinawa ? OKINAWA_COUNTDOWN_EVENTS : isOsaka ? OSAKA_COUNTDOWN_EVENTS : FUKUOKA_COUNTDOWN_EVENTS
   const events = allEvents.filter(event => event.activeDates.includes(selectedDate))
   return (
     <section id={`${city}-countdown`} aria-labelledby={`${city}-countdown-title`} className="scroll-mt-24 border-y border-[var(--night-rule)] bg-[var(--night)] text-[var(--paper-card)] py-8 sm:py-12">
@@ -20,7 +22,7 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
           <span className="text-xs text-[#e6c786]">12/30 核對 · 全部日本時間 JST</span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.86)]">
-          {isOsaka ? '3 個已公布活動，分清免費廣場、專用門票及預約遊船。各有不同時段，跨年倒數只舉辦一次；USJ 持適用票可留園至元旦21:00。票務餘位及實際舉辦仍須出發前確認。' : '10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。'}
+          {isOkinawa ? '7 個已公布跨年活動，分清那霸室內、名護煙火、北谷雷射與20:00煙火及和平紀念儀式；1/1晚僅北谷另有20:00煙火。餘位及實際舉辦須確認。' : isOsaka ? '3 個已公布活動，分清免費廣場、專用門票及預約遊船。各有不同時段，跨年倒數只舉辦一次；USJ 持適用票可留園至元旦21:00。票務餘位及實際舉辦仍須出發前確認。' : '10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。'}
         </p>
         <div className="mt-3 flex gap-2">
           {(['2026-12-31','2027-01-01'] as const).map(date => (
@@ -32,7 +34,18 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
         </div>
         <div className="mt-4 rounded-sm border border-[rgba(230,199,134,0.5)] bg-[var(--night-card)] p-4 text-sm leading-relaxed">
           <h3 className="font-bold text-[#e6c786]">跨年返程與天氣</h3>
-          {isOsaka ? <>
+          {isOkinawa ? <>
+          <p className="mt-1">12/30 座間味 Queen Zamami 高速船第2班因海況欠航，首班與 Ferry Zamami 3 按公告正常。另12/30渡嘉敷高速船時刻表四班均標示欠航，官方頁首文字有矛盾；一般渡輪表未標欠航，請以營運方當日確認。以上非12/31欠航公告，離島船班與戶外活動須每天確認。單軌12/31–1/3假日增班，僅1/1 00:00那霸機場往牧志一班，並非通宵；那霸機場停車場12/27–1/3預計繁忙。沖繩巴士12/31–1/2祝日班次、1/3星期日班次。</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            {[
+              ['座間味當日船況','https://www.vill.zamami.okinawa.jp/'],
+              ['渡嘉敷當日船況','https://www.vill.tokashiki.okinawa.jp/index.html'],
+              ['單軌跨年班次','https://www.yui-rail.co.jp/announce/13007/'],
+              ['沖繩巴士','https://okinawabus.com/wp/ma_news/16316/'],
+              ['那霸機場停車','https://www.naha-airport.co.jp/news/23251/'],
+              ['沖繩天氣','https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=471010&lang=jp'],
+            ].map(([label,url]) => <a key={url} className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </div></> : isOsaka ? <>
           <p className="mt-1">大阪Metro及南海不通宵。JR只在大阪環狀線及夢咲線（櫻島–西九條）約至03:00加班；JR難波屬大和路線，不在加班範圍。近鐵大阪難波–近鐵奈良約20–30分鐘、京阪指定路線終夜運行，其他路線另查。冬季風浪、寒潮可能影響戶外活動，預報不是停駛公告。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf" target="_blank" rel="noopener noreferrer">JR跨年加班公告</a>

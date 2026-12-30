@@ -722,3 +722,17 @@ test('Osaka countdown keeps three dated event cards and preserves all venue data
  assert.match(boat.tip,/Metro不通宵/)
  assert.match(c.transitAdvisories.find(e=>e.id==='osaka-tr-1').details,/JR難波是大和路線/)
 })
+
+test('Okinawa countdown has seven official dated entries, preserves 52 venues and other cities', () => {
+ const c=CITY_MAP.okinawa
+ const events=c.events.filter(e=>e.category==='跨年倒數')
+ assert.equal(c.venues.length,52)
+ assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+ assert.equal(events.length,7)
+ assert.equal(new Set(events.map(e=>e.id)).size,7)
+ for(const e of events){assert.deepEqual(e.activeDates,['2026-12-31','2027-01-01']);assert.match(e.officialUrl,/^https:\/\//);assert.ok(e.admission)}
+ assert.match(events.find(e=>e.id==='oka-countdown-kanucha').admission,/¥3,000.*¥4,000.*21:00/)
+ assert.match(events.find(e=>e.id==='oka-countdown-chatan').summary,/雷射倒數，不是午夜煙火/)
+ assert.match(events.find(e=>e.id==='oka-countdown-loisir').admission,/20歲以上/)
+ assert.match(events.find(e=>e.id==='oka-countdown-pacific').timeText,/結束時間未公告/)
+})
