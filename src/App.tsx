@@ -208,9 +208,10 @@ export function App() {
         {selectedCityId === 'tokyo' && (
           <aside aria-labelledby="tokyo-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
             <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
-              <h2 id="tokyo-dec30-title" className="text-base font-bold text-[var(--ink)]">東京最新跨年活動及天候提醒</h2>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">台場兩場戶外活動因大風雨風險，主辦方將於12/30 16:00 JST公布是否舉辦。澀谷與東京塔均無除夕倒數，另有室內活動選擇。</p>
-              <a href="#tokyo-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看東京跨年活動與最新狀態 ↓</a>
+              <h2 id="tokyo-dec30-title" className="text-base font-bold text-[var(--ink)]">東京台場兩場戶外跨年活動已取消</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">12/30 16:00 JST官方確認 TOKYO NEW YEAR’S EVE、TOKYO BEACH REFLECTIONS 除夕現場活動及台場→竹芝・淺草特別遊船取消。即使天候許可，午夜煙火及東京 Aqua Symphony 或只作無觀眾演出並在YouTube直播；12/31 約19:00 JST公布是否實施，並未確認。勿前往會場或周邊觀賞。澀谷與東京塔亦無除夕倒數。</p>
+              <a href="https://tokyo-nighttime-project.jp/event_cancelled/index.html" target="_blank" rel="noopener noreferrer" className="block mt-2 text-sm font-bold underline text-[var(--ink)]">台場官方取消公告及直播最新決定</a>
+              <a href="#tokyo-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看東京3個室內跨年活動 ↓</a>
             </div>
           </aside>
         )}
