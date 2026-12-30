@@ -20,5 +20,5 @@ export const FUKUOKA_SHRINE_BUS = {
 export const FUKUOKA_CITY_FERRY = {
   url: 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html',
   timetable: 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/documents/r8nenmatunensidaiya.pdf',
-  summary: '志賀島航路12/31–1/3、能古航路1/1–3採特別班表（並非安田產業汽船海之中道直達船）。志賀島返博多末班19:50；能古島返姪浜末班1/1–2 20:45、1/3 21:45；去程姪浜首班1/1–2 07:15、1/3 06:45。天氣可影響航班。',
+  summary: '志賀島航路12/31–1/3、能古航路1/1–3採特別班表（並非安田產業汽船海之中道直達船）。志賀島返博多末班19:50；能古島返姪浜末班1/1–2 20:45、1/3 21:45；去程姪浜首班1/1–2 07:15、1/3 06:45；能古島05:00、06:00及姪浜05:15、06:15在1/1–3均停駛。玄界島1/1–2島發09:00／15:45、博多發09:45／16:30；小呂島1/1按班表停航、1/2島發09:00／姪浜發15:00。均為日本時間及預定假日班表，天氣可另影響航班。',
 }

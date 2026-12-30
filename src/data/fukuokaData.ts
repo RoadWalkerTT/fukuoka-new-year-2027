@@ -1039,11 +1039,11 @@ export const TRANSIT_ADVISORIES: TransitAdvisory[] = [
   {
     id: 'fukuoka-city-ferry-ny',
     operator: '福岡市營渡船',
-    route: '博多↔志賀島／姪浜↔能古島',
-    period: '志賀島12/31–1/3、能古島1/1–3',
+    route: '博多↔志賀島／玄界島、姪浜↔能古島／小呂島',
+    period: '12/31–1/3依航線及日期的年末年始班表',
     frequency: '年末年始特別班表',
     details: FUKUOKA_CITY_FERRY.summary,
-    warning: '市營渡船實時運行資訊網站暫停；依市營渡船官方公告／狀況確認，與海之中道直達船分開。',
+    warning: '市營渡船「九州のりものinfo」實時網站暫停；按市政府公告改查官方Instagram或旅客候船所。班表停駛不等於天氣停航，與海之中道直達船分開。',
     sources: [{ label: '福岡市營渡船公告', url: FUKUOKA_CITY_FERRY.url }, { label: '2026–2027 年末年始船期', url: FUKUOKA_CITY_FERRY.timetable }],
   },
   {

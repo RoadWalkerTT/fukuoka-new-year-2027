@@ -829,3 +829,13 @@ test('Tokyo Gundam exhibit retired, head-only and entry lottery distinct from un
   assert.ok(notes.some(n=>n.sources.some(s=>s.url.includes('gundam-official.com'))))
   assert.ok(notes.some(n=>n.sources.some(s=>s.url==='https://www.gundam-base.net/tokyo/55669.html')))
 })
+
+test('Fukuoka scheduled municipal ferry suspensions distinguish islands, direction and live status',()=>{
+  const a=CITY_MAP.fukuoka.transitAdvisories.find(x=>x.id==='fuk-dec30-city-ferry')
+  for(const text of ['志賀島12/31–1/3','島發05:00、06:00','姪浜發05:15、06:15','玄界島1/1–2島發09:00、15:45','博多發09:45、16:30','小呂島1/1按班表全日停航','1/2島發09:00、姪浜發15:00','非天氣取消公告','官方Instagram'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url.endsWith('r8nenmatunensidaiya.pdf')))
+  assert.ok(extraHolidayNotes('fukuoka','2027-01-01',['fuk-shikaumi-shrine']).some(x=>x.text.includes('小呂島1/1')))
+  assert.ok(!extraHolidayNotes('fukuoka','2027-01-04',['fuk-shikaumi-shrine']).some(x=>x.text.includes('小呂島1/1')))
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
+})
