@@ -707,3 +707,18 @@ test('Fukuoka Dec30 additions retain scope and link the actual temporary transpo
   assert.match(e.highlights[0],/01:25.*02:50.*01:23.*01:54/)
   assert.match(e.highlights[1],/並非門司港、築上町/)
 })
+
+test('Osaka countdown keeps three dated event cards and preserves all venue data', () => {
+ const c=CITY_MAP.osaka, events=c.events.filter(x=>x.category==='跨年倒數')
+ assert.equal(events.length,3)
+ assert.equal(new Set(events.map(x=>x.id)).size,3)
+ assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+ for(const e of events){assert.deepEqual(e.activeDates,['2026-12-31','2027-01-01']);assert.match(e.officialUrl,/^https:\/\//);assert.ok(e.admission)}
+ assert.match(events.find(e=>e.id==='osaka-ev-namba-countdown').timeText,/15:00–1\/1 00:15/)
+ assert.match(events.find(e=>e.id==='osaka-ev-usj').admission,/17:00.*17:00–19:00.*Party Pass.*02:00/)
+ assert.match(events.find(e=>e.id==='osaka-ev-usj').highlights[1],/03:00–05:00/)
+ const boat=events.find(e=>e.id==='osaka-ev-santamaria-countdown')
+ assert.match(boat.admission,/7,500.*3,750.*12\/30 23:59.*餘位未確認/)
+ assert.match(boat.tip,/Metro不通宵/)
+ assert.match(c.transitAdvisories.find(e=>e.id==='osaka-tr-1').details,/JR難波是大和路線/)
+})

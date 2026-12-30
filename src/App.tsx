@@ -205,6 +205,15 @@ export function App() {
       <main>
         <WeatherAdvisory />
         {selectedCityId === 'fukuoka' && <FukuokaDec29Advisory />}
+        {selectedCityId === 'osaka' && (
+          <aside aria-labelledby="osaka-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
+            <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
+              <h2 id="osaka-dec30-title" className="text-base font-bold text-[var(--ink)]">大阪最新跨年活動及返程提醒</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">12/30（日本時間 JST）核對：難波廣場免費倒數、USJ專票煙火及Santa Maria預約遊船。大阪Metro不通宵；JR難波不屬環狀線加班範圍。各活動及交通仍需查當日公告。</p>
+              <a href="#osaka-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看大阪跨年倒數 3 個活動 ↓</a>
+            </div>
+          </aside>
+        )}
 
         <CityDepartureBar
           cities={CITIES}
@@ -239,7 +248,7 @@ export function App() {
           onSelectVenue={setActiveVenue}
         />
 
-        {selectedCityId === 'fukuoka' && <FukuokaCountdown selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
+        {(selectedCityId === 'fukuoka' || selectedCityId === 'osaka') && <FukuokaCountdown city={selectedCityId} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
 
         <EventsNightBand
           city={currentCity}

@@ -1,3 +1,4 @@
+import { OSAKA_COUNTDOWN_EVENTS } from '../osakaCountdown'
 import { OSAKA_NYE_TRANSIT, TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
 import type { CityConfig, DateKey, DaySchedule } from '../../types/almanac'
 
@@ -580,21 +581,7 @@ export const OSAKA_CITY: CityConfig = {
     },
   ],
   events: [
-    {
-      id: 'osaka-ev-usj',
-      title: 'USJ「NO LIMIT! カウントダウン 2027」',
-      jpTitle: 'NO LIMIT! カウントダウン 2027',
-      period: '2026/12/31 19:00 – 2027/01/01 21:00',
-      area: '關西機場・海灣',
-      category: '跨年倒數',
-      timeText: '最長 26 小時連續狂歡',
-      location: '日本環球影城',
-      summary: '關西最具規模的跨年倒數盛典，集結 約5,000發跨年煙火、一夜限定特別舞台與 26小時派對（各設施保養及開放時間另查）。',
-      highlights: ['須持有專用「Party Pass」方能於 12/31 19:00 後入場', '跨年倒數煙火與 DJ 舞台狂歡', '1/1 02:00起一般元旦票可入園；任天堂區02:00–06:30保養'],
-      tip: '跨年夜氣溫常降至 3 度以下，海灣區風大，務必攜帶暖暖包與防風羽絨衣。',
-      activeDates: ['2026-12-31', '2027-01-01'],
-      officialUrl: 'https://www.usj.co.jp/',
-    },
+    ...OSAKA_COUNTDOWN_EVENTS,
     {
       id: 'osaka-ev-light',
       title: '大阪光之饗宴・御堂筋燈海',
@@ -618,9 +605,9 @@ export const OSAKA_CITY: CityConfig = {
       route: '關西跨年深夜臨時列車',
       period: '12/31 深夜 – 1/1 清晨',
       frequency: 'JR 指定區間約 10 分鐘一班；其他路線依官方時刻',
-      details: 'JR 大阪環狀線 1/1 約 00:00–03:00、JR 夢咲線（櫻島–西九條）12/31 約 23:30 至 1/1 03:00 加開；京阪、近鐵僅指定路線通宵，不能推定可到住吉大社。',
+      details: 'JR 大阪環狀線 1/1 約 00:00–03:00、JR 夢咲線（櫻島–西九條）12/31 約 23:30 至 1/1 03:00 加開；其他JR路線不加班（JR難波是大和路線，不在環狀線範圍）；京阪、近鐵僅指定路線通宵（近鐵大阪難波–近鐵奈良約20–30分鐘），不能推定可到住吉大社。',
       warning: OSAKA_NYE_TRANSIT.summary,
-      sources: [{ label: 'JR 西日本', url: OSAKA_NYE_TRANSIT.jr }, { label: '南海電鐵', url: OSAKA_NYE_TRANSIT.nankai }, { label: 'Osaka Metro', url: OSAKA_NYE_TRANSIT.metro }, { label: '京阪', url: OSAKA_NYE_TRANSIT.keihan }, { label: '近鐵', url: OSAKA_NYE_TRANSIT.kintetsu }],
+      sources: [{ label: 'JR 西日本跨年加班 PDF', url: 'https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf' }, { label: '南海電鐵', url: OSAKA_NYE_TRANSIT.nankai }, { label: 'Osaka Metro', url: OSAKA_NYE_TRANSIT.metro }, { label: '京阪', url: OSAKA_NYE_TRANSIT.keihan }, { label: '近鐵', url: OSAKA_NYE_TRANSIT.kintetsu }],
     },
     {
       id: 'osaka-tr-2',

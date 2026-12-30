@@ -1,22 +1,26 @@
 import { CalendarDays, Clock, ExternalLink, MapPin, Sparkles } from 'lucide-react'
+import { OSAKA_COUNTDOWN_EVENTS } from '../data/osakaCountdown'
 import { FUKUOKA_COUNTDOWN_EVENTS } from '../data/fukuokaCountdown'
 import { FUKUOKA_SUBWAY_NYE } from '../data/fukuokaHolidayTransit'
 import type { DateKey } from '../types/almanac'
 
-type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void }
+type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void; city?: 'fukuoka' | 'osaka' }
 
-export function FukuokaCountdown({ selectedDate, onSelectDate }: Props) {
-  const events = FUKUOKA_COUNTDOWN_EVENTS.filter(event => event.activeDates.includes(selectedDate))
+export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' }: Props) {
+  const isOsaka = city === 'osaka'
+  const cityName = isOsaka ? '大阪' : '福岡'
+  const allEvents = isOsaka ? OSAKA_COUNTDOWN_EVENTS : FUKUOKA_COUNTDOWN_EVENTS
+  const events = allEvents.filter(event => event.activeDates.includes(selectedDate))
   return (
-    <section id="fukuoka-countdown" aria-labelledby="fukuoka-countdown-title" className="scroll-mt-24 border-y border-[var(--night-rule)] bg-[var(--night)] text-[var(--paper-card)] py-8 sm:py-12">
+    <section id={`${city}-countdown`} aria-labelledby={`${city}-countdown-title`} className="scroll-mt-24 border-y border-[var(--night-rule)] bg-[var(--night)] text-[var(--paper-card)] py-8 sm:py-12">
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-baseline gap-2">
           <Sparkles aria-hidden="true" className="h-5 w-5 self-center text-[#e6c786]" />
-          <h2 id="fukuoka-countdown-title" className="font-editorial text-[25px] font-extrabold sm:text-[34px]">福岡跨年倒數 2026 → 2027</h2>
+          <h2 id={`${city}-countdown-title`} className="font-editorial text-[25px] font-extrabold sm:text-[34px]">{cityName}跨年倒數 2026 → 2027</h2>
           <span className="text-xs text-[#e6c786]">12/30 核對 · 全部日本時間 JST</span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.86)]">
-          10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。
+          {isOsaka ? '3 個已公布活動，分清免費廣場、專用門票及預約遊船。各有不同時段，跨年倒數只舉辦一次；USJ 持適用票可留園至元旦21:00。票務餘位及實際舉辦仍須出發前確認。' : '10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。'}
         </p>
         <div className="mt-3 flex gap-2">
           {(['2026-12-31','2027-01-01'] as const).map(date => (
@@ -28,16 +32,24 @@ export function FukuokaCountdown({ selectedDate, onSelectDate }: Props) {
         </div>
         <div className="mt-4 rounded-sm border border-[rgba(230,199,134,0.5)] bg-[var(--night-card)] p-4 text-sm leading-relaxed">
           <h3 className="font-bold text-[#e6c786]">跨年返程與天氣</h3>
+          {isOsaka ? <>
+          <p className="mt-1">大阪Metro及南海不通宵。JR只在大阪環狀線及夢咲線（櫻島–西九條）約至03:00加班；JR難波屬大和路線，不在加班範圍。近鐵大阪難波–近鐵奈良約20–30分鐘、京阪指定路線終夜運行，其他路線另查。冬季風浪、寒潮可能影響戶外活動，預報不是停駛公告。</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.westjr.co.jp/press/article/2026/10/30/items/261030_00_press_omisoka_rinji.pdf" target="_blank" rel="noopener noreferrer">JR跨年加班公告</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://subway.osakametro.co.jp/guide/relief_service/2026_2027_nenmatsunenshi_dia.php" target="_blank" rel="noopener noreferrer">大阪Metro班表</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.kintetsu.co.jp/railway/Dia/dia_etsunen_20261130.html" target="_blank" rel="noopener noreferrer">近鐵班表</a>
+            <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.keihan.co.jp/traffic/news/2026/detail/geishun.html" target="_blank" rel="noopener noreferrer">京阪班表</a>
+          </div></> : <>
           <p className="mt-1">福岡市地鐵1/1凌晨0–2時段加開30班，並非通宵；各站方向末班不同。西鐵僅指定天神大牟田線／太宰府線區間終夜運行，部分班次需轉車。JR筑肥線／西鐵貝塚線不加班。請先核對末班，住宿較遠可預先安排返程。1/1–3福岡平地可能積雪、道路結冰；戶外活動須注意天候，預報不等同停駛公告。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={FUKUOKA_SUBWAY_NYE.url} target="_blank" rel="noopener noreferrer">地鐵跨年公告</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={FUKUOKA_SUBWAY_NYE.timetable} target="_blank" rel="noopener noreferrer">地鐵完整末班車表</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.nishitetsu.jp/train/newyear_train2/" target="_blank" rel="noopener noreferrer">西鐵終夜班表</a>
             <a className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href="https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=400010&lang=jp" target="_blank" rel="noopener noreferrer">福岡天氣預報</a>
-          </div>
+          </div></>}
         </div>
         {events.length === 0 ? (
-          <p className="mt-5 rounded-sm border border-[var(--night-rule)] p-4 text-sm">目前所選日期不屬跨年夜檔期。請選上方 12/31 或 1/1，查看 10 個跨年活動。</p>
+          <p className="mt-5 rounded-sm border border-[var(--night-rule)] p-4 text-sm">目前所選日期不屬跨年夜檔期。請選上方 12/31 或 1/1，查看 {allEvents.length} 個跨年活動。</p>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {events.map(event => (
