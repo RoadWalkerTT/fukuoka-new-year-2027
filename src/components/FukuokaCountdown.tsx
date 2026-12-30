@@ -13,10 +13,10 @@ export function FukuokaCountdown({ selectedDate, onSelectDate }: Props) {
         <div className="flex flex-wrap items-baseline gap-2">
           <Sparkles aria-hidden="true" className="h-5 w-5 self-center text-[#e6c786]" />
           <h2 id="fukuoka-countdown-title" className="font-editorial text-[25px] font-extrabold sm:text-[34px]">福岡跨年倒數 2026 → 2027</h2>
-          <span className="text-xs text-[#e6c786]">12/29 核對 · 全部日本時間 JST</span>
+          <span className="text-xs text-[#e6c786]">12/30 核對 · 全部日本時間 JST</span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.86)]">
-          9 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。
+          10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。
         </p>
         <div className="mt-3 flex gap-2">
           {(['2026-12-31','2027-01-01'] as const).map(date => (
@@ -37,7 +37,7 @@ export function FukuokaCountdown({ selectedDate, onSelectDate }: Props) {
           </div>
         </div>
         {events.length === 0 ? (
-          <p className="mt-5 rounded-sm border border-[var(--night-rule)] p-4 text-sm">目前所選日期不屬跨年夜檔期。請選上方 12/31 或 1/1，查看 9 個跨年活動。</p>
+          <p className="mt-5 rounded-sm border border-[var(--night-rule)] p-4 text-sm">目前所選日期不屬跨年夜檔期。請選上方 12/31 或 1/1，查看 10 個跨年活動。</p>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {events.map(event => (

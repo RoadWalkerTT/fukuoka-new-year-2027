@@ -661,11 +661,11 @@ test('Fukuoka Dec29 safety notices keep dates and venue scope without inventing 
   assert.equal(extraHolidayNotes('tokyo','2027-01-01',['tokyo-meiji']).some(x=>/福岡管區氣象台/.test(x.text)),false)
 })
 
-test('Fukuoka countdown replaces aggregate with nine date-scoped official events and preserves venue totals', () => {
+test('Fukuoka countdown replaces aggregate with ten date-scoped official events and preserves venue totals', () => {
  const c = CITY_MAP.fukuoka
  const events = c.events.filter(e=>e.category==='跨年倒數')
- assert.equal(events.length,9)
- assert.equal(new Set(events.map(e=>e.id)).size,9)
+ assert.equal(events.length,10)
+ assert.equal(new Set(events.map(e=>e.id)).size,10)
  assert.equal(c.events.some(e=>e.id==='countdown-parties'),false)
  assert.equal(c.venues.length,57)
  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
@@ -694,4 +694,16 @@ test('Fukuoka countdown replaces aggregate with nine date-scoped official events
  assert.match(e('fuk-countdown-luigans').summary,/不燃放跨年煙火/)
  assert.match(e('fuk-countdown-luigans').admission,/非公眾活動/)
  assert.doesNotMatch(c.events.find(e=>e.id==='momochi-winter').timeText,/00:00–00:30/)
+})
+
+test('Fukuoka Dec30 additions retain scope and link the actual temporary transport and event', () => {
+  const n=(date,ids)=>extraHolidayNotes('fukuoka',date,ids)
+  assert.ok(n('2027-01-01',['fuk-kamado-shrine']).some(x=>/非太宰府站上車.*首末班及班距未確認.*まほろば號仍停駛/.test(x.text)))
+  assert.equal(n('2027-01-04',['fuk-kamado-shrine']).some(x=>/免費接駁：天開/.test(x.text)),false)
+  assert.ok(n('2027-01-01',['mojiko-retro']).some(x=>/2026→2027不舉行/.test(x.text)))
+  assert.ok(n('2027-01-05',['mojiko-retro']).some(x=>/熊本至鹿兒島中央仍按變更班表/.test(x.text)))
+  const e=CITY_MAP.fukuoka.events.find(x=>x.id==='fuk-countdown-rampage')
+  assert.match(e.admission,/¥13,200.*未滿18歲.*18:00.*19:00.*餘票未確認/)
+  assert.match(e.highlights[0],/01:25.*02:50.*01:23.*01:54/)
+  assert.match(e.highlights[1],/並非門司港、築上町/)
 })

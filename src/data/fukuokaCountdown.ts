@@ -99,4 +99,15 @@ export const FUKUOKA_COUNTDOWN_EVENTS: CountdownEvent[] = [
     tip: '不是市中心可隨時往返的活動；非住客不宜為此專程夜訪。',
     activeDates: ['2026-12-31','2027-01-01'], officialUrl: 'https://www.luigans.com/topics/nennmatsunenshi_event/',
   },
+  {
+    id: 'fuk-countdown-rampage', title: 'THE RAMPAGE 北九州跨年演唱會（福岡市外）', jpTitle: 'THE RAMPAGE COUNTDOWN LIVE 2026→2027',
+    period: '12/31 夜 — 1/1 凌晨', area: '太宰府・近郊', category: '跨年倒數',
+    timeText: '12/31 20:30 開門，22:00 開演', location: '北九州メッセ ABC 展示場（小倉，非福岡市）',
+    accessLabel: '需購票・18歲以上', admission: '全席指定 ¥13,200；任何人士未滿18歲不得入場，須持有效原件身分證明。12/30 會員18:00、ticketbook 19:00 起限量先到先得追加售票（JST）；額滿即止，餘票未確認。',
+    summary: '北九州室內跨年演唱會；追加票有可能屬指定坐席或部分視野受限，須查官方條件。',
+    highlights: ['1/1小倉01:25發普通列車→博多02:50；01:23小倉→行橋01:54', '臨時列車並非門司港、築上町煙火的返程班次'],
+    tip: '預計完場時間未確認；勿假設必能趕上臨時列車。先核對票務、返程及當日運行情況。',
+    activeDates: ['2026-12-31','2027-01-01'], officialUrl: 'https://www.ldh-liveschedule.jp/sys/tour/44153/',
+    extraSources: [{ label: '12/30追加售票公告', url: 'https://www.ldh-liveschedule.jp/sys/news/48465/?lang=ja' }, { label: 'JR九州官方臨時列車', url: 'https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/11/19/20261120_Kitakyushu_Countdown_Live_Special_Train.pdf' }],
+  },
 ]

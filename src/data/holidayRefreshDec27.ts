@@ -38,8 +38,24 @@ export const fukuokaDec29Rules: Rule[] = [
   }},
 ]
 
+export const fukuokaDec30Rules: Rule[] = [
+  { city: 'fukuoka', id: 'fuk-dec30-dazaifu-shuttle', operator: '太宰府市', route: '竈門神社免費接駁及道路管制', from: '2026-12-31', to: '2027-01-03', ids: ['fuk-kamado-shrine','dazaifu-tenmangu'], note: {
+    text: '12/31晚至1/3預定免費接駁：天開稻荷下停車場（天開稲荷下駐車場）↔竈門神社停車場，非太宰府站上車。首末班及班距未確認，視天候及當日狀況；1/1–3社區巴士まほろば號仍停駛。12/31車站附近部分路段22:00起受管制，主要管制23:00至1/1 18:00，1/2–3每日09:00–18:00；不是全市封路。',
+    sources: [source('太宰府市官方交通公告', 'https://www.city.dazaifu.lg.jp/soshiki/20/45170.html'), source('2027初詣交通圖', 'https://www.city.dazaifu.lg.jp/uploaded/attachment/31272.pdf')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec30-mojiko-countdown', operator: '門司港舊主辦單位', route: '門司港懷舊區倒數活動已停辦', from: '2026-12-31', to: '2027-01-01', ids: ['mojiko-retro','fuk-mojiko-kaikyo-plaza'], note: {
+    text: '原主辦單位2026/11/25公告：門司港Retro倒數活動已結束，2026→2027不舉行。勿混淆築上町海岸煙火或北九州メッセ演唱會。',
+    sources: [source('原主辦單位停辦公告', 'https://moji-retro.net/21c/news/%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%83%80%E3%82%A6%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/')],
+  }},
+  { city: 'fukuoka', id: 'fuk-dec30-jr-revised', operator: 'JR九州', route: '九州新幹線熊本至鹿兒島中央', from: '2026-12-30', to: '2027-01-05', note: {
+    text: '12/30核對：地震後熊本至鹿兒島中央仍按變更班表運行。這不是福岡全線停駛；跨區旅客應按JR九州最新公告查列車及終點。',
+    sources: [source('JR九州運行公告', 'https://www.jrkyushu.co.jp/top_info/area1.html')],
+  }},
+]
+
 const rules: Rule[] = [
   ...fukuokaDec29Rules,
+  ...fukuokaDec30Rules,
   // Oita individual holiday scopes
     {
       "city": "oita",
