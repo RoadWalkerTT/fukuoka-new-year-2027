@@ -55,6 +55,10 @@ export function WeatherAdvisory() {
               12/30 17:00 JST 已確認：JR北海道 12/31–1/2 札幌圈減至約六成班次，1/1 部分尾班提早（札幌往新千歲 21:49）；部分特急取消，無替代運輸，可能追加停駛。
             </p>
             <SourceLinks links={[{ label: 'JR北海道12/30計畫減班公告', url: 'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261230_KO_snow.pdf' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。
+            </p>
+            <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表

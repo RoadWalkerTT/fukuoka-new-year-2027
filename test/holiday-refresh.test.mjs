@@ -754,3 +754,12 @@ test('Sapporo Dec30 blizzard announcement has exact Jan1 last trains and dated s
   assert.ok(!extraHolidayNotes('sapporo','2027-01-03',['spk-cts-terminal']).some(x=>x.text.includes('21:49')))
   assert.ok(!CITY_MAP.tokyo.transitAdvisories.some(x=>x.id===a.id))
 })
+
+test('Takamatsu Jan1 Jumbo Ferry cancellations and planned restart are operator-specific',()=>{
+  const a=CITY_MAP.takamatsu.transitAdvisories.find(x=>x.id==='tak-dec30-jumbo-cancel')
+  for(const text of ['06:00','14:00','08:15','11:20','01:00','07:15','15:15','11:35','14:40','16:30','19:20','17:45','22:40','非高松港全線停航','復航仍視海況'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://ferry.co.jp/news/news-76214/'))
+  assert.ok(extraHolidayNotes('takamatsu','2027-01-01',['tak-teshima-art-museum']).some(x=>x.text.includes('非高松港全線停航')))
+  assert.ok(!extraHolidayNotes('takamatsu','2027-01-02',['tak-teshima-art-museum']).some(x=>x.text.includes('非高松港全線停航')))
+  assert.ok(!CITY_MAP.hiroshima.transitAdvisories.some(x=>x.id===a.id))
+})
