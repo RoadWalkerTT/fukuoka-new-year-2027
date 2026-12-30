@@ -54,6 +54,14 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'okinawa', id: 'oka-dec30-mitsushima', operator: '座間味村 みつしま', route: '座間味・阿嘉–阿波連航線元旦停航', from: '2027-01-01', to: '2027-01-03', note: {
+    text: '1/1–3 みつしま（Mitsushima）座間味・阿嘉往返渡嘉敷島阿波連港航線確定按公告停航；並非座間味–阿嘉村內航線或那霸往返離島所有渡輪停航。其他航線仍須逐日查核海況及營運；阿波連港與渡嘉敷港不同。',
+    sources: [source('座間味村村內航線官方公告', 'https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/')],
+  }},
+  { city: 'okinawa', id: 'oka-dec30-marix', operator: 'Marix Line', route: '鹿兒島12/30 18:00出發往那霸船改道', from: '2026-12-30', to: '2026-12-31', note: {
+    text: '僅12/30 18:00鹿兒島出發的Marix Line船班：改為鹿兒島→名瀨（條件式靠港）→那霸，預計12/31 15:00抵那霸；不停徳之島、沖永良部島、與論島、本部港。非所有航班取消或其他日期的停航公告，實際抵達仍視海況。',
+    sources: [source('Marix Line 12/30改道公告', 'https://marixline.com/service/downstream20261230/')],
+  }},
   { city: 'komatsu', id: 'kmq-dec30-hokuriku-wind', operator: 'JR西日本', route: '北陸新幹線及北陸地區強風／降雪風險', from: '2027-01-01', to: '2027-01-02', note: {
     text: '12/30 17:16 JST北陸新幹線公告：1/1日間至1/2強風可能引起延誤或停駛，並非確定取消。1/1七尾線津幡–七尾、小濱線敦賀–東舞鶴由首班至傍晚有強風風險，北陸地區亦有大雪風險。未確認香港–小松航班取消；1/1星期五不設常規直航屬班表而非天氣取消。出發前查實際列車、航班及道路資訊，不保證轉乘。',
     sources: [source('北陸新幹線即時資訊', 'https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/'), source('北陸地區運行資訊', 'https://global.trafficinfo.westjr.co.jp/en/hokuriku/')],

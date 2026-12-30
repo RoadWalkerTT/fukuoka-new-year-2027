@@ -789,3 +789,14 @@ test('Komatsu rail risk distinguishes operator warnings from confirmed cancellat
   for(const date of ['2027-01-01','2027-01-02'])assert.ok(extraHolidayNotes('komatsu',date,['any']).some(x=>x.text.includes('17:16')))
   assert.ok(!extraHolidayNotes('komatsu','2027-01-03',['any']).some(x=>x.text.includes('17:16')))
 })
+
+test('Okinawa Jan1–3 Mitsushima and Dec30 Marix restrictions are route and date specific',()=>{
+  const a=CITY_MAP.okinawa.transitAdvisories.find(x=>x.id==='oka-dec30-mitsushima')
+  const b=CITY_MAP.okinawa.transitAdvisories.find(x=>x.id==='oka-dec30-marix')
+  assert.match(a.details,/並非座間味–阿嘉村內航線或那霸往返離島所有渡輪停航/)
+  assert.match(b.details,/12\/30 18:00.*名瀨（條件式靠港）.*12\/31 15:00.*徳之島、沖永良部島、與論島、本部港/)
+  assert.ok(extraHolidayNotes('okinawa','2027-01-03',['any']).some(x=>x.text.includes('Mitsushima')))
+  assert.ok(!extraHolidayNotes('okinawa','2027-01-04',['any']).some(x=>x.text.includes('Mitsushima')))
+  assert.ok(extraHolidayNotes('okinawa','2026-12-31',['any']).some(x=>x.text.includes('Marix Line船班')))
+  assert.ok(!extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('Marix Line船班')))
+})

@@ -71,6 +71,10 @@ export function WeatherAdvisory() {
               12/30 17:16 JST 北陸：北陸新幹線 1/1 日間至 1/2 可能因強風延誤或停駛（非確定取消），區內部分鐵路亦有風雪警告。
             </p>
             <SourceLinks links={[{ label: '北陸新幹線即時資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/' }, { label: '北陸地區運行資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/hokuriku/' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              沖繩：1/1–3 みつしま座間味・阿嘉–阿波連航線確認停航；12/30 鹿兒島出發一班 Marix Line 改道。非那霸所有船班停航。
+            </p>
+            <SourceLinks links={[{ label: '座間味村航線公告', url: 'https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/' }, { label: 'Marix Line 改道公告', url: 'https://marixline.com/service/downstream20261230/' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表
