@@ -800,3 +800,10 @@ test('Okinawa Jan1–3 Mitsushima and Dec30 Marix restrictions are route and dat
   assert.ok(extraHolidayNotes('okinawa','2026-12-31',['any']).some(x=>x.text.includes('Marix Line船班')))
   assert.ok(!extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('Marix Line船班')))
 })
+
+test('Kagoshima Dec30 Marix rerouting is distinct from Sakurajima ferry',()=>{
+  const a=CITY_MAP.kagoshima.transitAdvisories.find(x=>x.id==='koj-dec30-marix')
+  for(const text of ['12/30 18:00','名瀨（條件式靠港）','12/31 15:00','徳之島、沖永良部島、與論島、本部港','另一營運者及航線','非通宵'])assert.ok(a.details.includes(text),text)
+  assert.ok(extraHolidayNotes('kagoshima','2026-12-31',['any']).some(x=>x.text.includes('Marix Line船班')))
+  assert.ok(!extraHolidayNotes('kagoshima','2027-01-01',['any']).some(x=>x.text.includes('Marix Line船班')))
+})

@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'kagoshima', id: 'koj-dec30-marix', operator: 'Marix Line・鹿兒島市櫻島渡輪', route: '12/30鹿兒島新港至那霸改道（與櫻島渡輪無關）', from: '2026-12-30', to: '2026-12-31', note: {
+    text: '12/30 18:00鹿兒島新港出發的Marix Line船班因風浪改道鹿兒島→名瀨（條件式靠港）→那霸，預計12/31 15:00抵那霸；不停徳之島、沖永良部島、與論島、本部港。僅此船班公告，非其他日期或航線全線取消。鹿兒島市櫻島渡輪為另一營運者及航線，原年末年始班表不變、非通宵；實際班次與海況仍須另查。',
+    sources: [source('Marix Line 12/30改道公告', 'https://marixline.com/service/downstream20261230/'), source('櫻島渡輪官方假日班表', 'https://www.city.kagoshima.lg.jp/sakurajima-ferry/unko_jokyo/2025nenmatunenshidaiya.html')],
+  }},
   { city: 'okinawa', id: 'oka-dec30-mitsushima', operator: '座間味村 みつしま', route: '座間味・阿嘉–阿波連航線元旦停航', from: '2027-01-01', to: '2027-01-03', note: {
     text: '1/1–3 みつしま（Mitsushima）座間味・阿嘉往返渡嘉敷島阿波連港航線確定按公告停航；並非座間味–阿嘉村內航線或那霸往返離島所有渡輪停航。其他航線仍須逐日查核海況及營運；阿波連港與渡嘉敷港不同。',
     sources: [source('座間味村村內航線官方公告', 'https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/')],
