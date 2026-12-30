@@ -54,6 +54,14 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'hiroshima', id: 'hij-dec30-ferry-risk', operator: 'JR西日本宮島渡輪', route: '元旦可能減班／停航（並非已確定）', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/30 17:46 JST官方警告：1/1預計天氣惡劣，可能停航或減班；尚未宣布全線取消。即使去程成功，返程亦可能未能按原定時間登船。出發前、抵島後均核對即時狀況，勿依賴尾班；其他船公司另查。宮島纜車12/30 12:02正常行駛，但免費接駁巴士因道路擠迫當日暫停，不代表1/1確定停駛。',
+    sources: [source('JR宮島渡輪12/30公告', 'https://jr-miyajimaferry.co.jp/'), source('宮島纜車即時公告', 'https://miyajima-ropeway.info/operation/260512/')],
+  }},
+  { city: 'hiroshima', id: 'hij-dec30-ferry-first', operator: 'JR西日本宮島渡輪', route: '1/2–3宮島口首班混雜', from: '2027-01-02', to: '2027-01-03', note: {
+    text: '12/28官方提示：1/2、1/3宮島口06:25首班預計擠迫，先到先上、滿員可在出航前停止登船。請提早到並查最新運行；並非停航公告。',
+    sources: [source('JR宮島渡輪公告', 'https://jr-miyajimaferry.co.jp/')],
+  }},
   { city: 'takamatsu', id: 'tak-dec30-jumbo-cancel', operator: 'ジャンボフェリー Jumbo Ferry', route: '元旦高松・小豆島・神戶航線部分確認停航', from: '2027-01-01', to: '2027-01-01', note: {
     text: '12/30官方公告：1/1因低壓取消高松→神戶06:00、14:00，神戶→高松08:15、11:20；神戶→小豆島01:00、08:15、11:20，小豆島→神戶07:15、15:15；高松→小豆島06:00、14:00，小豆島→高松11:35、14:40。預定復航：高松16:30往神戶／小豆島、神戶19:20往高松／小豆島、小豆島17:45往神戶及22:40往高松。以上為JST、僅Jumbo Ferry航線；非高松港全線停航，亦不等於直島、豐島或其他船公司停航。須另核對各船商；復航仍視海況，不保證。',
     sources: [source('Jumbo Ferry 12/30欠航公告', 'https://ferry.co.jp/news/news-76214/')],
@@ -3054,7 +3062,7 @@ const rules: Rule[] = [
     sources: [source('龜之井年末年始', 'https://kamenoibus.com/archive/3300.html')],
   }},
   { city: 'hiroshima', id: 'hij-nye-ferry', operator: 'JR西日本・宮島渡輪', route: '廣島／宮島口 ↔ 宮島', from: '2026-12-31', to: '2027-01-01', ids: ['hiroshima-miyajima','hij-miyajima-ropeway','hij-miyajima-aquarium','hij-miyajima-senjokaku'], note: {
-    text: '12/31夜至1/1凌晨有跨年渡輪（1/1 00:10等），不是每晚通宵。JR廣島往宮島口加班01:00、02:00、03:00、04:00；宮島口返廣島01:18、02:18、03:18、04:18。1/1晚宮島回程末班22:14，宮島口去程末班22:42；嚴島神社12/31 17:00閉門，18:00祭典不等於夜間開門，1/1 00:00重開。',
+    text: '12/31夜至1/1凌晨有跨年渡輪（1/1 00:10等），不是每晚通宵。JR廣島往宮島口加班01:00、02:00、03:00、04:00；宮島口返廣島01:18、02:18、03:18、04:18。原班表1/1晚宮島回程末班22:14，宮島口去程末班22:42；12/30新公告1/1可能停航或減班，勿依賴原班表；嚴島神社12/31 17:00閉門，18:00祭典不等於夜間開門，1/1 00:00重開。',
     sources: [source('JR跨年加班', 'https://www.westjr.co.jp/press/article/2026/12/04/page_31255.html'), source('宮島渡輪班表', 'https://jr-miyajimaferry.co.jp/timetable/newyear/'), source('嚴島神社入場', 'https://www.itsukushimajinja.jp/en/admission.html')],
   }},
   { city: 'nagoya', id: 'ngo-nye-subway', operator: '名古屋市營地下鐵', route: '跨年通宵', from: '2026-12-31', to: '2027-01-01', note: {

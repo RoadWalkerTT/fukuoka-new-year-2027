@@ -763,3 +763,13 @@ test('Takamatsu Jan1 Jumbo Ferry cancellations and planned restart are operator-
   assert.ok(!extraHolidayNotes('takamatsu','2027-01-02',['tak-teshima-art-museum']).some(x=>x.text.includes('非高松港全線停航')))
   assert.ok(!CITY_MAP.hiroshima.transitAdvisories.some(x=>x.id===a.id))
 })
+
+test('Hiroshima Jan1 ferry risk is distinct from cancellation and Jan2–3 crowd warning',()=>{
+  const a=CITY_MAP.hiroshima.transitAdvisories.find(x=>x.id==='hij-dec30-ferry-risk')
+  for(const text of ['17:46','可能停航或減班','尚未宣布全線取消','返程','12/30 12:02','不代表1/1確定停駛'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://jr-miyajimaferry.co.jp/'))
+  assert.ok(extraHolidayNotes('hiroshima','2027-01-01',['hiroshima-miyajima']).some(x=>x.text.includes('尚未宣布全線取消')))
+  assert.ok(extraHolidayNotes('hiroshima','2027-01-02',['hiroshima-miyajima']).some(x=>x.text.includes('06:25首班')))
+  assert.ok(!extraHolidayNotes('hiroshima','2027-01-02',['hiroshima-miyajima']).some(x=>x.text.includes('尚未宣布全線取消')))
+  assert.match(CITY_MAP.hiroshima.dayStrategies['2027-01-01'].strategy,/返程/)
+})

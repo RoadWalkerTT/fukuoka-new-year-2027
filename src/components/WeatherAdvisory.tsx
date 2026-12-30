@@ -59,6 +59,10 @@ export function WeatherAdvisory() {
               12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。
             </p>
             <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
+              12/30 17:46 JST 廣島：JR宮島渡輪 1/1 可能停航或減班，尚非確定取消，往返均須查即時運行。
+            </p>
+            <SourceLinks links={[{ label: 'JR宮島渡輪公告', url: 'https://jr-miyajimaferry.co.jp/' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表

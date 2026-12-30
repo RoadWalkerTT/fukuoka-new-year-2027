@@ -286,13 +286,13 @@ export const HIROSHIMA_CITY: CityConfig = {
   },
   dayStrategies: {
     '2026-12-31': {
-      headline: '和平紀念資料館休館，傍晚直奔宮島鎮火祭',
+      headline: '和平紀念資料館休館；宮島鎮火祭先確認去回程渡輪',
       strategy: '多數百貨18:00閉；嚴島神社17:00閉，鎮火祭18:00另行。提早抵島及查回程渡輪，不要等百貨打烊才出發。',
       crowdLevel: '極高',
     },
     '2027-01-01': {
-      headline: '市區百貨休館；宮島初詣、和平資料館與 THE OUTLETS 照常營業',
-      strategy: '元旦逛和平紀念公園＋資料館，或搭巴士赴 THE OUTLETS HIROSHIMA 買初売り並溜室內冰場。',
+      headline: '市區百貨休館；宮島渡輪可能停航或減班，和平資料館與 THE OUTLETS 開館',
+      strategy: '12/30官方警告宮島渡輪1/1可能停航或減班，即使去程成功回程亦可能受阻；未確認返程則優先逛市區和平紀念公園＋資料館或 THE OUTLETS HIROSHIMA。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
@@ -410,7 +410,7 @@ export const HIROSHIMA_CITY: CityConfig = {
       timeText: '18:00',
       location: '宮島御笠濱',
       summary: '除夕18:00於宮島御笠濱舉行鎮火祭，不等同嚴島神社夜間入場。神社17:00閉，1/1零時再開。',
-      highlights: ['除夕鎮火祭18:00', '12/31夜至1/1凌晨宮島渡輪加班；1/1晚上末班22:14（JR宮島返程）'],
+      highlights: ['除夕鎮火祭18:00', '12/31夜至1/1凌晨宮島渡輪加班；原班表1/1晚上末班22:14（JR宮島返程），但可能減班或停航'],
       tip: '提早抵島，出發前確認船期、夜間路況及人流安全。',
       activeDates: ['2026-12-31'],
       officialUrl: 'https://www.miyajima.or.jp/event/event_chinka.html',
