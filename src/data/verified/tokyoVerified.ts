@@ -555,12 +555,13 @@ export const TOKYO_VERIFIED: Record<string, VerifiedVenueRecord> = {
   'tyo-tokyo-tower': {
     officialUrl: "https://www.tokyotower.co.jp/event/hatsuhinokai2027/",
     verificationNote:
-      '已驗證（tokyotower.co.jp 與 asoview.com 2026–2027 官方公告）：通常 09:00–23:00，2027/01/01 05:50–08:30 為完全預約制「東京タワー初日の会 2027」，09:00 起一般開館',
-    highlightTag: '元旦 05:50–08:30 初日出專場・一般 09:00 起開館',
+      '已驗證（tokyotower.co.jp 與 asoview.com 2026–2027 官方公告）：通常 09:00–23:00，2027/01/01 05:50–08:30 為完全預約制「東京タワー初日の会 2027」，09:00 起一般開館；12/30核對6類主展望台個人專票售罄，Top Deck及團體套票餘位未確認，無當日特別票。',
+    highlightTag: '元旦初日出主展望台6類個人專票售罄・一般09:00起',
     floorNotes:
-      '主展望台通常 09:00–23:00（最終入場 22:30）；1/1 05:50–08:30 僅限事前購票「初日の会 2027」清場專用，08:30 結束清場後於 09:00 開放一般購票入場。',
+      '主展望台通常 09:00–23:00（最終入場 22:30）；1/1 05:50–08:30 僅限事前購票「初日の会 2027」清場專用，08:30 結束清場後於 09:00 開放一般購票入場。12/31無跨年倒數及年份電光顯示；1/1 00:30熄燈、04:00預定再亮。https://www.tokyotower.co.jp/information/2026.12.31/',
     schedule: mkVerified({ status: 'open', hours: '09:00–23:00', note: '最終入場 22:30' }, {
-      '2027-01-01': { status: 'special', hours: '09:00–23:00', note: '05:50–08:30 僅限「初日の会 2027」專票清場' },
+      '2026-12-31': { status: 'open', hours: '09:00–23:00', note: '沒有跨年倒數或年份電光顯示；最終入場22:30' },
+      '2027-01-01': { status: 'special', hours: '09:00–23:00', note: '05:50–08:30完全預約特別場；6類主展望台個人專票已售罄，Top Deck餘位未確認；一般09:00起' },
     }),
   },
 

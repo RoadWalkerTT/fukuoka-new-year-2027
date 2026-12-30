@@ -1,3 +1,4 @@
+import { TOKYO_COUNTDOWN_EVENTS } from '../tokyoCountdown'
 import { OKINAWA_COUNTDOWN_EVENTS } from '../okinawaCountdown'
 import { OSAKA_COUNTDOWN_EVENTS } from '../osakaCountdown'
 import { OSAKA_NYE_TRANSIT, TOKYO_NYE_TRANSIT } from '../holidayTransitTokyoSendai'
@@ -277,6 +278,7 @@ export const TOKYO_CITY: CityConfig = {
     },
   ],
   events: [
+    ...TOKYO_COUNTDOWN_EVENTS,
     {
       id: 'tokyo-ev-illum',
       title: '丸之內香檳金燈海＆六本木冬季點燈',

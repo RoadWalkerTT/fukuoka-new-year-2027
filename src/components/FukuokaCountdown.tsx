@@ -1,3 +1,4 @@
+import { TOKYO_COUNTDOWN_EVENTS } from '../data/tokyoCountdown'
 import { CalendarDays, Clock, ExternalLink, MapPin, Sparkles } from 'lucide-react'
 import { OKINAWA_COUNTDOWN_EVENTS } from '../data/okinawaCountdown'
 import { OSAKA_COUNTDOWN_EVENTS } from '../data/osakaCountdown'
@@ -5,13 +6,14 @@ import { FUKUOKA_COUNTDOWN_EVENTS } from '../data/fukuokaCountdown'
 import { FUKUOKA_SUBWAY_NYE } from '../data/fukuokaHolidayTransit'
 import type { DateKey } from '../types/almanac'
 
-type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void; city?: 'fukuoka' | 'osaka' | 'okinawa' }
+type Props = { selectedDate: DateKey; onSelectDate: (date: DateKey) => void; city?: 'fukuoka' | 'osaka' | 'okinawa' | 'tokyo' }
 
 export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' }: Props) {
   const isOsaka = city === 'osaka'
   const isOkinawa = city === 'okinawa'
-  const cityName = isOkinawa ? '沖繩' : isOsaka ? '大阪' : '福岡'
-  const allEvents = isOkinawa ? OKINAWA_COUNTDOWN_EVENTS : isOsaka ? OSAKA_COUNTDOWN_EVENTS : FUKUOKA_COUNTDOWN_EVENTS
+  const isTokyo = city === 'tokyo'
+  const cityName = isTokyo ? '東京' : isOkinawa ? '沖繩' : isOsaka ? '大阪' : '福岡'
+  const allEvents = isTokyo ? TOKYO_COUNTDOWN_EVENTS : isOkinawa ? OKINAWA_COUNTDOWN_EVENTS : isOsaka ? OSAKA_COUNTDOWN_EVENTS : FUKUOKA_COUNTDOWN_EVENTS
   const events = allEvents.filter(event => event.activeDates.includes(selectedDate))
   return (
     <section id={`${city}-countdown`} aria-labelledby={`${city}-countdown-title`} className="scroll-mt-24 border-y border-[var(--night-rule)] bg-[var(--night)] text-[var(--paper-card)] py-8 sm:py-12">
@@ -22,7 +24,7 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
           <span className="text-xs text-[#e6c786]">12/30 核對 · 全部日本時間 JST</span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[rgba(246,242,234,0.86)]">
-          {isOkinawa ? '7 個已公布跨年活動，分清那霸室內、名護煙火、北谷雷射與20:00煙火及和平紀念儀式；1/1晚僅北谷另有20:00煙火。餘位及實際舉辦須確認。' : isOsaka ? '3 個已公布活動，分清免費廣場、專用門票及預約遊船。各有不同時段，跨年倒數只舉辦一次；USJ 持適用票可留園至元旦21:00。票務餘位及實際舉辦仍須出發前確認。' : '10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。'}
+          {isTokyo ? '台場兩場戶外活動須待天候決定；室內替代選擇仍須確認餘位。12/31傍晚場與午夜場門票規則不同。東京塔及澀谷沒有除夕倒數。' : isOkinawa ? '7 個已公布跨年活動，分清那霸室內、名護煙火、北谷雷射與20:00煙火及和平紀念儀式；1/1晚僅北谷另有20:00煙火。餘位及實際舉辦須確認。' : isOsaka ? '3 個已公布活動，分清免費廣場、專用門票及預約遊船。各有不同時段，跨年倒數只舉辦一次；USJ 持適用票可留園至元旦21:00。票務餘位及實際舉辦仍須出發前確認。' : '10 個已公布活動，分清免費公眾、付費購票、住宿限定、點燈及真正煙火。12/31 夜至 1/1 凌晨只舉辦一次；1/1 卡片不是元旦晚再次舉辦。票務餘位及實際舉辦仍須出發前確認。'}
         </p>
         <div className="mt-3 flex gap-2">
           {(['2026-12-31','2027-01-01'] as const).map(date => (
@@ -34,7 +36,20 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
         </div>
         <div className="mt-4 rounded-sm border border-[rgba(230,199,134,0.5)] bg-[var(--night-card)] p-4 text-sm leading-relaxed">
           <h3 className="font-bold text-[#e6c786]">跨年返程與天氣</h3>
-          {isOkinawa ? <>
+          {isTokyo ? <>
+          <p className="mt-1">東京Metro及都營地鐵不通宵，JR只有6線指定路段加班。台場原定臨海線東京Teleport→大崎末班01:54（02:06抵），往新木場末班12/31 23:59；02:22不是出發或轉乘班次。百合海鷗線台場→新橋末班01:14；反向新橋00:30僅至有明，不到豐洲。均非通宵，活動取消不代表臨時班次自動取消，須核對最新營運方公告。羽田及成田轉機、安檢與停車場預計繁忙。東京塔12/31展望台23:00閉，1/1 00:30熄燈、04:00預定再亮；沒有年份燈號或午夜倒數。</p>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            {[
+              ['JR指定加班','https://media.jreast.co.jp/articles/5331'],
+              ['東京Metro假日班表','https://www.tokyometro.jp/info/225701.html'],
+              ['臨海線官方班表','https://www.twr.co.jp/Portals/0/resources/info/2026/20261211_information.pdf'],
+              ['百合海鷗線官方班表','https://www.yurikamome.co.jp/company/news/8491fdde80dbe08ed719124412046cab.pdf'],
+              ['羽田繁忙公告','https://tokyo-haneda.com/zh-CHT/information/2026/detail_00080.html'],
+              ['成田繁忙公告','https://www.narita-airport.jp/en/news/congestion/'],
+              ['東京塔營運公告','https://www.tokyotower.co.jp/information/2026.12.31/'],
+              ['東京天氣','https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=jp'],
+            ].map(([label,url]) => <a key={url} className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </div></> : isOkinawa ? <>
           <p className="mt-1">12/30 座間味 Queen Zamami 高速船第2班因海況欠航，首班與 Ferry Zamami 3 按公告正常。另12/30渡嘉敷高速船時刻表四班均標示欠航，官方頁首文字有矛盾；一般渡輪表未標欠航，請以營運方當日確認。以上非12/31欠航公告，離島船班與戶外活動須每天確認。單軌12/31–1/3假日增班，僅1/1 00:00那霸機場往牧志一班，並非通宵；那霸機場停車場12/27–1/3預計繁忙。沖繩巴士12/31–1/2祝日班次、1/3星期日班次。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {[

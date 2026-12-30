@@ -736,3 +736,13 @@ test('Okinawa countdown has seven official dated entries, preserves 52 venues an
  assert.match(events.find(e=>e.id==='oka-countdown-loisir').admission,/20歲以上/)
  assert.match(events.find(e=>e.id==='oka-countdown-pacific').timeText,/結束時間未公告/)
 })
+
+test('Tokyo dated countdown entries distinguish Odaiba access, indoor alternatives and Tower status', () => {
+ const c=CITY_MAP.tokyo, events=c.events.filter(e=>e.category==='跨年倒數')
+ assert.equal(events.length,5)
+ assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+ assert.match(events.find(e=>e.id==='tyo-countdown-odaiba').admission,/沒有即場票/)
+ assert.deepEqual(events.find(e=>e.id==='tyo-countdown-reflections').activeDates,['2026-12-31'])
+ assert.match(events.find(e=>e.id==='tyo-countdown-joypolis').admission,/¥4,000.*露台.*已售罄/)
+ assert.match(venue('tokyo','tyo-tokyo-tower').schedule['2027-01-01'].note,/6類.*已售罄/)
+})

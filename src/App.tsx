@@ -205,6 +205,15 @@ export function App() {
       <main>
         <WeatherAdvisory />
         {selectedCityId === 'fukuoka' && <FukuokaDec29Advisory />}
+        {selectedCityId === 'tokyo' && (
+          <aside aria-labelledby="tokyo-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
+            <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
+              <h2 id="tokyo-dec30-title" className="text-base font-bold text-[var(--ink)]">東京最新跨年活動及天候提醒</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink)]">台場兩場戶外活動因大風雨風險，主辦方將於12/30 16:00 JST公布是否舉辦。澀谷與東京塔均無除夕倒數，另有室內活動選擇。</p>
+              <a href="#tokyo-countdown" className="mt-2 inline-flex min-h-11 items-center rounded-sm bg-[var(--vermilion-deep)] px-3 py-2 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2">查看東京跨年活動與最新狀態 ↓</a>
+            </div>
+          </aside>
+        )}
         {selectedCityId === 'okinawa' && (
           <aside aria-labelledby="okinawa-dec30-title" className="border-b border-[var(--rule-strong)] bg-[var(--amber-soft)]">
             <div className="mx-auto max-w-[1380px] px-4 py-4 sm:px-6 lg:px-10">
@@ -257,7 +266,7 @@ export function App() {
           onSelectVenue={setActiveVenue}
         />
 
-        {(selectedCityId === 'fukuoka' || selectedCityId === 'osaka' || selectedCityId === 'okinawa') && <FukuokaCountdown city={selectedCityId} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
+        {(selectedCityId === 'fukuoka' || selectedCityId === 'osaka' || selectedCityId === 'okinawa' || selectedCityId === 'tokyo') && <FukuokaCountdown city={selectedCityId} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
 
         <EventsNightBand
           city={currentCity}
