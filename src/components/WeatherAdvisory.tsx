@@ -48,9 +48,13 @@ export function WeatherAdvisory() {
               元旦起約一星期，北日本至西日本的日本海一側可能間歇大雪、積雪顯著增加。北海道、北陸等地旅客請預留充裕交通時間。
             </p>
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
-              本指南維持原有已公布時間；天氣預報並非停駛或取消公告。出發當日請向各交通營運商查核延誤、停駛或取消，切勿冒險。
+              除下列新公告另有調整，本指南維持原有已公布時間；天氣預報並非停駛或取消公告。出發當日請向各交通營運商查核延誤、停駛或取消，切勿冒險。
             </p>
             <div className="mt-2"><SourceLinks links={weatherSources} /></div>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              12/30 17:00 JST 已確認：JR北海道 12/31–1/2 札幌圈減至約六成班次，1/1 部分尾班提早（札幌往新千歲 21:49）；部分特急取消，無替代運輸，可能追加停駛。
+            </p>
+            <SourceLinks links={[{ label: 'JR北海道12/30計畫減班公告', url: 'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261230_KO_snow.pdf' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表

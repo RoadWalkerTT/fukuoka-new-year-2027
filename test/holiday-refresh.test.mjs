@@ -745,3 +745,12 @@ test('Tokyo dated countdown entries distinguish Odaiba access, indoor alternativ
  assert.match(events.find(e=>e.id==='tyo-countdown-joypolis').admission,/¥4,000.*露台.*已售罄/)
  assert.match(venue('tokyo','tyo-tokyo-tower').schedule['2027-01-01'].note,/6類.*已售罄/)
 })
+
+test('Sapporo Dec30 blizzard announcement has exact Jan1 last trains and dated source',()=>{
+  const a=CITY_MAP.sapporo.transitAdvisories.find(x=>x.id==='spk-dec30-jr-blizzard')
+  for(const text of ['約六成','21:49','23:30','22:31','23:21','無替代運輸'])assert.ok(a.details.includes(text))
+  assert.ok(a.sources.some(x=>x.url.endsWith('20261230_KO_snow.pdf')))
+  assert.ok(extraHolidayNotes('sapporo','2027-01-01',['spk-cts-terminal']).some(x=>x.text.includes('21:49')))
+  assert.ok(!extraHolidayNotes('sapporo','2027-01-03',['spk-cts-terminal']).some(x=>x.text.includes('21:49')))
+  assert.ok(!CITY_MAP.tokyo.transitAdvisories.some(x=>x.id===a.id))
+})

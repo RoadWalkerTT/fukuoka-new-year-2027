@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'sapporo', id: 'spk-dec30-jr-blizzard', operator: 'JR北海道・JAL', route: '已公布暴風雪減班及尾班提早', from: '2026-12-31', to: '2027-01-02', note: {
+    text: '12/30 17:00 JST JR公告：12/31–1/2札幌圈快速Airport及普通列車（含小樽）減至平常約六成，多班往旭川、帶廣、釧路、函館等特急取消。1/1尾班札幌→新千歲21:49、札幌→小樽23:30、小樽→札幌22:31；新千歲→札幌快速Airport193號原22:53改按原末班時間23:21發車。1/3亦有個別特急取消。無替代運輸，可能追加停駛；JAL提示12/31機場聯外交通減班，並非確認香港航班取消。務必提前查當日JR及航班，勿依平日班次。',
+    sources: [source('JR北海道12/30 17:00公告', 'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261230_KO_snow.pdf'), source('JR即時運行', 'https://www3.jrhokkaido.co.jp/webunkou/area_spo_tc.html'), source('JAL機場交通提醒', 'https://www.jal.co.jp/jp/ja/other/weather_info_dom/')],
+  }},
   ...fukuokaDec29Rules,
   ...fukuokaDec30Rules,
   // Oita individual holiday scopes
@@ -2522,7 +2526,7 @@ const rules: Rule[] = [
     "from": "2026-12-29",
     "to": "2027-01-05",
     "note": {
-      "text": "JR北海道冬季計畫減班：1/2起札幌23:34千歲、23:38當別、23:59あいの里公園取消；千歲23:59仍排定，學園都市線末班23:08。12/25–26實際暴雪曾停駛，不表示旅行日必然停駛；搭機請查當日JR及機場。",
+      "text": "一般冬季除雪計畫（12/31–1/2暴風雪另依12/30較新公告）：1/2起札幌23:34千歲、23:38當別、23:59あいの里公園取消；千歲23:59仍排定，學園都市線末班23:08。12/25–26實際暴雪曾停駛，不表示旅行日必然停駛；搭機請查當日JR及機場。",
       "sources": [
         {
           "label": "JR冬季公告",
