@@ -816,3 +816,16 @@ test('Osaka sold-out Umeda ticket, distinct Harukas general admission, Glico ren
   for(const id of ['osa-shinsaibashi-suji','osa-dotonbori-donki'])assert.match(venue('osaka',id).verificationNote,/11\/30結束展出.*SATO藝術工事幕.*白色剪影/)
   assert.match(CITY_MAP.osaka.transitAdvisories.find(x=>x.id==='osa-dec30-jr-west-wind').details,/未宣布大阪環狀線或夢咲線跨年加班取消/)
 })
+
+test('Tokyo Gundam exhibit retired, head-only and entry lottery distinct from unchanged mall hours',()=>{
+  const d=venue('tokyo','tyo-divercity-tokyo')
+  assert.equal(d.schedule['2026-12-31'].hours,'10:00–19:00')
+  assert.equal(d.schedule['2027-01-01'].hours,'12:00–19:00')
+  assert.match(d.floorNotes,/全身立像2026\/8\/31結束展示，僅頭部臨時展至2027\/1\/4/)
+  assert.match(d.floorNotes,/17:00–22:00夜間點燈，不含元旦/)
+  assert.match(d.floorNotes,/預先抽選12\/27已截止.*開店前2小時.*餘位及商品庫存未確認/)
+  assert.match(d.insiderTip,/台場已取消的倒數活動不能以此取代/)
+  const notes=extraHolidayNotes('tokyo','2027-01-01',[d.id])
+  assert.ok(notes.some(n=>n.sources.some(s=>s.url.includes('gundam-official.com'))))
+  assert.ok(notes.some(n=>n.sources.some(s=>s.url==='https://www.gundam-base.net/tokyo/55669.html')))
+})

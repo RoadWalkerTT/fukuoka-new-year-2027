@@ -54,6 +54,14 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'tokyo', id: 'tyo-dec30-gundam-statue', operator: 'GUNDAM 官方・東京灣活動方', route: '台場完整獨角獸鋼彈已退役', from: '2026-12-29', to: '2027-01-05', ids: ['tyo-divercity-tokyo'], note: {
+    text: '獨角獸鋼彈全身立像已2026/8/31結束展出；暫時僅頭部展示至2027/1/4，位置按最新官方地圖為Symbol Promenade Park Center Promenade。原定12/18–31 17:00–22:00夜間點燈，不含1/1，12/31仍須核對天氣及最新公告。室外展覽不是被取消的台場倒數替代，也不保證可安全前往。',
+    sources: [source('全身立像退役', 'https://www.unicorn-gundam-statue.jp/1095/'), source('頭部臨時展官方公告', 'https://gundam-official.com/news/ekq3guugmtlj4yylmk83jbn4'), source('活動官方地圖', 'https://tokyobay-light-wish.metro.tokyo.lg.jp/event-tour/')],
+  }},
+  { city: 'tokyo', id: 'tyo-dec30-gundam-base', operator: 'THE GUNDAM BASE TOKYO', route: '模型店年末時段及元旦入場限制', from: '2026-12-31', to: '2027-01-02', ids: ['tyo-divercity-tokyo'], note: {
+    text: 'Gundam Base東京店12/31 10:00–19:00、1/1 12:00–19:00；1/1–2主店預先抽選已於12/27截止。官方系統僅在有空枠時才可能於開店前2小時發放未滿／退回整理券；部分普通入場區仍視人流，商品庫存及空枠均未確認。商場營業不代表必可入此店。',
+    sources: [source('Gundam Base營業及入場公告', 'https://www.gundam-base.net/tokyo/55669.html')],
+  }},
   { city: 'osaka', id: 'osa-dec30-glico', operator: '江崎固力果', route: '道頓堀招牌更新工程', from: '2026-12-29', to: '2027-01-05', ids: ['osa-shinsaibashi-suji','osa-dotonbori-donki'], note: {
     text: '第六代固力果跑跑人招牌11/30結束展出，12月起更換工程；現場為SATO藝術工事幕及白色剪影，並非原本跑跑人亮燈，第七代預計2027年春亮相。',
     sources: [source('固力果招牌更新公告', 'https://www.glico.com/jp/newscenter/pressrelease/47938/'), source('藝術工事幕官方說明', 'https://www.glico.com/jp/company/corporatebranding/heralbony/')],
