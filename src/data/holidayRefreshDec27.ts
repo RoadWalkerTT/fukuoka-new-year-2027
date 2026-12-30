@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'sendai', id: 'sdj-dec30-jr-wind', operator: 'JR東日本', route: '元旦強風可能延誤或停駛', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/30 19:04 JST官方預告：1/1常磐線磐城（いわき）–仙台09:00–21:00、仙石東北線仙台–石卷12:00–18:00、仙石線高城町–石卷12:00–18:00、東北本線白石–一關12:00–18:00可能延誤或停駛，無替代運輸；仙台–利府預定正常。仙石線受警示區間並非仙台–松島海岸，勿混同仙石東北線；仍應查實際營運。松島初日出船尚未確認取消，當日票及出航均不保證。',
+    sources: [source('JR東日本東北運行資訊', 'https://traininfo.jreast.co.jp/train_info/tohoku.aspx')],
+  }},
   { city: 'hiroshima', id: 'hij-dec30-ferry-risk', operator: 'JR西日本宮島渡輪', route: '元旦可能減班／停航（並非已確定）', from: '2027-01-01', to: '2027-01-01', note: {
     text: '12/30 17:46 JST官方警告：1/1預計天氣惡劣，可能停航或減班；尚未宣布全線取消。即使去程成功，返程亦可能未能按原定時間登船。出發前、抵島後均核對即時狀況，勿依賴尾班；其他船公司另查。宮島纜車12/30 12:02正常行駛，但免費接駁巴士因道路擠迫當日暫停，不代表1/1確定停駛。',
     sources: [source('JR宮島渡輪12/30公告', 'https://jr-miyajimaferry.co.jp/'), source('宮島纜車即時公告', 'https://miyajima-ropeway.info/operation/260512/')],

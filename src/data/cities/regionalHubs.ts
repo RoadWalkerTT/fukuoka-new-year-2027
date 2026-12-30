@@ -72,7 +72,7 @@ export const SENDAI_CITY: CityConfig = {
   dayStrategies: {
     '2027-01-01': {
       headline: '多數百貨休館，松島日間或市區水族館',
-      strategy: '1/1 三井 Outlet 仙台港及泉館休，但 Yodobashi 09:30–19:30、兩間 AEON、水族館照常。松島遊覽船冬季一般 09–15；初日出船預約額滿，當日票有限。',
+      strategy: '1/1 三井 Outlet 仙台港及泉館休，但 Yodobashi 09:30–19:30、兩間 AEON、水族館照常。松島遊覽船冬季一般 09–15；初日出船預約額滿，當日票有限；1/1午後JR部分區間有強風可能停駛警告，普通仙石線仙台–松島海岸不屬已列受影響區間，仍查去回程實際運行。',
       crowdLevel: '極高',
     },
     '2027-01-02': {

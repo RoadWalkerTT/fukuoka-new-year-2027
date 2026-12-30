@@ -773,3 +773,11 @@ test('Hiroshima Jan1 ferry risk is distinct from cancellation and Jan2–3 crowd
   assert.ok(!extraHolidayNotes('hiroshima','2027-01-02',['hiroshima-miyajima']).some(x=>x.text.includes('尚未宣布全線取消')))
   assert.match(CITY_MAP.hiroshima.dayStrategies['2027-01-01'].strategy,/返程/)
 })
+
+test('Sendai Jan1 strong wind risk identifies affected JR sections without falsely cancelling the Matsushima sunrise cruise',()=>{
+  const a=CITY_MAP.sendai.transitAdvisories.find(x=>x.id==='sdj-dec30-jr-wind')
+  for(const text of ['磐城（いわき）–仙台09:00–21:00','仙石東北線仙台–石卷12:00–18:00','仙石線高城町–石卷12:00–18:00','白石–一關12:00–18:00','仙台–利府預定正常','無替代運輸','並非仙台–松島海岸','尚未確認取消'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://traininfo.jreast.co.jp/train_info/tohoku.aspx'))
+  assert.ok(extraHolidayNotes('sendai','2027-01-01',['any']).some(x=>x.text.includes('無替代運輸')))
+  assert.ok(!extraHolidayNotes('sendai','2027-01-02',['any']).some(x=>x.text.includes('無替代運輸')))
+})
