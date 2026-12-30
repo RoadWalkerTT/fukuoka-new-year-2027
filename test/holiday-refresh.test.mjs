@@ -781,3 +781,11 @@ test('Sendai Jan1 strong wind risk identifies affected JR sections without false
   assert.ok(extraHolidayNotes('sendai','2027-01-01',['any']).some(x=>x.text.includes('無替代運輸')))
   assert.ok(!extraHolidayNotes('sendai','2027-01-02',['any']).some(x=>x.text.includes('無替代運輸')))
 })
+
+test('Komatsu rail risk distinguishes operator warnings from confirmed cancellations and flight timetable',()=>{
+  const a=CITY_MAP.komatsu.transitAdvisories.find(x=>x.id==='kmq-dec30-hokuriku-wind')
+  for(const text of ['17:16','1/1日間至1/2','並非確定取消','七尾線津幡–七尾','小濱線敦賀–東舞鶴','首班至傍晚','未確認香港–小松航班取消','班表而非天氣取消'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/'))
+  for(const date of ['2027-01-01','2027-01-02'])assert.ok(extraHolidayNotes('komatsu',date,['any']).some(x=>x.text.includes('17:16')))
+  assert.ok(!extraHolidayNotes('komatsu','2027-01-03',['any']).some(x=>x.text.includes('17:16')))
+})

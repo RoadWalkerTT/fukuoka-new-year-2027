@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'komatsu', id: 'kmq-dec30-hokuriku-wind', operator: 'JR西日本', route: '北陸新幹線及北陸地區強風／降雪風險', from: '2027-01-01', to: '2027-01-02', note: {
+    text: '12/30 17:16 JST北陸新幹線公告：1/1日間至1/2強風可能引起延誤或停駛，並非確定取消。1/1七尾線津幡–七尾、小濱線敦賀–東舞鶴由首班至傍晚有強風風險，北陸地區亦有大雪風險。未確認香港–小松航班取消；1/1星期五不設常規直航屬班表而非天氣取消。出發前查實際列車、航班及道路資訊，不保證轉乘。',
+    sources: [source('北陸新幹線即時資訊', 'https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/'), source('北陸地區運行資訊', 'https://global.trafficinfo.westjr.co.jp/en/hokuriku/')],
+  }},
   { city: 'sendai', id: 'sdj-dec30-jr-wind', operator: 'JR東日本', route: '元旦強風可能延誤或停駛', from: '2027-01-01', to: '2027-01-01', note: {
     text: '12/30 19:04 JST官方預告：1/1常磐線磐城（いわき）–仙台09:00–21:00、仙石東北線仙台–石卷12:00–18:00、仙石線高城町–石卷12:00–18:00、東北本線白石–一關12:00–18:00可能延誤或停駛，無替代運輸；仙台–利府預定正常。仙石線受警示區間並非仙台–松島海岸，勿混同仙石東北線；仍應查實際營運。松島初日出船尚未確認取消，當日票及出航均不保證。',
     sources: [source('JR東日本東北運行資訊', 'https://traininfo.jreast.co.jp/train_info/tohoku.aspx')],

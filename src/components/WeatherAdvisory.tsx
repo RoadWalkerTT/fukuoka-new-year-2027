@@ -67,6 +67,10 @@ export function WeatherAdvisory() {
               12/30 19:04 JST 仙台：JR東日本預告 1/1 常磐線、仙石東北線及仙石線部分區間等可能延誤或停駛，尚非確定取消。
             </p>
             <SourceLinks links={[{ label: 'JR東日本東北運行資訊', url: 'https://traininfo.jreast.co.jp/train_info/tohoku.aspx' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
+              12/30 17:16 JST 北陸：北陸新幹線 1/1 日間至 1/2 可能因強風延誤或停駛（非確定取消），區內部分鐵路亦有風雪警告。
+            </p>
+            <SourceLinks links={[{ label: '北陸新幹線即時資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/' }, { label: '北陸地區運行資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/hokuriku/' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表
