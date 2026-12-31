@@ -863,3 +863,11 @@ test('Sendai confirmed Hitachi partial cancellations separate wider risks and im
   assert.ok(extraHolidayNotes('sendai','2027-01-01',['any']).some(x=>x.text.includes('13、22號')))
   assert.ok(!extraHolidayNotes('sendai','2027-01-02',['any']).some(x=>x.text.includes('13、22號')))
 })
+
+test('Takamatsu Jumbo planned return is next day and Sakate 17:45 departs to Kobe',()=>{
+  const a=CITY_MAP.takamatsu.transitAdvisories.find(x=>x.id==='tak-dec30-jumbo-cancel')
+  for(const text of ['高松東港16:30→坂手17:45抵達','17:45坂手出發往神戶，不是返回高松','坂手22:40→翌日1/2 00:05抵高松','並非即日來回','高松港往土庄／池田由其他船商營運','並非保證正常'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url===new URL('takamatsu-shodoshima/', 'https://ferry.co.jp/home/').href))
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
+})

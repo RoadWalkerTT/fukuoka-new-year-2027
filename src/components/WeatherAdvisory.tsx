@@ -60,7 +60,7 @@ export function WeatherAdvisory() {
             </p>
             <SourceLinks links={[{ label: 'ANA國內線運行資訊', url: 'https://www.ana.co.jp/fs/dom/en/?CONNECTION_KIND=JPN&LANG=en&rand=20240909230101' }, { label: 'JAL國內線適用航班', url: 'https://www.jal.co.jp/cms/other/ja/info.html' }, { label: '新千歲機場航班交通', url: 'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/time/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
-              12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。
+              12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。高松東港16:30往坂手後，唯一預定Jumbo返高松為坂手22:40→1/2 00:05，不宜當即日往返。
             </p>
             <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
