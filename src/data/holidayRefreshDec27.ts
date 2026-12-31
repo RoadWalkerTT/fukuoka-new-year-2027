@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'sendai', id: 'sdj-dec31-hitachi-cancel', operator: 'JR東日本', route: '1/1特急Hitachi 13及22部分確定停駛', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/31 09:02 JST官方確認：1/1常磐線特急Hitachi（ひたち）13、22號磐城（いわき）–仙台區間停駛，無替代運輸。其他區間的強風警告仍是可能停駛，非已全面取消。13號原定15:13抵磐城，但假期普通巴士磐城往仙台末班12:55、16:20班停駛，勿依賴抵站再轉此巴士；反向22號原定磐城16:18出發，返程巴士到磐城最早18:51，亦無有效轉乘。僅往返東京與仙台者可查東北新幹線即時運行及餘位，不等於沿海各站替代路線；不要混同仙石線仙台–松島海岸。',
+    sources: [source('JR東日本特急運行資訊', 'https://traininfo.jreast.co.jp/train_info/chyokyori.aspx'), source('13號原班表', 'https://timetables.jreast.co.jp/2701/train/060/064131.html'), source('22號原班表', 'https://timetables.jreast.co.jp/2701/train/095/098431.html'), source('磐城往仙台假期巴士', 'https://www.joko.co.jp/timetable-sendai_k/'), source('仙台往磐城假期巴士', 'https://www.joko.co.jp/timetable-sendai_n/')],
+  }},
   { city: 'sapporo', id: 'spk-dec31-flight-disruption', operator: 'ANA・JAL・新千歲機場', route: '12/31部分ANA國內航班取消及JAL彈性安排', from: '2026-12-31', to: '2026-12-31', note: {
     text: 'ANA 12/30 20:30 JST國內線展望確認12/31部分新千歲機場國內航班已取消，個別航班編號未獨立核實；不能推斷香港航班取消。JAL 12/31 08:00國內線展望有天候風險；符合條件之當日新千歲國內線首班至末班機票可免費改期一次或退款，其他渠道購票請向原售票方辦理，國際票價行程另按條款。這不代表JAL個別航班已取消。新千歲機場提醒12/31–1/2須同時查航班、鐵路、巴士及道路狀況。原JR札幌圈減班及尾班新安排仍適用。',
     sources: [source('ANA國內航班運行展望', 'https://www.ana.co.jp/fs/dom/en/?CONNECTION_KIND=JPN&LANG=en&rand=20240909230101'), source('JAL國內線天候展望', 'https://www.jal.co.jp/jp/ja/other/weather_info_dom/'), source('JAL適用航班及機票安排', 'https://www.jal.co.jp/cms/other/ja/info.html'), source('新千歲機場交通及航班', 'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/time/')],

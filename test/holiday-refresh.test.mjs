@@ -855,3 +855,11 @@ test('Sapporo Dec31 flight bulletin distinguishes ANA cancellations from JAL tra
   assert.ok(extraHolidayNotes('sapporo','2026-12-31',['any']).some(x=>x.text.includes('ANA 12/30 20:30')))
   assert.ok(!extraHolidayNotes('sapporo','2027-01-01',['any']).some(x=>x.text.includes('ANA 12/30 20:30')))
 })
+
+test('Sendai confirmed Hitachi partial cancellations separate wider risks and impossible coach connections',()=>{
+  const a=CITY_MAP.sendai.transitAdvisories.find(x=>x.id==='sdj-dec31-hitachi-cancel')
+  for(const text of ['13、22號','磐城（いわき）–仙台區間停駛','無替代運輸','15:13抵磐城','末班12:55、16:20班停駛','磐城16:18出發','最早18:51','沿海各站替代路線','不要混同仙石線仙台–松島海岸'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://traininfo.jreast.co.jp/train_info/chyokyori.aspx'))
+  assert.ok(extraHolidayNotes('sendai','2027-01-01',['any']).some(x=>x.text.includes('13、22號')))
+  assert.ok(!extraHolidayNotes('sendai','2027-01-02',['any']).some(x=>x.text.includes('13、22號')))
+})
