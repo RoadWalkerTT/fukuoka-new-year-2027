@@ -839,3 +839,11 @@ test('Fukuoka scheduled municipal ferry suspensions distinguish islands, directi
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
 })
+
+test('Okinawa Dec31 confirmed high-speed ferry cancellations distinguish ordinary ferries and future dates',()=>{
+  const a=CITY_MAP.okinawa.transitAdvisories.find(x=>x.id==='oka-dec31-ferry-live')
+  for(const text of ['08:53','Queen Zamami高速船全班因海況欠航','Ferry Zamami 3預定正常','泊港09:00、16:00','渡嘉敷10:00、17:00','泊港10:00、渡嘉敷15:30','並非1/1日後班次保證'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://tokashiki-ferry.jp/Senpaku/portal'))
+  assert.ok(extraHolidayNotes('okinawa','2026-12-31',['any']).some(x=>x.text.includes('Marine Liner Tokashiki高速船四班均欠航')))
+  assert.ok(!extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('Marine Liner Tokashiki高速船四班均欠航')))
+})

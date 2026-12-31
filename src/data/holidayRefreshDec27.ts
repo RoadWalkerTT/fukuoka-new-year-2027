@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'okinawa', id: 'oka-dec31-ferry-live', operator: '座間味村・渡嘉敷渡輪', route: '12/31高速船全班確認欠航', from: '2026-12-31', to: '2026-12-31', note: {
+    text: '12/31 08:53 JST座間味村公告Queen Zamami高速船全班因海況欠航，Ferry Zamami 3預定正常。渡嘉敷營運者當日表Marine Liner Tokashiki高速船四班均欠航：泊港09:00、16:00；渡嘉敷10:00、17:00。一般Ferry Tokashiki預定正常：泊港10:00、渡嘉敷15:30。僅12/31當日公告，普通船仍可能隨海況變更，並非1/1日後班次保證；1/1–3みつしま另為預排停航。',
+    sources: [source('座間味村今日運航', 'https://www.vill.zamami.okinawa.jp/'), source('渡嘉敷船況營運方', 'https://tokashiki-ferry.jp/Senpaku/portal')],
+  }},
   { city: 'fukuoka', id: 'fuk-dec30-city-ferry', operator: '福岡市營渡船', route: '志賀島／能古島／玄界島／小呂島年末年始班表', from: '2026-12-31', to: '2027-01-03', note: {
     text: '官方假日班表：志賀島12/31–1/3特別班表；能古島1/1–3島發05:00、06:00與姪浜發05:15、06:15停駛。玄界島1/1–2島發09:00、15:45，博多發09:45、16:30。小呂島1/1按班表全日停航，1/2島發09:00、姪浜發15:00。均為JST及預排假日班表，非天氣取消公告；市營即時網站暫停，另查官方Instagram或旅客候船所，勿依賴舊時刻。',
     sources: [source('福岡市2026–27官方渡船班表', 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/documents/r8nenmatunensidaiya.pdf'), source('福岡市營渡船公告', 'https://www.city.fukuoka.lg.jp/kowan/kyakusen/shisei/oshirase.html')],

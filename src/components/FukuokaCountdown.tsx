@@ -51,11 +51,11 @@ export function FukuokaCountdown({ selectedDate, onSelectDate, city = 'fukuoka' 
               ['東京天氣','https://www.data.jma.go.jp/multi/yoho/yoho_detail.html?code=130010&lang=jp'],
             ].map(([label,url]) => <a key={url} className="min-h-8 text-[#e6c786] underline focus-visible:outline-2" href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
           </div></> : isOkinawa ? <>
-          <p className="mt-1">12/30 座間味 Queen Zamami 高速船第2班因海況欠航，首班與 Ferry Zamami 3 按公告正常。另12/30渡嘉敷高速船時刻表四班均標示欠航，官方頁首文字有矛盾；一般渡輪表未標欠航，請以營運方當日確認。以上非12/31欠航公告，離島船班與戶外活動須每天確認。另1/1–3 みつしま座間味・阿嘉–阿波連（渡嘉敷）航線按公告停航，不等於座間味–阿嘉或那霸全線停航；12/30 18:00鹿兒島出發的Marix Line改道，名瀨條件式靠港、預計12/31 15:00抵那霸，跳過徳之島、沖永良部、與論及本部港。單軌12/31–1/3假日增班，僅1/1 00:00那霸機場往牧志一班，並非通宵；那霸機場停車場12/27–1/3預計繁忙。沖繩巴士12/31–1/2祝日班次、1/3星期日班次。</p>
+          <p className="mt-1">12/31 08:53 JST 座間味村公告：Queen Zamami 高速船全班因海況欠航，Ferry Zamami 3 按公告預定正常。渡嘉敷營運方當日表確認 Marine Liner Tokashiki 高速船四班均欠航（泊港09:00、16:00；渡嘉敷10:00、17:00）；一般 Ferry Tokashiki 預定正常（泊港10:00、渡嘉敷15:30）。以上僅12/31當日，普通船仍可能隨海況變更，並非1/1日後班次保證。另1/1–3 みつしま座間味・阿嘉–阿波連（渡嘉敷）航線按公告停航，不等於座間味–阿嘉或那霸全線停航；12/30 18:00鹿兒島出發的Marix Line改道，名瀨條件式靠港、預計12/31 15:00抵那霸，跳過徳之島、沖永良部、與論及本部港。單軌12/31–1/3假日增班，僅1/1 00:00那霸機場往牧志一班，並非通宵；那霸機場停車場12/27–1/3預計繁忙。沖繩巴士12/31–1/2祝日班次、1/3星期日班次。</p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {[
               ['座間味當日船況','https://www.vill.zamami.okinawa.jp/'],
-              ['渡嘉敷當日船況','https://www.vill.tokashiki.okinawa.jp/index.html'],
+              ['渡嘉敷船況營運方','https://tokashiki-ferry.jp/Senpaku/portal'],
               ['みつしま假日停航','https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/'],
               ['Marix Line 12/30改道','https://marixline.com/service/downstream20261230/'],
               ['單軌跨年班次','https://www.yui-rail.co.jp/announce/13007/'],
