@@ -56,6 +56,10 @@ export function WeatherAdvisory() {
             </p>
             <SourceLinks links={[{ label: 'JR北海道12/30計畫減班公告', url: 'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261230_KO_snow.pdf' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              12/31 新千歲：ANA確認部分國內航班取消；JAL亦有天候風險及合資格國內票免費改期一次或退款安排，未確認JAL個別航班或香港航班取消。
+            </p>
+            <SourceLinks links={[{ label: 'ANA國內線運行資訊', url: 'https://www.ana.co.jp/fs/dom/en/?CONNECTION_KIND=JPN&LANG=en&rand=20240909230101' }, { label: 'JAL國內線適用航班', url: 'https://www.jal.co.jp/cms/other/ja/info.html' }, { label: '新千歲機場航班交通', url: 'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/time/' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
               12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。
             </p>
             <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />

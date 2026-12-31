@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'sapporo', id: 'spk-dec31-flight-disruption', operator: 'ANA・JAL・新千歲機場', route: '12/31部分ANA國內航班取消及JAL彈性安排', from: '2026-12-31', to: '2026-12-31', note: {
+    text: 'ANA 12/30 20:30 JST國內線展望確認12/31部分新千歲機場國內航班已取消，個別航班編號未獨立核實；不能推斷香港航班取消。JAL 12/31 08:00國內線展望有天候風險；符合條件之當日新千歲國內線首班至末班機票可免費改期一次或退款，其他渠道購票請向原售票方辦理，國際票價行程另按條款。這不代表JAL個別航班已取消。新千歲機場提醒12/31–1/2須同時查航班、鐵路、巴士及道路狀況。原JR札幌圈減班及尾班新安排仍適用。',
+    sources: [source('ANA國內航班運行展望', 'https://www.ana.co.jp/fs/dom/en/?CONNECTION_KIND=JPN&LANG=en&rand=20240909230101'), source('JAL國內線天候展望', 'https://www.jal.co.jp/jp/ja/other/weather_info_dom/'), source('JAL適用航班及機票安排', 'https://www.jal.co.jp/cms/other/ja/info.html'), source('新千歲機場交通及航班', 'https://www.hokkaido-airports.com/zh-CHT/new-chitose/airport/time/')],
+  }},
   { city: 'okinawa', id: 'oka-dec31-ferry-live', operator: '座間味村・渡嘉敷渡輪', route: '12/31高速船全班確認欠航', from: '2026-12-31', to: '2026-12-31', note: {
     text: '12/31 08:53 JST座間味村公告Queen Zamami高速船全班因海況欠航，Ferry Zamami 3預定正常。渡嘉敷營運者當日表Marine Liner Tokashiki高速船四班均欠航：泊港09:00、16:00；渡嘉敷10:00、17:00。一般Ferry Tokashiki預定正常：泊港10:00、渡嘉敷15:30。僅12/31當日公告，普通船仍可能隨海況變更，並非1/1日後班次保證；1/1–3みつしま另為預排停航。',
     sources: [source('座間味村今日運航', 'https://www.vill.zamami.okinawa.jp/'), source('渡嘉敷船況營運方', 'https://tokashiki-ferry.jp/Senpaku/portal')],

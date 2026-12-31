@@ -847,3 +847,11 @@ test('Okinawa Dec31 confirmed high-speed ferry cancellations distinguish ordinar
   assert.ok(extraHolidayNotes('okinawa','2026-12-31',['any']).some(x=>x.text.includes('Marine Liner Tokashiki高速船四班均欠航')))
   assert.ok(!extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('Marine Liner Tokashiki高速船四班均欠航')))
 })
+
+test('Sapporo Dec31 flight bulletin distinguishes ANA cancellations from JAL travel waivers and HKG',()=>{
+  const a=CITY_MAP.sapporo.transitAdvisories.find(x=>x.id==='spk-dec31-flight-disruption')
+  for(const text of ['12/31部分新千歲機場國內航班已取消','個別航班編號未獨立核實','不能推斷香港航班取消','首班至末班','免費改期一次或退款','原售票方','國際票價行程另按條款','不代表JAL個別航班已取消','原JR札幌圈減班'])assert.ok(a.details.includes(text),text)
+  assert.ok(a.sources.some(s=>s.url==='https://www.jal.co.jp/cms/other/ja/info.html'))
+  assert.ok(extraHolidayNotes('sapporo','2026-12-31',['any']).some(x=>x.text.includes('ANA 12/30 20:30')))
+  assert.ok(!extraHolidayNotes('sapporo','2027-01-01',['any']).some(x=>x.text.includes('ANA 12/30 20:30')))
+})
