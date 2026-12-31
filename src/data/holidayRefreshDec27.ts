@@ -54,6 +54,18 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'takamatsu', id: 'tak-dec31-tonosho-cancel', operator: '四國渡輪・國際兩備渡輪', route: '元旦小豆島高速艇及普通渡輪確認欠航', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/31四國渡輪新公告：1/1高松–土庄高速艇全日欠航；高松–土庄及姬路–福田普通渡輪上午欠航（後發公告取代先前普通船正常安排），下午何時復航未公布，不保證。若恢復運航，高松–土庄普通船原班表土庄19:30→20:30為倒數第二班，末班20:10→21:10 JST；宜確認船況及容量並提早回程，勿依賴尾班。國際兩備渡輪新岡山–土庄雙向首四班至11:40出發均取消，並非高松–池田航線；池田仍須另查。Jumbo坂手22:40至翌日00:05的安排不變且非即日回程。',
+    sources: [source('四國渡輪高速艇欠航', 'https://www.shikokuferry.com/19165'), source('四國渡輪普通船上午欠航（新）', 'https://www.shikokuferry.com/19171'), source('高松–土庄普通船班表', 'https://www.shikokuferry.com/route2'), source('國際兩備新岡山–土庄公告', 'https://ryobi-shodoshima.jp/news/news_5319/')],
+  }},
+  { city: 'takamatsu', id: 'tak-dec31-naoshima-cancel', operator: '四國汽船', route: '元旦直島高速船全日及普通渡輪上午確認停駛', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '12/31四國汽船公告：1/1高松–宮浦高速旅客船全日停駛（19:45亦取消）。13:00較新公告普通渡輪亦取消高松發08:12、10:14、12:40，預定15:35→16:25抵宮浦；宮浦發07:00、09:07、11:30取消，預定14:20起運航；普通船原定末班宮浦17:00→高松18:00，復航仍視海況。元旦不宜安排直島美術館即日遊。宇野–宮浦普通渡輪宇野06:10–12:15發停駛，預定14:25起；宮浦06:00–12:45發停駛，預定14:55起。另宇野–本村旅客船宇野07:25–11:55取消，預定16:50起；本村06:45–13:00取消，預定17:20起。宇野–宮浦旅客船宇野13:30及宮浦13:55取消，預定分別22:30、21:15起。以上不是豐島船班全線取消，也非各船已恢復運航的證明，請核對當日公告。',
+    sources: [source('四國汽船高速船全日停駛', 'https://shikokukisen.com/information/important/post-4658/'), source('四國汽船普通船較新停駛公告', 'https://shikokukisen.com/information/important/post-4661/'), source('宇野–本村旅客船', 'https://shikokukisen.com/information/important/post-4663/'), source('宇野–宮浦旅客船', 'https://shikokukisen.com/information/important/post-4665/')],
+  }},
+  { city: 'takamatsu', id: 'tak-dec31-seto-bridge', operator: 'JR四國', route: '元旦瀨戶大橋強風可能影響列車', from: '2027-01-01', to: '2027-01-01', note: {
+    text: 'JR四國1/1早上至午後較早時段可能因強風延誤、停駛或更改目的地，尤其07:00–09:00兒島–宇多津／坂出區間，無替代運輸。此為可能影響，尚非確認停駛；勿假定可經岡山或高松準時轉乘。',
+    sources: [source('JR四國官方運行資訊', 'https://www.jr-shikoku.co.jp/info/')],
+  }},
   { city: 'sendai', id: 'sdj-dec31-hitachi-cancel', operator: 'JR東日本', route: '1/1特急Hitachi 13及22部分確定停駛', from: '2027-01-01', to: '2027-01-01', note: {
     text: '12/31 09:02 JST官方確認：1/1常磐線特急Hitachi（ひたち）13、22號磐城（いわき）–仙台區間停駛，無替代運輸。其他區間的強風警告仍是可能停駛，非已全面取消。13號原定15:13抵磐城，但假期普通巴士磐城往仙台末班12:55、16:20班停駛，勿依賴抵站再轉此巴士；反向22號原定磐城16:18出發，返程巴士到磐城最早18:51，亦無有效轉乘。僅往返東京與仙台者可查東北新幹線即時運行及餘位，不等於沿海各站替代路線；不要混同仙石線仙台–松島海岸。',
     sources: [source('JR東日本特急運行資訊', 'https://traininfo.jreast.co.jp/train_info/chyokyori.aspx'), source('13號原班表', 'https://timetables.jreast.co.jp/2701/train/060/064131.html'), source('22號原班表', 'https://timetables.jreast.co.jp/2701/train/095/098431.html'), source('磐城往仙台假期巴士', 'https://www.joko.co.jp/timetable-sendai_k/'), source('仙台往磐城假期巴士', 'https://www.joko.co.jp/timetable-sendai_n/')],
@@ -119,7 +131,7 @@ const rules: Rule[] = [
     sources: [source('JR宮島渡輪公告', 'https://jr-miyajimaferry.co.jp/')],
   }},
   { city: 'takamatsu', id: 'tak-dec30-jumbo-cancel', operator: 'ジャンボフェリー Jumbo Ferry', route: '元旦高松・小豆島・神戶航線部分確認停航', from: '2027-01-01', to: '2027-01-01', note: {
-    text: '12/30官方公告：1/1因低壓取消高松→神戶06:00、14:00，神戶→高松08:15、11:20；神戶→小豆島01:00、08:15、11:20，小豆島→神戶07:15、15:15；高松→小豆島06:00、14:00，小豆島→高松11:35、14:40。預定復航：高松16:30往神戶／小豆島、神戶19:20往高松／小豆島、小豆島17:45往神戶及22:40往高松。以上為JST、僅Jumbo Ferry航線；非高松港全線停航，亦不等於直島、豐島或其他船公司停航。須另核對各船商；復航仍視海況，不保證。依1/1假日班表，高松東港16:30→坂手17:45抵達；17:45坂手出發往神戶，不是返回高松。唯一預定Jumbo回高松為坂手22:40→翌日1/2 00:05抵高松，並非即日來回，不宜依賴此船安排當日跳島。高松港往土庄／池田由其他船商營運，另查實際運航，並非保證正常。',
+    text: '12/30官方公告：1/1因低壓取消高松→神戶06:00、14:00，神戶→高松08:15、11:20；神戶→小豆島01:00、08:15、11:20，小豆島→神戶07:15、15:15；高松→小豆島06:00、14:00，小豆島→高松11:35、14:40。預定復航：高松16:30往神戶／小豆島、神戶19:20往高松／小豆島、小豆島17:45往神戶及22:40往高松。以上為JST、僅Jumbo Ferry航線；非高松港全線停航，亦不等於直島、豐島或其他船公司停航。須另核對各船商；復航仍視海況，不保證。依1/1假日班表，高松東港16:30→坂手17:45抵達；17:45坂手出發往神戶，不是返回高松。唯一預定Jumbo回高松為坂手22:40→翌日1/2 00:05抵高松，並非即日來回，不宜依賴此船安排當日跳島。高松港往土庄／池田由其他船商營運，另查實際運航，並非保證正常。12/31更新：土庄高速艇1/1全日取消，普通渡輪上午亦取消；不要把它當成已確認替代交通。',
     sources: [source('Jumbo Ferry 12/30欠航公告', 'https://ferry.co.jp/news/news-76214/'), source('Jumbo Ferry高松–小豆島班表', new URL('takamatsu-shodoshima/', 'https://ferry.co.jp/home/').href), source('四國渡輪（高松–土庄）', 'https://www.shikokuferry.com/'), source('國際兩備渡輪（高松–池田）', 'https://ryobi-shodoshima.jp/')],
   }},
   { city: 'sapporo', id: 'spk-dec30-jr-blizzard', operator: 'JR北海道・JAL', route: '已公布暴風雪減班及尾班提早', from: '2026-12-31', to: '2027-01-02', note: {

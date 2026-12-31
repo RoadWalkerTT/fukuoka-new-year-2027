@@ -871,3 +871,14 @@ test('Takamatsu Jumbo planned return is next day and Sakate 17:45 departs to Kob
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
 })
+
+test('Takamatsu Dec31 updated ferry cancellations supersede earlier ordinary ferry notice and distinguish JR risk',()=>{
+  const c=CITY_MAP.takamatsu, a=c.transitAdvisories.find(x=>x.id==='tak-dec31-tonosho-cancel'), b=c.transitAdvisories.find(x=>x.id==='tak-dec31-naoshima-cancel'), j=c.transitAdvisories.find(x=>x.id==='tak-dec31-seto-bridge')
+  for(const t of ['高速艇全日欠航','普通渡輪上午欠航','下午何時復航未公布','19:30→20:30為倒數第二班','末班20:10→21:10','雙向首四班至11:40','並非高松–池田航線'])assert.ok(a.details.includes(t),t)
+  for(const t of ['19:45亦取消','08:12、10:14、12:40','15:35→16:25','07:00、09:07、11:30','14:20','17:00→高松18:00','14:25','14:55','16:50','17:20','22:30、21:15','不是豐島船班全線取消'])assert.ok(b.details.includes(t),t)
+  assert.match(j.details,/07:00–09:00.*無替代運輸.*尚非確認停駛/)
+  assert.ok(extraHolidayNotes('takamatsu','2027-01-01',['any']).some(x=>x.text.includes('高速艇全日欠航')))
+  assert.ok(!extraHolidayNotes('takamatsu','2027-01-02',['any']).some(x=>x.text.includes('高速艇全日欠航')))
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+  assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
+})

@@ -63,6 +63,10 @@ export function WeatherAdvisory() {
               12/30 已確認：Jumbo Ferry 1/1 高松、小豆島、神戶部分航班取消；僅該營運商航線，復航時間仍視海況。高松東港16:30往坂手後，唯一預定Jumbo返高松為坂手22:40→1/2 00:05，不宜當即日往返。
             </p>
             <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              12/31更新：1/1高松–土庄、高松–直島宮浦高速船全日欠航，普通船上午亦確認欠航，土庄下午復航未定；直島普通船預定15:35起由高松發，勿安排元旦即日美術館遊。瀨戶大橋JR早上至午後較早時段亦可能受強風影響，非已確認停駛。
+            </p>
+            <SourceLinks links={[{ label: '四國渡輪最新普通船公告', url: 'https://www.shikokuferry.com/19171' }, { label: '四國汽船普通船最新公告', url: 'https://shikokukisen.com/information/important/post-4661/' }, { label: 'JR四國運行資訊', url: 'https://www.jr-shikoku.co.jp/info/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
               12/30 17:46 JST 廣島：JR宮島渡輪 1/1 可能停航或減班，尚非確定取消，往返均須查即時運行。
             </p>
