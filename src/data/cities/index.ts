@@ -8564,8 +8564,8 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
     }
   },
   "spk-teine-ski": {
-    "url": "https://sapporo-teine.com/snow/news/32734",
-    "summary": "手稻普通Highland09–16、Olympia夜滑至20；12/31 Olympia至18，1/1 Summit Express06:30初日出專票（須著滑雪板/單板，非步行），12/27已開但天氣令個別滑道變。",
+    "url": "https://sapporo-teine.com/snow/news/33015",
+    "summary": "手稻普通Highland09–16、Olympia夜滑至20；12/31 Olympia至18，1/1原Summit Express06:30初日出・初滑活動確定取消，一般纜車原定09:00，08:00豚汁免費先到200份視天候，非全雪場停駛；各滑道另查。",
     "base": {
       "hours": "Highland 09:00–16:00／Olympia夜滑至20:00",
       "note": "各纜車、滑道及天氣另查",
@@ -8578,8 +8578,8 @@ const AUDIT_CORRECTIONS: Record<string, AuditCorrection> = {
         "status": "short"
       },
       "2027-01-01": {
-        "hours": "初日出06:30專票／一般09:00起",
-        "note": "Summit Express須著滑雪板或單板，禁止步行或登山；當日營運視天氣",
+        "hours": "初日出・初滑取消／一般09:00原定",
+        "note": "初日出・初滑活動已取消；一般纜車視天候，禁止步行或登山",
         "status": "open"
       }
     }

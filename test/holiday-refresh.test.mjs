@@ -914,3 +914,12 @@ test('Osaka Jan1 airport rail wind risk versus actual northern JR disruption and
   assert.ok(extraHolidayNotes('osaka','2027-01-01',['any']).some(x=>x.text.includes('尚非確定關空鐵路停駛')))
   assert.ok(!extraHolidayNotes('osaka','2027-01-02',['any']).some(x=>x.text.includes('尚非確定關空鐵路停駛')))
 })
+
+test('Sapporo Jan1 bus closures, attraction suspension and flight date scope',()=>{
+  const c=CITY_MAP.sapporo,a=c.transitAdvisories.find(x=>x.id==='spk-jan1-bus-road'),f=c.transitAdvisories.find(x=>x.id==='spk-jan1-flight-disruption'),t=venue('sapporo','spk-teine-ski'),g=venue('sapporo','spk-tenguyama-ropeway')
+  for(const x of ['11:35','11:10','11:05','12:30','10:15','10:48','10:49','11:53','10:55','11:40','13:38','不代表所有機場巴士全停','不能保證巴士替代'])assert.ok(a.details.includes(x),x)
+  assert.match(f.details,/1\/1部分新千歲機場國內航班已取消.*12\/31及1\/1.*不涵蓋未列的1\/2/)
+  assert.match(t.schedule['2027-01-01'].note,/初日出・初滑活動已取消/)
+  assert.equal(g.schedule['2027-01-01'].hours,'纜車暫停／復航未確認')
+  assert.equal(g.schedule['2027-01-02'].hours,'09:00–17:00')
+})

@@ -54,6 +54,18 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'sapporo', id: 'spk-jan1-bus-road', operator: '北海道中央巴士・北都交通', route: '1/1高速封路機場及小樽巴士停駛', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '1/1 11:35 JST中央巴士表：因高速封路，札幌站前／薄野標準機場線去程11:10、回程11:05起停駛；大谷地雙向11:10；京王廣場酒店去11:30、回12:30；北24條／麻生去10:15、回10:48；環狀通東去10:49、回11:53起停駛。薄野直達另列一欄狀態及文字矛盾（列停駛但文字稱08:00恢復），須查實況，不代表所有機場巴士全停。高速小樽號札幌10:55、小樽11:40起停駛，CTS往小樽13:38取消。北都交通都心、大谷地、圓山、真駒內復航未定，桑園及定山溪全停，丘珠部分停駛。JR減班及尾班新安排仍適用，不能保證巴士替代。',
+    sources: [source('中央巴士即時運行', 'https://www.chuo-bus.co.jp/support/stop/?ope=list'), source('北都交通即時運行', 'https://www.hokto.co.jp/')],
+  }},
+  { city: 'sapporo', id: 'spk-jan1-flight-disruption', operator: 'ANA・JAL', route: '1/1部分ANA國內航班取消及JAL票務安排', from: '2027-01-01', to: '2027-01-01', note: {
+    text: 'ANA官方國內線公告確認1/1部分新千歲機場國內航班已取消，個別航班未核實，不能推斷香港航班取消。JAL合資格新千歲國內票免費改期一次或退款安排延至1/1（12/31及1/1），不等於JAL個別航班取消、不涵蓋未列的1/2或香港國際航班，其他渠道購票請向原售票方查。交通風險仍高，須查航班及聯外交通。',
+    sources: [source('ANA國內線運航資訊', 'https://www.ana.co.jp/fs/dom/jp/?msockid=02c0089e62a8606026b21e536368610d'), source('JAL適用航班及機票安排', 'https://www.jal.co.jp/cms/other/ja/info.html')],
+  }},
+  { city: 'sapporo', id: 'spk-jan1-tenguyama', operator: '小樽天狗山・中央巴士', route: '1/1天狗山纜車及接駁暫停', from: '2027-01-01', to: '2027-01-01', ids: ['spk-tenguyama-ropeway'], note: {
+    text: '1/1午間天狗山官網：纜車及雙人吊椅因強風暫停，雪公園、咖啡店及商店因天候休業；中央巴士9號因道路情況去程10:40、回程10:37起停駛，直行9號亦因纜車停駛而取消。並非已確認全日停駛；今日本身不宜前往，1/2以後另查。',
+    sources: [source('天狗山當日營業', 'https://tenguyama.ckk.chuo-bus.co.jp/'), source('中央巴士即時運行', 'https://www.chuo-bus.co.jp/support/stop/?ope=list')],
+  }},
   { city: 'osaka', id: 'osa-jan1-rail-wind', operator: 'JR西日本・南海電鐵・關空巴士', route: '1/1關西機場鐵路風險及北部實際延誤', from: '2027-01-01', to: '2027-01-01', note: {
     text: '1/1 11:32 JST JR西日本先前提示日根野–關西機場早上至午後較早時段可能因強風延誤或停駛（包括Haruka）；12:07看板未再顯示該項，不等於確認封閉或保證正常。南海11:58 JST仍提示同時段南海本線及機場線可能延誤或停駛，無替代巴士；尚非確定關空鐵路停駛。JR 12:05確認湖西線京都–近江鹽津及北陸線近江鹽津–敦賀已有延誤及部分停駛。大雪調整：敦賀12:20起新快速改往近江今津後轉車；近江鹽津12:06起新快速改往米原後轉車，後續列車原定按通常時刻但可延誤。北部長濱–敦賀、米原–長濱另有雪況風險。關空利木津巴士須查各路線及座位（部分原已休駛），不可保證為替代交通。沒有確認香港航班取消；出發前查各營運者。',
     sources: [source('JR西日本關西即時運行', 'https://dsosc.jriss.jp/signage/traffic.php?area=kinki&lang=ja'), source('南海繁中運行資訊', 'https://www.traffic.nankai.co.jp/railinfo/04.html'), source('南海日文運行資訊', 'https://www.traffic.nankai.co.jp/railinfo/01.html'), source('關空利木津巴士', 'https://www.kate.co.jp/')],
@@ -2795,18 +2807,18 @@ const rules: Rule[] = [
     "city": "sapporo",
     "id": "spk-teine-sun",
     "operator": "札幌手稻",
-    "route": "初日出專票",
+    "route": "初日出活動取消",
     "from": "2027-01-01",
     "to": "2027-01-01",
     "ids": [
       "spk-teine-ski"
     ],
     "note": {
-      "text": "初日出Summit Express 06:30專票；須穿滑雪板／單板，禁止步行或登山。非所有滑道06:30開；即日營運看天氣。",
+      "text": "1/1初日出・初滑活動（原Summit Express06:30專票）已確認取消；一般纜車原定09:00，08:00免費豚汁先到200份（仍視天候），非全雪場停駛公告；禁止步行或登山進入滑道。",
       "sources": [
         {
           "label": "手稻公告",
-          "url": "https://sapporo-teine.com/snow/news/32734"
+          "url": "https://sapporo-teine.com/snow/news/33015"
         },
         {
           "label": "當日營運",
