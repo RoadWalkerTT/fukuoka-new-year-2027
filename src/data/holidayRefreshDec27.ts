@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'hiroshima', id: 'hij-jan1-ferry-revised', operator: 'JR西日本宮島渡輪', route: '元旦增班取消及日間改訂班表', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '1/1 JR宮島渡輪確認原定增班取消，非全日停航。官方改訂班表：06:00–17:59雙向約15分鐘一班，每小時10、25、40、55分；黃底班次至18:10僅暫停車輛航送，不代表旅客船班取消。原定末班宮島→宮島口22:14、宮島口→宮島22:42，實際運航及回程容量仍視海況，勿依賴尾班。宮島口10:00增班取消，紀念品改由09:55船開始發給先到1500名旅客（非保證）。JR船與松大汽船分開，其他營運方另查。1/2–3首班混雜提醒仍保留。',
+    sources: [source('JR宮島渡輪最新公告', 'https://jr-miyajimaferry.co.jp/'), source('1/1改訂班表PDF', 'https://jr-miyajimaferry.co.jp/wp-content/uploads/2026/12/7b4aa84eb13e1a146b813b43f75afe5a.pdf')],
+  }},
   { city: 'okinawa', id: 'oka-jan1-ferry-live', operator: '座間味村・渡嘉敷渡輪・伊江村', route: '1/1離島高速及普通船確認欠航', from: '2027-01-01', to: '2027-01-01', note: {
     text: '1/1 11:58 JST座間味村更新：Ferry Zamami 3普通船及Queen Zamami高速船全班欠航。渡嘉敷營運者當日表：Marine Liner Tokashiki高速船泊港09:00、16:00及渡嘉敷10:00、17:00均欠航；普通Ferry Tokashiki泊港10:00及渡嘉敷15:30亦欠航，六個航次均取消。伊江村當日表僅首班伊江港08:00、本部港09:00未標欠航；其後第2–8班雙向均標欠航（包括下午全部），已無同日返程可依賴。僅1/1當日公告，勿推斷1/2日後班次；1/1–3みつしま跨島航線預排停航另列。',
     sources: [source('座間味村今日運航', 'https://www.vill.zamami.okinawa.jp/'), source('渡嘉敷營運者今日航班', 'https://tokashiki-ferry.jp/Senpaku/portal'), source('伊江村今日船況', 'https://www.iejima.org/')],
@@ -127,7 +131,7 @@ const rules: Rule[] = [
     sources: [source('JR東日本東北運行資訊', 'https://traininfo.jreast.co.jp/train_info/tohoku.aspx')],
   }},
   { city: 'hiroshima', id: 'hij-dec30-ferry-risk', operator: 'JR西日本宮島渡輪', route: '元旦可能減班／停航（並非已確定）', from: '2027-01-01', to: '2027-01-01', note: {
-    text: '12/30 17:46 JST官方警告：1/1預計天氣惡劣，可能停航或減班；尚未宣布全線取消。即使去程成功，返程亦可能未能按原定時間登船。出發前、抵島後均核對即時狀況，勿依賴尾班；其他船公司另查。宮島纜車12/30 12:02正常行駛，但免費接駁巴士因道路擠迫當日暫停，不代表1/1確定停駛。',
+    text: '12/30 17:46 JST早前官方警告（1/1已確認增班取消，見新公告）：1/1預計天氣惡劣，可能停航或減班；尚未宣布全線取消。即使去程成功，返程亦可能未能按原定時間登船。出發前、抵島後均核對即時狀況，勿依賴尾班；其他船公司另查。宮島纜車12/30 12:02正常行駛，但免費接駁巴士因道路擠迫當日暫停，不代表1/1確定停駛。',
     sources: [source('JR宮島渡輪12/30公告', 'https://jr-miyajimaferry.co.jp/'), source('宮島纜車即時公告', 'https://miyajima-ropeway.info/operation/260512/')],
   }},
   { city: 'hiroshima', id: 'hij-dec30-ferry-first', operator: 'JR西日本宮島渡輪', route: '1/2–3宮島口首班混雜', from: '2027-01-02', to: '2027-01-03', note: {
@@ -3134,7 +3138,7 @@ const rules: Rule[] = [
     sources: [source('龜之井年末年始', 'https://kamenoibus.com/archive/3300.html')],
   }},
   { city: 'hiroshima', id: 'hij-nye-ferry', operator: 'JR西日本・宮島渡輪', route: '廣島／宮島口 ↔ 宮島', from: '2026-12-31', to: '2027-01-01', ids: ['hiroshima-miyajima','hij-miyajima-ropeway','hij-miyajima-aquarium','hij-miyajima-senjokaku'], note: {
-    text: '12/31夜至1/1凌晨有跨年渡輪（1/1 00:10等），不是每晚通宵。JR廣島往宮島口加班01:00、02:00、03:00、04:00；宮島口返廣島01:18、02:18、03:18、04:18。原班表1/1晚宮島回程末班22:14，宮島口去程末班22:42；12/30新公告1/1可能停航或減班，勿依賴原班表；嚴島神社12/31 17:00閉門，18:00祭典不等於夜間開門，1/1 00:00重開。',
+    text: '12/31夜至1/1凌晨有跨年渡輪（1/1 00:10等），不是每晚通宵。JR廣島往宮島口加班01:00、02:00、03:00、04:00；宮島口返廣島01:18、02:18、03:18、04:18。原班表1/1晚宮島回程末班22:14，宮島口去程末班22:42；1/1確認原定增班取消，改訂班表另見新公告，天候仍可能影響，勿依賴原班表；嚴島神社12/31 17:00閉門，18:00祭典不等於夜間開門，1/1 00:00重開。',
     sources: [source('JR跨年加班', 'https://www.westjr.co.jp/press/article/2026/12/04/page_31255.html'), source('宮島渡輪班表', 'https://jr-miyajimaferry.co.jp/timetable/newyear/'), source('嚴島神社入場', 'https://www.itsukushimajinja.jp/en/admission.html')],
   }},
   { city: 'nagoya', id: 'ngo-nye-subway', operator: '名古屋市營地下鐵', route: '跨年通宵', from: '2026-12-31', to: '2027-01-01', note: {

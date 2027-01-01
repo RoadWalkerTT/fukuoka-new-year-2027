@@ -68,9 +68,9 @@ export function WeatherAdvisory() {
             </p>
             <SourceLinks links={[{ label: '四國渡輪最新普通船公告', url: 'https://www.shikokuferry.com/19171' }, { label: '四國汽船普通船最新公告', url: 'https://shikokukisen.com/information/important/post-4661/' }, { label: 'JR四國運行資訊', url: 'https://www.jr-shikoku.co.jp/info/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
-              12/30 17:46 JST 廣島：JR宮島渡輪 1/1 可能停航或減班，尚非確定取消，往返均須查即時運行。
+              廣島1/1：JR宮島渡輪已確認取消原定增班，並非全日停航；改訂日間約15分鐘一班，黃底至18:10僅停車輛航送，往返仍查實況。
             </p>
-            <SourceLinks links={[{ label: 'JR宮島渡輪公告', url: 'https://jr-miyajimaferry.co.jp/' }]} />
+            <SourceLinks links={[{ label: 'JR宮島渡輪公告', url: 'https://jr-miyajimaferry.co.jp/' }, { label: '1/1改訂日間班表', url: 'https://jr-miyajimaferry.co.jp/wp-content/uploads/2026/12/7b4aa84eb13e1a146b813b43f75afe5a.pdf' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
               12/31 09:02 JST 仙台：已確認1/1特急Hitachi 13、22號磐城–仙台區間停駛，無替代運輸；其他強風警告區間仍是可能延誤或停駛。
             </p>

@@ -890,3 +890,11 @@ test('Okinawa Jan1 all Zamami and Tokashiki ferries cancelled, Ie no return, onl
   assert.ok(extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('六個航次均取消')))
   assert.ok(!extraHolidayNotes('okinawa','2027-01-02',['any']).some(x=>x.text.includes('六個航次均取消')))
 })
+
+test('Hiroshima Jan1 revised JR ferry schedule confirms extra cancellations and vehicle-only restrictions',()=>{
+  const a=CITY_MAP.hiroshima.transitAdvisories.find(x=>x.id==='hij-jan1-ferry-revised')
+  for(const t of ['原定增班取消，非全日停航','06:00–17:59雙向約15分鐘一班','10、25、40、55分','黃底班次至18:10僅暫停車輛航送','宮島→宮島口22:14','宮島口→宮島22:42','10:00增班取消','09:55船開始發給先到1500名','非保證','松大汽船分開'])assert.ok(a.details.includes(t),t)
+  assert.ok(a.sources.some(s=>s.url.endsWith('7b4aa84eb13e1a146b813b43f75afe5a.pdf')))
+  assert.ok(extraHolidayNotes('hiroshima','2027-01-01',['any']).some(x=>x.text.includes('原定增班取消，非全日停航')))
+  assert.ok(!extraHolidayNotes('hiroshima','2027-01-02',['any']).some(x=>x.text.includes('原定增班取消，非全日停航')))
+})

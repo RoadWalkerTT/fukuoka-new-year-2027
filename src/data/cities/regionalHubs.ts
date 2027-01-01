@@ -292,7 +292,7 @@ export const HIROSHIMA_CITY: CityConfig = {
     },
     '2027-01-01': {
       headline: '市區百貨休館；宮島渡輪可能停航或減班，和平資料館與 THE OUTLETS 開館',
-      strategy: '12/30官方警告宮島渡輪1/1可能停航或減班，即使去程成功回程亦可能受阻；未確認返程則優先逛市區和平紀念公園＋資料館或 THE OUTLETS HIROSHIMA。',
+      strategy: '1/1 JR宮島渡輪已確認取消增班，非全日停航；改訂班表及車輛限制另查，即使去程成功回程亦可能受阻；未確認返程則優先逛市區和平紀念公園＋資料館或 THE OUTLETS HIROSHIMA。',
       crowdLevel: '極高',
     },
     '2027-01-02': {
