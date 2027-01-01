@@ -901,7 +901,7 @@ test('Hiroshima Jan1 revised JR ferry schedule confirms extra cancellations and 
 
 test('Takamatsu Jan1 Ikeda seven each-way cancellations and Tonosho planned restart not actual',()=>{
   const c=CITY_MAP.takamatsu,a=c.transitAdvisories.find(x=>x.id==='tak-jan1-ikeda-cancel')
-  for(const t of ['高松06:50、08:32、09:30、11:10、12:10','池田05:30、07:10、08:10、09:50、11:00','高松14:10、14:48','池田13:00、13:40','雙向首七班確認取消','高松15:10、土庄15:45','姬路15:10、福田15:30預定復航','二輪車不可登船','不是已實際復航','未承諾全日停駛'])assert.ok(a.details.includes(t),t)
+  for(const t of ['高松06:50、08:32、09:30、11:10、12:10','池田05:30、07:10、08:10、09:50、11:00','高松14:10、14:48','池田13:00、13:40','雙向首七班確認取消','高松15:10、土庄15:45','姬路15:10、福田15:30預定復航','二輪車不可登船','不是已實際復航','新岡山14:00、土庄14:00復航','未承諾全日停駛'])assert.ok(a.details.includes(t),t)
   assert.ok(a.sources.some(s=>s.url==='https://ryobi-shodoshima.jp/news/news_5324/'))
   assert.ok(extraHolidayNotes('takamatsu','2027-01-01',['any']).some(x=>x.text.includes('雙向首七班確認取消')))
   assert.ok(!extraHolidayNotes('takamatsu','2027-01-02',['any']).some(x=>x.text.includes('雙向首七班確認取消')))
