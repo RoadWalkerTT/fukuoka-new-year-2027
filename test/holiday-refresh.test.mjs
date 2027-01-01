@@ -923,3 +923,13 @@ test('Sapporo Jan1 bus closures, attraction suspension and flight date scope',()
   assert.equal(g.schedule['2027-01-01'].hours,'纜車暫停／復航未確認')
   assert.equal(g.schedule['2027-01-02'].hours,'09:00–17:00')
 })
+
+test('Oita Jan1 separate operators and planned resumption; ropeway morning event past and unverified',()=>{
+ const c=CITY_MAP.oita,a=c.transitAdvisories.find(x=>x.id==='oit-jan1-ferry-cancel'),v=venue('oita','oit-beppu-ropeway')
+ for(const t of ['別府06:20、10:15取消','13:00復航','14:00復航','15:35取消','17:40復航','18:30取消','20:40復航','106班18:45預定復航','206班22:20預定復航','佐賀關16:00、三崎16:30','非大阪–別府或神戶–大分Sunflower','勿推斷1/2運行'])assert.ok(a.details.includes(t),t)
+ assert.equal(v.schedule['2027-01-01'].status,'unverified')
+ assert.match(v.schedule['2027-01-01'].note,/取消／實際運行未確認/)
+ assert.equal(v.schedule['2027-01-02'].hours,'09:00–16:30（上山末班）')
+ assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
+ assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
+})

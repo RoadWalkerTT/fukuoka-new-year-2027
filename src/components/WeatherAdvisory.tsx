@@ -51,6 +51,10 @@ export function WeatherAdvisory() {
               除下列新公告另有調整，本指南維持原有已公布時間；天氣預報並非停駛或取消公告。出發當日請向各交通營運商查核延誤、停駛或取消，切勿冒險。
             </p>
             <div className="mt-2"><SourceLinks links={weatherSources} /></div>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
+              大分／別府1/1：四國往別府、臼杵及佐賀關多班渡輪確認停航，按營運者分別預定午後至晚上復航，非已恢復。別府纜車今日實際運行未確認。
+            </p>
+            <SourceLinks links={[{ label: '宇和島運輸今日運航', url: 'https://www.uwajimaunyu.co.jp/sp/timetable/timetable.html' }, { label: 'Orange Ferry今日運航', url: 'https://www.orange-ferry.co.jp/' }, { label: '國道九四渡輪今日運航', url: 'https://www.koku94.jp/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
               大阪1/1：南海本線及機場線可能強風停駛（非已確認，無替代巴士）；JR湖西線及北陸線部分區間已有延誤及部分停駛。關空鐵路及巴士均須即時查核。
             </p>

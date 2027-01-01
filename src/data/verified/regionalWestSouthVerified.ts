@@ -778,11 +778,11 @@ export const REGIONAL_WEST_SOUTH_VERIFIED: Record<string, VerifiedVenueRecord> =
     }),
   },
   'oit-beppu-ropeway': {
-    verificationNote: '已驗證（別府空中纜車 beppu-ropeway.co.jp 2026–2027 官方公告）：冬期通常 09:00 起運行（上行末班 16:30、下行末班 17:00）；2027/01/01（金）實施「元旦初日出運行」清晨 05:00 開跑',
-    highlightTag: '1/1 清晨 05:00 初日出特別運行（前千名贈干支土鈴）',
-    insiderTip: '元旦山頂預計 07:17 日出且極度嚴寒，前 1,000 名搭乘者贈送干支土鈴與暖暖包，請務必著防風羽絨與防滑鞋。',
+    verificationNote: '已驗證（別府空中纜車 beppu-ropeway.co.jp 2026–2027 官方公告）：冬期通常 09:00 起運行（上行末班 16:30、下行末班 17:00）；2027/01/01 原定05:00初日出運行，今日是否取消及實際營運未確認',
+    highlightTag: '1/1原晨間活動已過・日間營運未確認',
+    insiderTip: '元旦原定日出活動已過，未能確認取消或實際運行；勿依賴舊公告，日間纜車先查。',
     schedule: mkVerified({ status: 'open', hours: '09:00–16:30', note: '上行末班 16:30・下行末班 17:00' }, {
-      '2027-01-01': { status: 'special', hours: '05:00–16:30', note: '元旦初日出早朝運行・前 1,000 名贈干支土鈴' },
+      '2027-01-01': { status: 'unverified', hours: '今日運行未確認', note: '晨間活動已過；日間營運另查' },
     }),
   },
   'oit-beppu-tower': {
