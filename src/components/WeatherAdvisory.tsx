@@ -51,6 +51,10 @@ export function WeatherAdvisory() {
               除下列新公告另有調整，本指南維持原有已公布時間；天氣預報並非停駛或取消公告。出發當日請向各交通營運商查核延誤、停駛或取消，切勿冒險。
             </p>
             <div className="mt-2"><SourceLinks links={weatherSources} /></div>
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
+              大阪1/1：南海本線及機場線可能強風停駛（非已確認，無替代巴士）；JR湖西線及北陸線部分區間已有延誤及部分停駛。關空鐵路及巴士均須即時查核。
+            </p>
+            <SourceLinks links={[{ label: 'JR西日本關西即時運行', url: 'https://dsosc.jriss.jp/signage/traffic.php?area=kinki&lang=ja' }, { label: '南海運行資訊', url: 'https://www.traffic.nankai.co.jp/railinfo/04.html' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
               12/30 17:00 JST 已確認：JR北海道 12/31–1/2 札幌圈減至約六成班次，1/1 部分尾班提早（札幌往新千歲 21:49）；部分特急取消，無替代運輸，可能追加停駛。
             </p>

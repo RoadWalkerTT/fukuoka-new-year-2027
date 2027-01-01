@@ -906,3 +906,11 @@ test('Takamatsu Jan1 Ikeda seven each-way cancellations and Tonosho planned rest
   assert.ok(extraHolidayNotes('takamatsu','2027-01-01',['any']).some(x=>x.text.includes('雙向首七班確認取消')))
   assert.ok(!extraHolidayNotes('takamatsu','2027-01-02',['any']).some(x=>x.text.includes('雙向首七班確認取消')))
 })
+
+test('Osaka Jan1 airport rail wind risk versus actual northern JR disruption and transfers',()=>{
+  const a=CITY_MAP.osaka.transitAdvisories.find(x=>x.id==='osa-jan1-rail-wind')
+  for(const t of ['日根野–關西機場','包括Haruka','12:07看板未再顯示該項','南海11:58','南海本線及機場線','無替代巴士','尚非確定關空鐵路停駛','湖西線京都–近江鹽津及北陸線近江鹽津–敦賀已有延誤及部分停駛','敦賀12:20','近江鹽津12:06','近江今津後轉車','米原後轉車','沒有確認香港航班取消'])assert.ok(a.details.includes(t),t)
+  assert.ok(a.sources.some(s=>s.url==='https://www.traffic.nankai.co.jp/railinfo/04.html'))
+  assert.ok(extraHolidayNotes('osaka','2027-01-01',['any']).some(x=>x.text.includes('尚非確定關空鐵路停駛')))
+  assert.ok(!extraHolidayNotes('osaka','2027-01-02',['any']).some(x=>x.text.includes('尚非確定關空鐵路停駛')))
+})

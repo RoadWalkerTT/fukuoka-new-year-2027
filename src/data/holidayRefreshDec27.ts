@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'osaka', id: 'osa-jan1-rail-wind', operator: 'JR西日本・南海電鐵・關空巴士', route: '1/1關西機場鐵路風險及北部實際延誤', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '1/1 11:32 JST JR西日本先前提示日根野–關西機場早上至午後較早時段可能因強風延誤或停駛（包括Haruka）；12:07看板未再顯示該項，不等於確認封閉或保證正常。南海11:58 JST仍提示同時段南海本線及機場線可能延誤或停駛，無替代巴士；尚非確定關空鐵路停駛。JR 12:05確認湖西線京都–近江鹽津及北陸線近江鹽津–敦賀已有延誤及部分停駛。大雪調整：敦賀12:20起新快速改往近江今津後轉車；近江鹽津12:06起新快速改往米原後轉車，後續列車原定按通常時刻但可延誤。北部長濱–敦賀、米原–長濱另有雪況風險。關空利木津巴士須查各路線及座位（部分原已休駛），不可保證為替代交通。沒有確認香港航班取消；出發前查各營運者。',
+    sources: [source('JR西日本關西即時運行', 'https://dsosc.jriss.jp/signage/traffic.php?area=kinki&lang=ja'), source('南海繁中運行資訊', 'https://www.traffic.nankai.co.jp/railinfo/04.html'), source('南海日文運行資訊', 'https://www.traffic.nankai.co.jp/railinfo/01.html'), source('關空利木津巴士', 'https://www.kate.co.jp/')],
+  }},
   { city: 'takamatsu', id: 'tak-jan1-ikeda-cancel', operator: '國際兩備渡輪・四國渡輪', route: '1/1小豆島普通渡輪新增停航及預定復航', from: '2027-01-01', to: '2027-01-01', note: {
     text: '1/1國際兩備渡輪高松–池田首五班雙向已取消：高松06:50、08:32、09:30、11:10、12:10；池田05:30、07:10、08:10、09:50、11:00。11:50 JST再公告第6、7班亦取消：高松14:10、14:48；池田13:00、13:40。雙向首七班確認取消，後續是否復航未確認；新岡山–土庄另為首四班取消。四國渡輪官網1/1仍標高松–土庄、姬路–福田及岡山–土庄普通船欠航中，但已公告高松15:10、土庄15:45，姬路15:10、福田15:30預定復航（二輪車不可登船）；不是已實際復航。岡山–土庄仍標欠航中，四國渡輪1/1午間更新預定新岡山14:00、土庄14:00復航，並非已復航、未承諾全日停駛；國際兩備渡輪須另查，不等於相同公告；高松–土庄高速艇全日欠航。不要依賴當日跳島；所有時間JST。',
     sources: [source('國際兩備高松–池田原停航公告', 'https://ryobi-shodoshima.jp/news/news_5320/'), source('國際兩備雙航線公告', 'https://ryobi-shodoshima.jp/news/news_5322/'), source('國際兩備11:50追加欠航', 'https://ryobi-shodoshima.jp/news/news_5324/'), source('四國渡輪今日船況', 'https://www.shikokuferry.com/')],
