@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'okinawa', id: 'oka-jan1-ferry-live', operator: '座間味村・渡嘉敷渡輪・伊江村', route: '1/1離島高速及普通船確認欠航', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '1/1 11:58 JST座間味村更新：Ferry Zamami 3普通船及Queen Zamami高速船全班欠航。渡嘉敷營運者當日表：Marine Liner Tokashiki高速船泊港09:00、16:00及渡嘉敷10:00、17:00均欠航；普通Ferry Tokashiki泊港10:00及渡嘉敷15:30亦欠航，六個航次均取消。伊江村當日表僅首班伊江港08:00、本部港09:00未標欠航；其後第2–8班雙向均標欠航（包括下午全部），已無同日返程可依賴。僅1/1當日公告，勿推斷1/2日後班次；1/1–3みつしま跨島航線預排停航另列。',
+    sources: [source('座間味村今日運航', 'https://www.vill.zamami.okinawa.jp/'), source('渡嘉敷營運者今日航班', 'https://tokashiki-ferry.jp/Senpaku/portal'), source('伊江村今日船況', 'https://www.iejima.org/')],
+  }},
   { city: 'takamatsu', id: 'tak-dec31-tonosho-cancel', operator: '四國渡輪・國際兩備渡輪', route: '元旦小豆島高速艇及普通渡輪確認欠航', from: '2027-01-01', to: '2027-01-01', note: {
     text: '12/31四國渡輪新公告：1/1高松–土庄高速艇全日欠航；高松–土庄及姬路–福田普通渡輪上午欠航（後發公告取代先前普通船正常安排），下午何時復航未公布，不保證。若恢復運航，高松–土庄普通船原班表土庄19:30→20:30為倒數第二班，末班20:10→21:10 JST；宜確認船況及容量並提早回程，勿依賴尾班。國際兩備渡輪新岡山–土庄雙向首四班至11:40出發均取消，並非高松–池田航線；池田仍須另查。Jumbo坂手22:40至翌日00:05的安排不變且非即日回程。',
     sources: [source('四國渡輪高速艇欠航', 'https://www.shikokuferry.com/19165'), source('四國渡輪普通船上午欠航（新）', 'https://www.shikokuferry.com/19171'), source('高松–土庄普通船班表', 'https://www.shikokuferry.com/route2'), source('國際兩備新岡山–土庄公告', 'https://ryobi-shodoshima.jp/news/news_5319/')],

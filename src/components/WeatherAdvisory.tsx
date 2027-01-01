@@ -80,9 +80,9 @@ export function WeatherAdvisory() {
             </p>
             <SourceLinks links={[{ label: '北陸新幹線即時資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/h_shinkansen/' }, { label: '北陸地區運行資訊', url: 'https://global.trafficinfo.westjr.co.jp/en/hokuriku/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
-              沖繩：12/31 Queen Zamami及Marine Liner Tokashiki高速船全班欠航，普通渡輪預定正常（仍視海況）。1/1–3 みつしま座間味・阿嘉–阿波連航線確認停航；12/30 鹿兒島出發一班 Marix Line 改道。非那霸所有船班停航。
+              沖繩1/1最新：座間味、渡嘉敷高速及普通船全部欠航；伊江島僅早上首班未標欠航，其後全數取消，無同日返程。12/31普通船曾按公告預定正常，非今天狀況。1/1–3 みつしま座間味・阿嘉–阿波連航線確認停航；12/30 鹿兒島出發一班 Marix Line 改道。非那霸所有船班停航。
             </p>
-            <SourceLinks links={[{ label: '座間味村今日運航', url: 'https://www.vill.zamami.okinawa.jp/' }, { label: '渡嘉敷船況營運方', url: 'https://tokashiki-ferry.jp/Senpaku/portal' }, { label: '座間味村航線公告', url: 'https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/' }, { label: 'Marix Line 改道公告', url: 'https://marixline.com/service/downstream20261230/' }]} />
+            <SourceLinks links={[{ label: '座間味村今日運航', url: 'https://www.vill.zamami.okinawa.jp/' }, { label: '渡嘉敷船況營運方', url: 'https://tokashiki-ferry.jp/Senpaku/portal' }, { label: '伊江村今日船況', url: 'https://www.iejima.org/' }, { label: '座間味村航線公告', url: 'https://www.vill.zamami.okinawa.jp/sempaku/mitsushima/' }, { label: 'Marix Line 改道公告', url: 'https://marixline.com/service/downstream20261230/' }]} />
             <details className="mt-2">
               <summary className="cursor-pointer py-2 text-sm font-bold text-[var(--ink)] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">
                 北海道／北陸交通即時資訊及班表

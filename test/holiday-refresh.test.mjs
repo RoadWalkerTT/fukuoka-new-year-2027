@@ -882,3 +882,11 @@ test('Takamatsu Dec31 updated ferry cancellations supersede earlier ordinary fer
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.length,0),687)
   assert.equal(Object.values(CITY_MAP).reduce((n,c)=>n+c.venues.reduce((s,v)=>s+Object.keys(v.schedule).length,0),0),5496)
 })
+
+test('Okinawa Jan1 all Zamami and Tokashiki ferries cancelled, Ie no return, only Jan1',()=>{
+  const a=CITY_MAP.okinawa.transitAdvisories.find(x=>x.id==='oka-jan1-ferry-live')
+  for(const t of ['Ferry Zamami 3普通船及Queen Zamami高速船全班欠航','六個航次均取消','伊江港08:00、本部港09:00未標欠航','第2–8班雙向均標欠航','已無同日返程可依賴','勿推斷1/2日後班次'])assert.ok(a.details.includes(t),t)
+  assert.ok(a.sources.some(s=>s.url==='https://www.iejima.org/'))
+  assert.ok(extraHolidayNotes('okinawa','2027-01-01',['any']).some(x=>x.text.includes('六個航次均取消')))
+  assert.ok(!extraHolidayNotes('okinawa','2027-01-02',['any']).some(x=>x.text.includes('六個航次均取消')))
+})
