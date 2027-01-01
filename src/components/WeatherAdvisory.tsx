@@ -64,9 +64,9 @@ export function WeatherAdvisory() {
             </p>
             <SourceLinks links={[{ label: 'Jumbo Ferry 12/30欠航公告', url: 'https://ferry.co.jp/news/news-76214/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--vermilion-deep)]">
-              12/31更新：1/1高松–土庄、高松–直島宮浦高速船全日欠航，普通船上午亦確認欠航，土庄下午復航未定；直島普通船預定15:35起由高松發，勿安排元旦即日美術館遊。瀨戶大橋JR早上至午後較早時段亦可能受強風影響，非已確認停駛。
+              12/31更新：1/1高松–土庄、高松–直島宮浦高速船全日欠航，普通船上午亦確認欠航，1/1高松–池田普通船雙向首七班確認欠航；土庄普通船高松15:10、土庄15:45預定復航，非已恢復；直島普通船預定15:35起由高松發，勿安排元旦即日美術館遊。瀨戶大橋JR早上至午後較早時段亦可能受強風影響，非已確認停駛。
             </p>
-            <SourceLinks links={[{ label: '四國渡輪最新普通船公告', url: 'https://www.shikokuferry.com/19171' }, { label: '四國汽船普通船最新公告', url: 'https://shikokukisen.com/information/important/post-4661/' }, { label: 'JR四國運行資訊', url: 'https://www.jr-shikoku.co.jp/info/' }]} />
+            <SourceLinks links={[{ label: '四國渡輪今日船況', url: 'https://www.shikokuferry.com/' }, { label: '國際兩備11:50追加欠航', url: 'https://ryobi-shodoshima.jp/news/news_5324/' }, { label: '四國渡輪最新普通船公告', url: 'https://www.shikokuferry.com/19171' }, { label: '四國汽船普通船最新公告', url: 'https://shikokukisen.com/information/important/post-4661/' }, { label: 'JR四國運行資訊', url: 'https://www.jr-shikoku.co.jp/info/' }]} />
             <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--ink)]">
               廣島1/1：JR宮島渡輪已確認取消原定增班，並非全日停航；改訂日間約15分鐘一班，黃底至18:10僅停車輛航送，往返仍查實況。
             </p>

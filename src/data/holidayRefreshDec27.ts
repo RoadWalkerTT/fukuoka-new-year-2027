@@ -54,6 +54,10 @@ export const fukuokaDec30Rules: Rule[] = [
 ]
 
 const rules: Rule[] = [
+  { city: 'takamatsu', id: 'tak-jan1-ikeda-cancel', operator: '國際兩備渡輪・四國渡輪', route: '1/1小豆島普通渡輪新增停航及預定復航', from: '2027-01-01', to: '2027-01-01', note: {
+    text: '1/1國際兩備渡輪高松–池田首五班雙向已取消：高松06:50、08:32、09:30、11:10、12:10；池田05:30、07:10、08:10、09:50、11:00。11:50 JST再公告第6、7班亦取消：高松14:10、14:48；池田13:00、13:40。雙向首七班確認取消，後續是否復航未確認；新岡山–土庄另為首四班取消。四國渡輪官網1/1仍標高松–土庄、姬路–福田及岡山–土庄普通船欠航中，但已公告高松15:10、土庄15:45，姬路15:10、福田15:30預定復航（二輪車不可登船）；不是已實際復航。岡山–土庄仍欠航中，未承諾全日停駛；高松–土庄高速艇全日欠航。不要依賴當日跳島；所有時間JST。',
+    sources: [source('國際兩備高松–池田原停航公告', 'https://ryobi-shodoshima.jp/news/news_5320/'), source('國際兩備雙航線公告', 'https://ryobi-shodoshima.jp/news/news_5322/'), source('國際兩備11:50追加欠航', 'https://ryobi-shodoshima.jp/news/news_5324/'), source('四國渡輪今日船況', 'https://www.shikokuferry.com/')],
+  }},
   { city: 'hiroshima', id: 'hij-jan1-ferry-revised', operator: 'JR西日本宮島渡輪', route: '元旦增班取消及日間改訂班表', from: '2027-01-01', to: '2027-01-01', note: {
     text: '1/1 JR宮島渡輪確認原定增班取消，非全日停航。官方改訂班表：06:00–17:59雙向約15分鐘一班，每小時10、25、40、55分；黃底班次至18:10僅暫停車輛航送，不代表旅客船班取消。原定末班宮島→宮島口22:14、宮島口→宮島22:42，實際運航及回程容量仍視海況，勿依賴尾班。宮島口10:00增班取消，紀念品改由09:55船開始發給先到1500名旅客（非保證）。JR船與松大汽船分開，其他營運方另查。1/2–3首班混雜提醒仍保留。',
     sources: [source('JR宮島渡輪最新公告', 'https://jr-miyajimaferry.co.jp/'), source('1/1改訂班表PDF', 'https://jr-miyajimaferry.co.jp/wp-content/uploads/2026/12/7b4aa84eb13e1a146b813b43f75afe5a.pdf')],
@@ -63,15 +67,15 @@ const rules: Rule[] = [
     sources: [source('座間味村今日運航', 'https://www.vill.zamami.okinawa.jp/'), source('渡嘉敷營運者今日航班', 'https://tokashiki-ferry.jp/Senpaku/portal'), source('伊江村今日船況', 'https://www.iejima.org/')],
   }},
   { city: 'takamatsu', id: 'tak-dec31-tonosho-cancel', operator: '四國渡輪・國際兩備渡輪', route: '元旦小豆島高速艇及普通渡輪確認欠航', from: '2027-01-01', to: '2027-01-01', note: {
-    text: '12/31四國渡輪新公告：1/1高松–土庄高速艇全日欠航；高松–土庄及姬路–福田普通渡輪上午欠航（後發公告取代先前普通船正常安排），下午何時復航未公布，不保證。若恢復運航，高松–土庄普通船原班表土庄19:30→20:30為倒數第二班，末班20:10→21:10 JST；宜確認船況及容量並提早回程，勿依賴尾班。國際兩備渡輪新岡山–土庄雙向首四班至11:40出發均取消，並非高松–池田航線；池田仍須另查。Jumbo坂手22:40至翌日00:05的安排不變且非即日回程。',
-    sources: [source('四國渡輪高速艇欠航', 'https://www.shikokuferry.com/19165'), source('四國渡輪普通船上午欠航（新）', 'https://www.shikokuferry.com/19171'), source('高松–土庄普通船班表', 'https://www.shikokuferry.com/route2'), source('國際兩備新岡山–土庄公告', 'https://ryobi-shodoshima.jp/news/news_5319/')],
+    text: '12/31四國渡輪新公告：1/1高松–土庄高速艇全日欠航；高松–土庄及姬路–福田普通渡輪上午欠航（後發公告取代先前普通船正常安排），12/31公告當時下午何時復航未公布；1/1更新見今日船況（高松15:10、土庄15:45預定復航），仍不保證。若恢復運航，高松–土庄普通船原班表土庄19:30→20:30為倒數第二班，末班20:10→21:10 JST；宜確認船況及容量並提早回程，勿依賴尾班。國際兩備渡輪新岡山–土庄雙向首四班至11:40出發均取消，並非高松–池田航線；1/1池田另有首七班雙向欠航新公告。Jumbo坂手22:40至翌日00:05的安排不變且非即日回程。',
+    sources: [source('四國渡輪高速艇欠航', 'https://www.shikokuferry.com/19165'), source('四國渡輪普通船上午欠航（新）', 'https://www.shikokuferry.com/19171'), source('高松–土庄普通船班表', 'https://www.shikokuferry.com/route2'), source('四國渡輪今日船況', 'https://www.shikokuferry.com/'), source('國際兩備新岡山–土庄公告', 'https://ryobi-shodoshima.jp/news/news_5319/')],
   }},
   { city: 'takamatsu', id: 'tak-dec31-naoshima-cancel', operator: '四國汽船', route: '元旦直島高速船全日及普通渡輪上午確認停駛', from: '2027-01-01', to: '2027-01-01', note: {
-    text: '12/31四國汽船公告：1/1高松–宮浦高速旅客船全日停駛（19:45亦取消）。13:00較新公告普通渡輪亦取消高松發08:12、10:14、12:40，預定15:35→16:25抵宮浦；宮浦發07:00、09:07、11:30取消，預定14:20起運航；普通船原定末班宮浦17:00→高松18:00，復航仍視海況。元旦不宜安排直島美術館即日遊。宇野–宮浦普通渡輪宇野06:10–12:15發停駛，預定14:25起；宮浦06:00–12:45發停駛，預定14:55起。另宇野–本村旅客船宇野07:25–11:55取消，預定16:50起；本村06:45–13:00取消，預定17:20起。宇野–宮浦旅客船宇野13:30及宮浦13:55取消，預定分別22:30、21:15起。以上不是豐島船班全線取消，也非各船已恢復運航的證明，請核對當日公告。',
-    sources: [source('四國汽船高速船全日停駛', 'https://shikokukisen.com/information/important/post-4658/'), source('四國汽船普通船較新停駛公告', 'https://shikokukisen.com/information/important/post-4661/'), source('宇野–本村旅客船', 'https://shikokukisen.com/information/important/post-4663/'), source('宇野–宮浦旅客船', 'https://shikokukisen.com/information/important/post-4665/')],
+    text: '12/31四國汽船公告：1/1高松–宮浦高速旅客船全日停駛（19:45亦取消）。13:00較新公告普通渡輪亦取消高松發08:12、10:14、12:40，預定15:35→16:25抵宮浦；宮浦發07:00、09:07、11:30取消，預定14:20起運航；普通船原定末班宮浦17:00→高松18:00，復航仍視海況。元旦不宜安排直島美術館即日遊。宇野–宮浦普通渡輪宇野06:10–12:15發停駛，預定14:25起；宮浦06:00–12:45發停駛，預定14:55起。另宇野–本村旅客船宇野07:25–11:55取消，預定16:50起；本村06:45–13:00取消，預定17:20起。宇野–宮浦旅客船宇野13:30及宮浦13:55取消，預定分別22:30、21:15起。1/1 12:02 JST官網仍標上述普通船部分停駛、往高松高速船全停；宮浦–家浦–犬島高速船因豐島美術館、犬島精鍊所美術館休館而停駛，非天候全線停航。以上不是豐島船班全線取消，也非各船已恢復運航的證明，請核對當日公告。',
+    sources: [source('四國汽船當日船況', 'https://shikokukisen.com/'), source('四國汽船高速船全日停駛', 'https://shikokukisen.com/information/important/post-4658/'), source('四國汽船普通船較新停駛公告', 'https://shikokukisen.com/information/important/post-4661/'), source('宇野–本村旅客船', 'https://shikokukisen.com/information/important/post-4663/'), source('宇野–宮浦旅客船', 'https://shikokukisen.com/information/important/post-4665/')],
   }},
   { city: 'takamatsu', id: 'tak-dec31-seto-bridge', operator: 'JR四國', route: '元旦瀨戶大橋強風可能影響列車', from: '2027-01-01', to: '2027-01-01', note: {
-    text: 'JR四國1/1早上至午後較早時段可能因強風延誤、停駛或更改目的地，尤其07:00–09:00兒島–宇多津／坂出區間，無替代運輸。此為可能影響，尚非確認停駛；勿假定可經岡山或高松準時轉乘。',
+    text: 'JR四國1/1早上至午後較早時段可能因強風延誤、停駛或更改目的地，尤其07:00–09:00兒島–宇多津／坂出區間，無替代運輸。1/1官網仍稱瀨戶大橋線列車目前正常，早上至午後較早時段此為可能影響，尚非確認停駛；勿假定可經岡山或高松準時轉乘。',
     sources: [source('JR四國官方運行資訊', 'https://www.jr-shikoku.co.jp/info/')],
   }},
   { city: 'sendai', id: 'sdj-dec31-hitachi-cancel', operator: 'JR東日本', route: '1/1特急Hitachi 13及22部分確定停駛', from: '2027-01-01', to: '2027-01-01', note: {
